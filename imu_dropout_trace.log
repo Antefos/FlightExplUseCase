@@ -1,0 +1,19 @@
+2025-07-05 13:23:09 [TRACE] This is a trace message.
+2025-07-05 13:23:09 [DEBUG] Debugging...
+2025-07-05 13:23:09 [INFO] Some information
+2025-07-05 13:23:09 [WARN] Warning: something might be wrong
+2025-07-05 13:23:09 [ERROR] Error occurred!
+2025-07-05 15:04:23 [TRACE] This is a trace message.
+2025-07-05 15:04:23 [DEBUG] Debugging...
+2025-07-05 15:04:23 [INFO] Some information
+2025-07-05 15:04:23 [WARN] Warning: something might be wrong
+2025-07-05 15:04:23 [ERROR] Error occurred!
+2025-07-05 15:04:23 [INFO] IMUData{id=1, rate=[0.1, 0.2, 0.3]}
+2025-07-05 15:04:23 [INFO] GNSSData{id=1, position=[10, 20, 30]}
+2025-07-05 17:36:12 [TRACE] This is a trace message.
+2025-07-05 17:36:12 [DEBUG] Debugging...
+2025-07-05 17:36:12 [INFO] Some information
+2025-07-05 17:36:12 [WARN] Warning: something might be wrong
+2025-07-05 17:36:12 [ERROR] Error occurred!
+2025-07-05 17:36:12 [INFO] IMUData{id=1, rate=[0.1, 0.2, 0.3]}
+2025-07-05 17:36:12 [INFO] GNSSData{id=1, position=[10, 20, 30]}
