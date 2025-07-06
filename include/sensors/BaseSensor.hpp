@@ -18,6 +18,25 @@ public:
 
     virtual ~BaseSensor() { stop(); }
 
+    // Delete copy constructor and assignment
+    BaseSensor(const BaseSensor&) = delete;
+    BaseSensor& operator=(const BaseSensor&) = delete;
+
+    // Define move constructor and assignment
+    BaseSensor(BaseSensor&& other) noexcept
+        : _id(other._id), _fault(std::move(other._fault)), running_(other.running_.load()), _thread(std::move(other._thread)) {}
+
+    BaseSensor& operator=(BaseSensor&& other) noexcept {
+        if (this != &other) {
+            stop();
+            _id = other._id;
+            _fault = std::move(other._fault);
+            running_ = other.running_.load();
+            _thread = std::move(other._thread);
+        }
+        return *this;
+    }
+
     virtual void run() = 0;
 
     virtual void start() {

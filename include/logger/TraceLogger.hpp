@@ -6,11 +6,17 @@
 #include <iomanip>
 #include <sstream>
 
-#define TRC_TRACE(msg) logger::TraceLogger::log(logger::LogLevel::TRACE, msg)
-#define TRC_DEBUG(msg) logger::TraceLogger::log(logger::LogLevel::DEBUG, msg)
-#define TRC_INFO(msg) logger::TraceLogger::log(logger::LogLevel::INFO, msg)
-#define TRC_WARN(msg) logger::TraceLogger::log(logger::LogLevel::WARN, msg)
-#define TRC_ERROR(msg) logger::TraceLogger::log(logger::LogLevel::ERROR, msg)
+#define TRC_LOG(level, msg) do { \
+    std::ostringstream oss; \
+    oss << msg; \
+    logger::TraceLogger::log(logger::LogLevel::level, oss.str()); \
+} while(0)
+
+#define TRC_TRACE(msg) TRC_LOG(TRACE, msg)
+#define TRC_DEBUG(msg) TRC_LOG(DEBUG, msg)
+#define TRC_INFO(msg)  TRC_LOG(INFO, msg)
+#define TRC_WARN(msg)  TRC_LOG(WARN, msg)
+#define TRC_ERROR(msg) TRC_LOG(ERROR, msg)
 
 namespace logger
 {
