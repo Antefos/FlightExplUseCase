@@ -23,6 +23,10 @@ namespace sensors
                 TRC_DEBUG("IMUSensor: Generated data at " + data.toString());
                 _output.push(data);
             }
+            else
+            {
+                TRC_WARN("IMUSensor:" << _id <<" - Fault detected " + std::to_string(t));
+            }
             std::this_thread::sleep_until(next);
         }
     }
