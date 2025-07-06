@@ -1,0 +1,17 @@
+#pragma once
+#include "data/sensorData.hpp"
+#include "BaseSensor.hpp"
+#include "logger/TraceLogger.hpp"
+#include "scheduler/Scheduler.hpp"
+
+namespace sensors
+{
+
+class IMUSensor : public BaseSensor<data::IMUData> {
+    scheduler::Scheduler<data::IMUData>& _output;
+public:
+    IMUSensor(int id, FaultFn fn, scheduler::Scheduler<data::IMUData>& output);
+
+    void run() override;
+};
+} // namespace sensors

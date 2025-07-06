@@ -1,0 +1,36 @@
+#pragma once
+#include <chrono>
+#include <iostream>
+#include <random>
+#include <sstream>
+
+namespace sensors
+{
+    namespace data
+    {
+        extern std::default_random_engine rng;
+        extern std::normal_distribution<double> noise_gen;
+
+        struct IMUData
+        {
+            std::chrono::steady_clock::time_point timestamp;
+            // Orientation rate on x, y, z axes
+            double rate[3] = {0.0, 0.0, 0.0};
+            int id;
+
+            std::string toString() const;
+        };
+
+        struct GNSSData
+        {
+            std::chrono::steady_clock::time_point timestamp;
+            // Position on x, y, z axes
+            double position[3] = {0.0, 0.0, 0.0};
+            int id;
+
+            std::string toString() const;
+        };
+        std::ostream &operator<<(std::ostream &os, const IMUData &data);
+        std::ostream &operator<<(std::ostream &os, const GNSSData &data);
+    } // namespace data
+} // namespace sensors

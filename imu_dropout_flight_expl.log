@@ -1,0 +1,11 @@
+2025-07-05 20:17:59 [INFO]  antefos is a trace message.
+2025-07-05 20:33:28 [INFO]  antefos is a trace message.
+2025-07-05 20:33:28 [DEBUG] Debugging...
+2025-07-05 20:33:28 [INFO] Some information
+2025-07-05 20:33:28 [WARN] Warning: something might be wrong
+2025-07-05 20:33:28 [ERROR] Error occurred!
+2025-07-05 20:34:56 [INFO]  antefos is a trace message.
+2025-07-05 20:34:56 [DEBUG] Debugging...
+2025-07-05 20:34:56 [INFO] Some information
+2025-07-05 20:34:56 [WARN] Warning: something might be wrong
+2025-07-05 20:34:56 [ERROR] Error occurred!

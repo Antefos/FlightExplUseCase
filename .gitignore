@@ -6,6 +6,7 @@
 *.tmPreferences.cache
 *.stTheme.cache
 *.vscode-workspace
+*.log
 
 # CMake
 build/

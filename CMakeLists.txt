@@ -4,8 +4,8 @@ cmake_minimum_required(VERSION 3.12)
 #      Project      #
 #####################
 
-set(LOCAL_PROJECT_NAME        "FlightExplUseCase")
-set(LOCAL_PROJECT_VERSION     "1.0.0")
+set(LOCAL_PROJECT_NAME "FlightExplUseCase")
+set(LOCAL_PROJECT_VERSION "1.0.0")
 set(LOCAL_PROJECT_DESCRIPTION "FlightExplUseCase - A use case for flight exploration")
 
 project(${LOCAL_PROJECT_NAME}
@@ -21,21 +21,36 @@ set(CMAKE_CXX_STANDARD 17)
 #####################
 
 set(INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
-set(SRC_DIR     ${CMAKE_CURRENT_SOURCE_DIR}/src)
+set(SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
+set(PWD_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 
 #####################
 #     Sources       #
 #####################
 
 set(HEADERS
-    ${INCLUDE_DIR}/Scheduler/BaseScheduler.hpp
-    ${INCLUDE_DIR}/Scheduler/Task.hpp
+    ${INCLUDE_DIR}/scheduler/Scheduler.hpp
+    ${INCLUDE_DIR}/logger/TraceLogger.hpp
+    ${INCLUDE_DIR}/sensors/data/sensorData.hpp
+    ${INCLUDE_DIR}/sensors/BaseSensor.hpp
+    ${INCLUDE_DIR}/sensors/IMUSensor.hpp
+    ${INCLUDE_DIR}/sensors/GNSSSensor.hpp
+    ${INCLUDE_DIR}/FDIR/FDIR.hpp
+    ${INCLUDE_DIR}/processData/processData.hpp
+    ${INCLUDE_DIR}/usecase/simulationsCases.hpp
 )
 
 set(SOURCES
     ${SRC_DIR}/main.cpp
-    ${SRC_DIR}/Scheduler/BaseScheduler.cpp
-    ${SRC_DIR}/Scheduler/Task.cpp
+    ${SRC_DIR}/Scheduler/Scheduler.cpp
+    ${SRC_DIR}/logger/TraceLogger.cpp
+    ${SRC_DIR}/sensors/data/sensorData.cpp
+    ${SRC_DIR}/sensors/BaseSensor.cpp
+    ${SRC_DIR}/sensors/IMUSensor.cpp
+    ${SRC_DIR}/sensors/GNSSSensor.cpp
+    ${SRC_DIR}/FDIR/FDIR.cpp
+    ${SRC_DIR}/processData/processData.cpp
+    ${SRC_DIR}/usecase/simulationsCases.cpp
 )
 
 #####################

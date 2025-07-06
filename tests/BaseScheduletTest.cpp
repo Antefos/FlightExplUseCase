@@ -1,6 +1,5 @@
 #include <gtest/gtest.h>
-#include "Scheduler/BaseScheduler.hpp"
-#include "Scheduler/Task.hpp"
+#include "scheduler/Scheduler.hpp"
 using Clock = std::chrono::steady_clock;
 using TimePoint = Clock::time_point;
 
@@ -16,7 +15,7 @@ protected:
     }
 
     // Example scheduler instance, adjust constructor as needed
-    Scheduler::BaseScheduler _scheduler;
+    // scheduler::Scheduler _scheduler;
 };
 
 TEST_F(BaseSchedulerTest, AddTaskIncreasesTaskCount) {
