@@ -153,7 +153,6 @@ namespace fdir
     void FDIR::checkIMUHealth()
     {
         using namespace std::chrono;
-        auto current_time = steady_clock::now();
 
         for (size_t i = 0; i < imu_queues_.size(); ++i)
         {
@@ -178,7 +177,6 @@ namespace fdir
     void FDIR::checkGNSSHealth()
     {
         using namespace std::chrono;
-        auto current_time = steady_clock::now();
 
         for (size_t i = 0; i < gnss_queues_.size(); ++i)
         {
@@ -206,13 +204,13 @@ namespace fdir
         using namespace std::chrono;
         auto current_time = steady_clock::now();
         auto &status = health_map[sensor_id];
-        // TRC_DEBUG("FDIR: Checking sensor " + std::to_string(sensor_id) +
+        // TRC_DBG("FDIR: Checking sensor " + std::to_string(sensor_id) +
         //           " for " + alarmTypeToString(alarm_type));
         std::string sensor_type = (alarm_type == AlarmType::SENSOR_FAILURE_IMU) ? "IMU" : "GNSS";
         if (has_data)
         {
-            TRC_DEBUG("FDIR: Sensor " + std::to_string(sensor_id) +
-                      " has produced data at " + std::to_string(duration_cast<milliseconds>(current_time - status.last_data_time).count()) + "ms since last check");
+            TRC_DBG("FDIR: Sensor " + std::to_string(sensor_id) +
+                    " has produced data at " + std::to_string(duration_cast<milliseconds>(current_time - status.last_data_time).count()) + "ms since last check");
             // Sensor is producing data - reset failure count
             if (status.is_failed)
             {
@@ -225,13 +223,13 @@ namespace fdir
             // No data from sensor - check timeout
             auto timeout = (alarm_type == AlarmType::SENSOR_FAILURE_IMU) ? IMU_TIMEOUT : GNSS_TIMEOUT;
             auto time_since_data = duration_cast<milliseconds>(current_time - status.last_data_time);
-            // TRC_DEBUG("FDIR: Sensor " + std::to_string(sensor_id) +
+            // TRC_DBG("FDIR: Sensor " + std::to_string(sensor_id) +
             //           " has not produced data for " + std::to_string(time_since_data.count()) + "ms");
 
             if (time_since_data > timeout)
             {
                 status.consecutive_failures++;
-                // TRC_DEBUG("FDIR: Sensor " + std::to_string(sensor_id) +
+                // TRC_DBG("FDIR: Sensor " + std::to_string(sensor_id) +
                 //               " has not produced data for " + std::to_string(time_since_data.count()) + "ms"
                 //           << "consecutive failures: " + std::to_string(status.consecutive_failures));
 

@@ -1,16 +1,18 @@
 #include "logger/TraceLogger.hpp"
 #include <iostream>
 #include <filesystem>
+
 namespace logger
 {
     std::mutex TraceLogger::logMutex;
     std::ofstream TraceLogger::logFile;
+    LogLevel TraceLogger::currentLogLevel = LogLevel::TRACE; // Default to INFO level
 
     void TraceLogger::init(const std::string &filename)
     {
         std::lock_guard<std::mutex> lock(logMutex);
-        if(std::filesystem::exists(filename))
-        {   
+        if (std::filesystem::exists(filename))
+        {
             std::filesystem::remove(filename);
         }
 
@@ -19,23 +21,47 @@ namespace logger
         {
             std::cerr << "Failed to open log file: " << filename << std::endl;
         }
+
+        // Log initialization message with current log level
+        if (logFile.is_open())
+        {
+        }
     }
 
     void TraceLogger::close()
     {
         std::lock_guard<std::mutex> lock(logMutex);
         if (logFile.is_open())
+        {
             logFile.close();
+        }
     }
 
     void TraceLogger::log(LogLevel level, const std::string &message)
     {
-        // tocancel: If you forget the lock, your log file or output could become unreadable or even crash your program due to concurrent writes.
+        // Double check - this should already be filtered by the macro
+        if (!isLogLevelEnabled(level))
+        {
+            return;
+        }
+
         std::lock_guard<std::mutex> lock(logMutex);
         if (logFile.is_open())
         {
             logFile << getTimestamp() << " [" << logLevelToString(level) << "] " << message << std::endl;
         }
+    }
+
+    void TraceLogger::setLogLevel(LogLevel level)
+    {   
+        TRC_INFO("Setting log level to " + logLevelToString(level));
+        std::lock_guard<std::mutex> lock(logMutex);
+        currentLogLevel = level;
+    }
+
+    bool TraceLogger::isLogLevelEnabled(LogLevel level)
+    {
+        return static_cast<int>(level) >= static_cast<int>(currentLogLevel);
     }
 
     std::string TraceLogger::getTimestamp()
@@ -59,8 +85,8 @@ namespace logger
         {
         case LogLevel::TRACE:
             return "TRACE";
-        case LogLevel::DEBUG:
-            return "DEBUG";
+        case LogLevel::DBG:
+            return "DBG";
         case LogLevel::INFO:
             return "INFO";
         case LogLevel::WARN:
