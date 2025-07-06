@@ -20,12 +20,12 @@ namespace sensors
             if (_fault(t))
             {
                 data::IMUData data{steady_clock::now(), {1.0 + data::noise_gen(data::rng), 0.5 + data::noise_gen(data::rng), 0.0 + data::noise_gen(data::rng)}, _id};
-                TRC_DEBUG("IMUSensor: Generated data at " + data.toString());
+                TRC_DBG("IMUSensor: Generated data at " + data.toString());
                 _output.push(data);
             }
             else
             {
-                TRC_WARN("IMUSensor:" << _id <<" - Fault detected " + std::to_string(t));
+                TRC_WARN("IMUSensor:" << _id << " - Fault detected " + std::to_string(t));
             }
             std::this_thread::sleep_until(next);
         }

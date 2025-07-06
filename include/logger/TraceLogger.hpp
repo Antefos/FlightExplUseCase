@@ -7,13 +7,15 @@
 #include <sstream>
 
 #define TRC_LOG(level, msg) do { \
-    std::ostringstream oss; \
-    oss << msg; \
-    logger::TraceLogger::log(logger::LogLevel::level, oss.str()); \
+    if (logger::TraceLogger::isLogLevelEnabled(logger::LogLevel::level)) { \
+        std::ostringstream oss; \
+        oss << msg; \
+        logger::TraceLogger::log(logger::LogLevel::level, oss.str()); \
+    } \
 } while(0)
 
 #define TRC_TRACE(msg) TRC_LOG(TRACE, msg)
-#define TRC_DEBUG(msg) TRC_LOG(DEBUG, msg)
+#define TRC_DBG(msg) TRC_LOG(DBG, msg)
 #define TRC_INFO(msg)  TRC_LOG(INFO, msg)
 #define TRC_WARN(msg)  TRC_LOG(WARN, msg)
 #define TRC_ERROR(msg) TRC_LOG(ERROR, msg)
@@ -22,11 +24,11 @@ namespace logger
 {
     enum class LogLevel
     {
-        TRACE,
-        DEBUG,
-        INFO,
-        WARN,
-        ERROR
+        TRACE = 0,
+        DBG = 1,
+        INFO = 2,
+        WARN = 3,
+        ERROR = 4
     };
 
     class TraceLogger
@@ -35,10 +37,13 @@ namespace logger
         static void log(LogLevel level, const std::string &message);
         static void init(const std::string &filename);
         static void close();
+        static void setLogLevel(LogLevel level);
+        static bool isLogLevelEnabled(LogLevel level);
 
     private:
         static std::ofstream logFile;
         static std::mutex logMutex;
+        static LogLevel currentLogLevel;
         static std::string getTimestamp();
         static std::string logLevelToString(const LogLevel &level);
     };

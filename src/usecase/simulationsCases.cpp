@@ -18,6 +18,7 @@
 constexpr int SLEEP_DURATION_S = 10;
 constexpr int SLEEP_DURATION_MS = SLEEP_DURATION_S * 1000;
 constexpr int ALARM_CHECK_INTERVAL_MS = 100; // Check alarms every 100ms
+constexpr logger::LogLevel DEFAULT_LOG_LEVEL = logger::LogLevel::DBG;
 
 namespace usecase
 {
@@ -95,6 +96,7 @@ namespace usecase
         const std::vector<FaultFn> &gnss_faults)
     {
         TRC_INFO("Running " + scenario_name + " simulation...");
+        logger::TraceLogger::setLogLevel(DEFAULT_LOG_LEVEL);
 
         // Queues for data passing
         scheduler::Scheduler<sensors::data::IMUData> imu1Queue, imu2Queue, imu3Queue;
@@ -154,7 +156,7 @@ namespace usecase
     // Function to run the simulation with nominal conditions
     void SimulationController::run_nominal()
     {
-        auto always_ok = [](double t)
+        auto always_ok = [](double)
         { return true; };
         std::vector<FaultFn> imu_faults = {always_ok, always_ok, always_ok};
         std::vector<FaultFn> gnss_faults = {always_ok, always_ok};
@@ -165,7 +167,7 @@ namespace usecase
     // Function to run the simulation with IMU dropout
     void SimulationController::run_imu_dropout()
     {
-        auto always_ok = [](double t)
+        auto always_ok = [](double)
         { return true; };
         auto imu1_fault = [](double t)
         { return t < 3.0; }; // IMU1 fails after 3s
@@ -183,7 +185,7 @@ namespace usecase
     // Function to run the simulation with GNSS dropout
     void SimulationController::run_gnss_dropout()
     {
-        auto always_ok = [](double t)
+        auto always_ok = [](double)
         { return true; };
         auto gnss1_fault = [](double t)
         { return (t < 0.2 ) || (t > 2); }; // GNSS1 fails 4.0-4.5s

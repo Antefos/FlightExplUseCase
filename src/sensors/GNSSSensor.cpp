@@ -4,8 +4,8 @@
 
 namespace sensors
 {
-GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> &output)
-    : BaseSensor(id, fn), _output(output) {}
+    GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> &output)
+        : BaseSensor(id, fn), _output(output) {}
 
     void GNSSSensor::run()
     {
@@ -20,12 +20,12 @@ GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> 
             if (_fault(t))
             {
                 data::GNSSData data{steady_clock::now(), {3.0 + data::noise_gen(data::rng), 5.0 + data::noise_gen(data::rng), 10.0 + data::noise_gen(data::rng)}, _id};
-                TRC_DEBUG("GNSSSensor: Generated data at " + data.toString());
+                TRC_DBG("GNSSSensor: Generated data at " + data.toString());
                 _output.push(data);
             }
             else
             {
-                TRC_WARN("GNSSSensor:" << _id <<" - Fault detected " + std::to_string(t));
+                TRC_WARN("GNSSSensor:" << _id << " - Fault detected " + std::to_string(t));
             }
             std::this_thread::sleep_until(next);
         }
