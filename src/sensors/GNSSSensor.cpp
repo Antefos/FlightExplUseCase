@@ -4,24 +4,23 @@
 
 namespace sensors
 {
-    GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> &output)
-        : BaseSensor(id, fn), _output(output) {}
+    GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> &queueGNSS)
+        : BaseSensor(id, fn), _queueGNSS(queueGNSS) { _sensorPeriod = std::chrono::milliseconds(50); }
 
     void GNSSSensor::run()
     {
         using namespace std::chrono;
-        auto start = steady_clock::now();
-        auto period = 50ms; // 20Hz
-        auto next = start;
+        const auto start = steady_clock::now();
+        auto next = start + _sensorPeriod;
         while (running_.load())
-        {
-            next += period;
+        {   
+            next = start + _sensorPeriod;
             double t = duration_cast<duration<double>>(steady_clock::now() - start).count();
             if (_fault(t))
             {
                 data::GNSSData data{steady_clock::now(), {3.0 + data::noise_gen(data::rng), 5.0 + data::noise_gen(data::rng), 10.0 + data::noise_gen(data::rng)}, _id};
                 TRC_DBG("GNSSSensor: Generated data at " + data.toString());
-                _output.push(data);
+                _queueGNSS.push(data);
             }
             else
             {

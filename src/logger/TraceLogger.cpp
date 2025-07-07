@@ -8,7 +8,7 @@ namespace logger
     std::ofstream TraceLogger::logFile;
     LogLevel TraceLogger::currentLogLevel = LogLevel::TRACE; // Default to INFO level
 
-    void TraceLogger::init(const std::string &filename)
+    void TraceLogger::initLogFile(const std::string &filename)
     {
         std::lock_guard<std::mutex> lock(logMutex);
         if (std::filesystem::exists(filename))
@@ -28,7 +28,7 @@ namespace logger
         }
     }
 
-    void TraceLogger::close()
+    void TraceLogger::closeLogFile()
     {
         std::lock_guard<std::mutex> lock(logMutex);
         if (logFile.is_open())
@@ -45,15 +45,15 @@ namespace logger
             return;
         }
 
-        std::lock_guard<std::mutex> lock(logMutex);
         if (logFile.is_open())
         {
+            std::lock_guard<std::mutex> lock(logMutex);
             logFile << getTimestamp() << " [" << logLevelToString(level) << "] " << message << std::endl;
         }
     }
 
     void TraceLogger::setLogLevel(LogLevel level)
-    {   
+    {
         TRC_INFO("Setting log level to " + logLevelToString(level));
         std::lock_guard<std::mutex> lock(logMutex);
         currentLogLevel = level;

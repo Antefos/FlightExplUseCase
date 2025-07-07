@@ -2,6 +2,7 @@
 #include <atomic>
 #include <functional>
 #include <thread>
+#include <chrono>
 
 using FaultFn = std::function<bool(double)>;
 
@@ -12,6 +13,7 @@ protected:
     FaultFn _fault;
     std::atomic<bool> running_;
     std::thread _thread;
+    std::chrono::milliseconds _sensorPeriod = std::chrono::milliseconds(0);
 public:
     BaseSensor(int id, FaultFn fn)
         : _id(id), _fault(fn), running_(false) {}

@@ -35,8 +35,8 @@ namespace logger
     {
     public:
         static void log(LogLevel level, const std::string &message);
-        static void init(const std::string &filename);
-        static void close();
+        static void initLogFile(const std::string &filename);
+        static void closeLogFile();
         static void setLogLevel(LogLevel level);
         static bool isLogLevelEnabled(LogLevel level);
 

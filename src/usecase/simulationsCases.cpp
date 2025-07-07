@@ -8,12 +8,8 @@
 #include "scheduler/Scheduler.hpp"
 #include "logger/TraceLogger.hpp"
 #include <thread>
-#include <mutex>
-#include <queue>
 #include <vector>
-#include <atomic>
 #include <chrono>
-#include <condition_variable>
 
 constexpr int SLEEP_DURATION_S = 10;
 constexpr int SLEEP_DURATION_MS = SLEEP_DURATION_S * 1000;
@@ -188,9 +184,9 @@ namespace usecase
         auto always_ok = [](double)
         { return true; };
         auto gnss1_fault = [](double t)
-        { return (t < 0.2 ) || (t > 2); }; // GNSS1 fails 4.0-4.5s
+        { return (t < 4.0 ) || (t > 5); }; // GNSS1 fails 4.0-5.0s
         auto gnss2_fault = [](double t)
-        { return (t < 6.0) || (t > 6.5); }; // GNSS2 fails 6.0-6.5s
+        { return (t < 4.0) || (t > 6); }; // GNSS2 fails 4.5-6.0s
 
         std::vector<FaultFn> imu_faults = {always_ok, always_ok, always_ok};
         std::vector<FaultFn> gnss_faults = {gnss1_fault, gnss2_fault};

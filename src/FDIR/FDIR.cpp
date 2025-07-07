@@ -5,6 +5,7 @@
 
 namespace fdir
 {
+    std::mutex FDIR::FDIRmutex_;
     std::string Alarm::toString() const
     {
         std::ostringstream oss;
@@ -290,13 +291,14 @@ namespace fdir
 
     void FDIR::printSystemStatus() const
     {
+        std::lock_guard<std::mutex> lock(FDIRmutex_);
         TRC_INFO("FDIR System Status:");
 
         // IMU status
         for (const auto &[id, status] : imu_health_)
         {
             std::string state = status.is_failed ? "FAILED" : "HEALTHY";
-            TRC_INFO("  IMU[" + std::to_string(id) + "]: " + state +
+            TRC_INFO("FDIR:  IMU[" + std::to_string(id) + "]: " + state +
                      " (failures: " + std::to_string(status.consecutive_failures) + ")");
         }
 
@@ -304,7 +306,7 @@ namespace fdir
         for (const auto &[id, status] : gnss_health_)
         {
             std::string state = status.is_failed ? "FAILED" : "HEALTHY";
-            TRC_INFO("  GNSS[" + std::to_string(id) + "]: " + state +
+            TRC_INFO("FDIR:  GNSS[" + std::to_string(id) + "]: " + state +
                      " (failures: " + std::to_string(status.consecutive_failures) + ")");
         }
     }

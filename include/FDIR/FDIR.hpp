@@ -12,7 +12,7 @@
 #include <memory>
 
 namespace fdir
-{
+{   
     enum class AlarmType
     {
         PROCESSOR_NO_OUTPUT,
@@ -51,6 +51,7 @@ namespace fdir
     {
     private:
         std::atomic<bool> running_;
+        static std::mutex FDIRmutex_;
         std::thread fdir_thread_;
         
         // Input queues for monitoring
