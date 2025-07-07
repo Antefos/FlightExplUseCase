@@ -42,10 +42,8 @@ set(HEADERS
 
 set(SOURCES
     ${SRC_DIR}/main.cpp
-    ${SRC_DIR}/Scheduler/Scheduler.cpp
     ${SRC_DIR}/logger/TraceLogger.cpp
     ${SRC_DIR}/sensors/data/sensorData.cpp
-    ${SRC_DIR}/sensors/BaseSensor.cpp
     ${SRC_DIR}/sensors/IMUSensor.cpp
     ${SRC_DIR}/sensors/GNSSSensor.cpp
     ${SRC_DIR}/FDIR/FDIR.cpp

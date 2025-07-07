@@ -14,7 +14,7 @@ namespace processData
 
         if (has_valid_imu)
         {
-            oss << "IMU_avg=[" << averaged_rate[0] << "," << averaged_rate[1] << "," << averaged_rate[2]
+            oss << "IMU_avg=[" << avg_rateIMU[0] << "," << avg_rateIMU[1] << "," << avg_rateIMU[2]
                 << "], count=" << valid_imu_count;
         }
         else
@@ -24,7 +24,7 @@ namespace processData
 
         if (has_valid_gnss)
         {
-            oss << ", GNSS=[" << position[0] << "," << position[1] << "," << position[2] << "]";
+            oss << ", GNSS=[" << avg_positionGNSS[0] << "," << avg_positionGNSS[1] << "," << avg_positionGNSS[2] << "]";
             if (gnss_outdated)
                 oss << "(OUTDATED)";
         }
@@ -139,12 +139,16 @@ namespace processData
         processGNSSData(all_gnss_data, result);
 
         // Check for missing data flags
+        // antefos fix timings use const expressions for clarity
         result.missing_imu_data = all_imu_data.empty() &&
                                   duration_cast<milliseconds>(current_time - last_imu_data_time_).count() > 100; // No IMU for >100ms
 
-        result.missing_gnss_data = all_gnss_data.empty() && !last_gnss_data_ &&
-                                   duration_cast<milliseconds>(current_time - last_gnss_data_time_).count() > 1000; // No GNSS for >1s
+        if (duration_cast<milliseconds>(current_time - last_gnss_data_time_).count() > 200)
+        {
 
+            result.missing_gnss_data = all_gnss_data.empty() &&
+                                       duration_cast<milliseconds>(current_time - last_gnss_data_time_).count() > 200; // No GNSS for >200
+        }
         return result;
     }
 
@@ -180,7 +184,7 @@ namespace processData
 
             for (int i = 0; i < 3; ++i)
             {
-                output.averaged_rate[i] = sum_rate[i] / valid_imu.size();
+                output.avg_rateIMU[i] = sum_rate[i] / valid_imu.size();
             }
 
             output.has_valid_imu = true;
@@ -216,7 +220,7 @@ namespace processData
         {
             for (int i = 0; i < 3; ++i)
             {
-                output.position[i] = last_gnss_data_->position[i];
+                output.avg_positionGNSS[i] = last_gnss_data_->position[i];
             }
             output.gnss_timestamp = last_gnss_data_->timestamp;
             output.has_valid_gnss = true;

@@ -12,7 +12,7 @@ int main(int argc, char *argv[])
     if (argc < 2)
     {
         TRC_INFO("No mode specified, running nominal simulation by default...");
-        logger::TraceLogger::init("nominal_flight_expl.log");
+        logger::TraceLogger::initLogFile("nominal_flight_expl.log");
         sim.run_nominal();
     }
     else
@@ -20,17 +20,17 @@ int main(int argc, char *argv[])
         if (mode == "nominal")
         {
 
-            logger::TraceLogger::init(mode + "_flight_expl.log");
+            logger::TraceLogger::initLogFile(mode + "_flight_expl.log");
             sim.run_nominal();
         }
         else if (mode == "imu_dropout")
         {
-            logger::TraceLogger::init(mode + "_flight_expl.log");
+            logger::TraceLogger::initLogFile(mode + "_flight_expl.log");
             sim.run_imu_dropout();
         }
         else if (mode == "gnss_dropout")
         {
-            logger::TraceLogger::init(mode + "_flight_expl.log");
+            logger::TraceLogger::initLogFile(mode + "_flight_expl.log");
             sim.run_gnss_dropout();
         }
         else
@@ -38,7 +38,7 @@ int main(int argc, char *argv[])
             std::cout << "Unknown mode: " << mode << '\n';
         }
     }
-    logger::TraceLogger::close();
+    logger::TraceLogger::closeLogFile();
 
     return 0;
 }
