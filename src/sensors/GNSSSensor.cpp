@@ -14,7 +14,7 @@ namespace sensors
         auto next = start + _sensorPeriod;
         while (running_.load())
         {   
-            next = start + _sensorPeriod;
+            next += _sensorPeriod;
             double t = duration_cast<duration<double>>(steady_clock::now() - start).count();
             if (_fault(t))
             {
