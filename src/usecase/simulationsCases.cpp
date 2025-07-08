@@ -96,39 +96,32 @@ namespace usecase
 
         // Queues for data passing
         scheduler::Scheduler<sensors::data::IMUData> imu1Queue, imu2Queue, imu3Queue;
-        scheduler::Scheduler<sensors::data::GNSSData> gnss1Queue, gnss2Queue;
+        sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData> gnss1Buffer(10); // set buffer size as needed
+        sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData> gnss2Buffer(10); // set buffer size as needed
         scheduler::Scheduler<processData::ProcessedData> processedQueue;
         scheduler::Scheduler<fdir::Alarm> alarmQueue;
 
-        // Create sensors
+        // Create IMU sensors and queues
         std::vector<sensors::IMUSensor> imus;
-        std::vector<sensors::GNSSSensor> gnsses;
-        std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues;
-        std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues;
-
-        // Create IMU sensors
-        auto imu_queue_refs = {std::ref(imu1Queue), std::ref(imu2Queue), std::ref(imu3Queue)};
-        int imu_id = 1;
-        for (auto queue_ref : imu_queue_refs)
-        {
-            imus.emplace_back(imu_id, imu_faults[imu_id - 1], queue_ref.get());
-            imu_queues.push_back(queue_ref);
-            ++imu_id;
+        std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues = {
+            std::ref(imu1Queue), std::ref(imu2Queue), std::ref(imu3Queue)
+        };
+        for (int i = 0; i < 3; ++i) {
+            imus.emplace_back(i + 1, imu_faults[i], imu_queues[i].get());
         }
 
-        // Create GNSS sensors
-        auto gnss_queue_refs = {std::ref(gnss1Queue), std::ref(gnss2Queue)};
-        int gnss_id = 1;
-        for (auto queue_ref : gnss_queue_refs)
-        {
-            gnsses.emplace_back(gnss_id, gnss_faults[gnss_id - 1], queue_ref.get());
-            gnss_queues.push_back(queue_ref);
-            ++gnss_id;
+        // Create GNSS sensors and buffers
+        std::vector<sensors::GNSSSensor> gnsses;
+        std::vector<std::reference_wrapper<sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData>>> gnss_buffers = {
+            std::ref(gnss1Buffer), std::ref(gnss2Buffer)
+        };
+        for (int i = 0; i < 2; ++i) {
+            gnsses.emplace_back(i + 1, gnss_faults[i], gnss_buffers[i].get());
         }
 
         // Create processor and FDIR system
-        processData::DataProcessor processor(imu_queues, gnss_queues, processedQueue);
-        fdir::FDIR fdir_system(processedQueue, imu_queues, gnss_queues, alarmQueue);
+        processData::DataProcessor processor(imu_queues, gnss_buffers, processedQueue);
+        fdir::FDIR fdir_system(processedQueue, imu_queues, gnss_buffers, alarmQueue);
 
         // Start all components
         startAllSensors(imus, gnsses, processor, fdir_system);

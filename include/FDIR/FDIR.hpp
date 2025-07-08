@@ -58,6 +58,7 @@ namespace fdir
         scheduler::Scheduler<processData::ProcessedData>& processor_queue_;
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues_;
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues_;
+        std::vector<std::reference_wrapper<sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData>>> m_gnss_buffer;
         
         // Output queue for alarms
         scheduler::Scheduler<Alarm>& alarm_queue_;
@@ -89,7 +90,7 @@ namespace fdir
 
         FDIR(scheduler::Scheduler<processData::ProcessedData>& processor_queue,
              std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-             std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
+                     std::vector<std::reference_wrapper<sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData>>> gnss_buffer,
              scheduler::Scheduler<Alarm>& alarm_queue);
         
         ~FDIR();

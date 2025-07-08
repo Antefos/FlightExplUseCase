@@ -26,10 +26,10 @@ namespace fdir
 
     FDIR::FDIR(scheduler::Scheduler<processData::ProcessedData> &processor_queue,
                std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-               std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
+               std::vector<std::reference_wrapper<sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData>>> gnss_queues,
                scheduler::Scheduler<Alarm> &alarm_queue)
         : running_(false), processor_queue_(processor_queue),
-          imu_queues_(std::move(imu_queues)), gnss_queues_(std::move(gnss_queues)),
+          imu_queues_(std::move(imu_queues)), m_gnss_buffer(std::move(gnss_queues)),
           alarm_queue_(alarm_queue)
     {
         auto now = std::chrono::steady_clock::now();
@@ -179,10 +179,14 @@ namespace fdir
     {
         using namespace std::chrono;
 
+
+            std::vector<sensors::data::GNSSData> gnss_data;
+        gnss_data.reserve(10);
         for (size_t i = 0; i < gnss_queues_.size(); ++i)
         {
             int sensor_id = static_cast<int>(i + 1);
-            auto gnss_data = gnss_queues_[i].get().pop_all();
+            // auto gnss_data = gnss_queues_[i].get().pop_all();
+            m_gnss_buffer[i].get().read(gnss_data); // Read from the buffer
             bool has_data = !gnss_data.empty();
 
             if (has_data)

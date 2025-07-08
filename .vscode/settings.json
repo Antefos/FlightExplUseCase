@@ -88,6 +88,7 @@
       "xutility": "cpp",
       "codecvt": "cpp",
       "queue": "cpp",
-      "xhash": "cpp"
+      "xhash": "cpp",
+      "shared_mutex": "cpp"
    }
 }

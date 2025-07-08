@@ -9,7 +9,7 @@
 #include <thread>
 #include <optional>
 #include <memory>
-
+#include "sensorDataBuffer/SensorDataBuffer.hpp"
 namespace processData
 {
     struct ProcessedData
@@ -43,6 +43,7 @@ namespace processData
         // Input queues
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues_;
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues_;
+        std::vector<std::reference_wrapper<sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData>>> m_gnss_buffer;
 
         // Output queue
         scheduler::Scheduler<ProcessedData> &output_queue_;
@@ -62,7 +63,7 @@ namespace processData
 
     public:
         DataProcessor(std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-                      std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
+                      std::vector<std::reference_wrapper<sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData>>> gnss_buffer,
                       scheduler::Scheduler<ProcessedData> &output_queue);
 
         ~DataProcessor();

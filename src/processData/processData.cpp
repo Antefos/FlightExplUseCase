@@ -50,9 +50,9 @@ namespace processData
 
     DataProcessor::DataProcessor(
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-        std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
+        std::vector<std::reference_wrapper<sensorDataBuffer::SensorDataBuffer<sensors::data::GNSSData>>> gnss_queues,
         scheduler::Scheduler<ProcessedData> &output_queue)
-        : running_(false), imu_queues_(std::move(imu_queues)), gnss_queues_(std::move(gnss_queues)),
+        : running_(false), imu_queues_(std::move(imu_queues)), m_gnss_buffer(std::move(gnss_queues)),
           output_queue_(output_queue)
     {
         auto now = std::chrono::steady_clock::now();
@@ -124,12 +124,15 @@ namespace processData
 
         // Collect all GNSS data from queues
         std::vector<sensors::data::GNSSData> all_gnss_data;
-        for (auto &queue_ref : gnss_queues_)
+        all_gnss_data.reserve(10);
+
+        for (auto &queue_ref : m_gnss_buffer)
         {
-            auto gnss_data = queue_ref.get().pop_all();
-            all_gnss_data.insert(all_gnss_data.end(),
-                                 std::make_move_iterator(gnss_data.begin()),
-                                 std::make_move_iterator(gnss_data.end()));
+            // auto gnss_data = queue_ref.get().pop_all();
+            queue_ref.get().read(all_gnss_data);
+            // all_gnss_data.insert(all_gnss_data.end(),
+            //                      std::make_move_iterator(gnss_data.begin()),
+            //                      std::make_move_iterator(gnss_data.end()));
         }
 
         // Process IMU data
