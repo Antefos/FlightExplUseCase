@@ -2,29 +2,30 @@
 #include <chrono>
 #include <thread>
 
+static constexpr auto GNSS_SENSOR_PERIOD = std::chrono::milliseconds(50);
 namespace sensors
 {
     GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> &queueGNSS)
-        : BaseSensor(id, fn), _queueGNSS(queueGNSS) { _sensorPeriod = std::chrono::milliseconds(50); }
+        : BaseSensor(id, fn), m_queueGNSS(queueGNSS) { m_sensorPeriod = GNSS_SENSOR_PERIOD; }
 
     void GNSSSensor::run()
     {
         using namespace std::chrono;
         const auto start = steady_clock::now();
-        auto next = start + _sensorPeriod;
-        while (running_.load())
-        {   
-            next += _sensorPeriod;
+        auto next = start + m_sensorPeriod;
+        while (m_running.load())
+        {
+            next += m_sensorPeriod;
             double t = duration_cast<duration<double>>(steady_clock::now() - start).count();
-            if (_fault(t))
+            if (m_fault(t))
             {
-                data::GNSSData data{steady_clock::now(), {3.0 + data::noise_gen(data::rng), 5.0 + data::noise_gen(data::rng), 10.0 + data::noise_gen(data::rng)}, _id};
+                data::GNSSData data{steady_clock::now(), {3.0 + data::noise_gen(data::rng), 5.0 + data::noise_gen(data::rng), 10.0 + data::noise_gen(data::rng)}, m_id};
                 TRC_DBG("GNSSSensor: Generated data at " + data.toString());
-                _queueGNSS.push(data);
+                m_queueGNSS.push(data);
             }
             else
             {
-                TRC_WARN("GNSSSensor:" << _id << " - Fault detected " + std::to_string(t));
+                TRC_WARN("GNSSSensor:" << m_id << " - Fault detected " + std::to_string(t));
             }
             std::this_thread::sleep_until(next);
         }

@@ -7,11 +7,13 @@
 namespace sensors
 {
 
-class IMUSensor : public BaseSensor<data::IMUData> {
-    scheduler::Scheduler<data::IMUData>& _queueIMU;
-public:
-    IMUSensor(int id, FaultFn fn, scheduler::Scheduler<data::IMUData>& queueIMU);
+    class IMUSensor : public BaseSensor<data::IMUData>
+    {
+        scheduler::Scheduler<data::IMUData> &m_queueIMU;
 
-    void run() override;    
-};
+    public:
+        IMUSensor(int id, FaultFn fn, scheduler::Scheduler<data::IMUData> &queueIMU);
+
+        void run() override;
+    };
 } // namespace sensors

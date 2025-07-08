@@ -5,16 +5,16 @@
 
 namespace fdir
 {
-    std::mutex FDIR::FDIRmutex_;
+    std::mutex FDIR::m_FDIRMutex;
     std::string Alarm::toString() const
     {
         std::ostringstream oss;
-        oss << "{type=[" << static_cast<int>(type) << "] " << FDIR::alarmTypeToString(type);
-        if (sensor_id >= 0)
+        oss << "{type=[" << static_cast<int>(m_type) << "] " << FDIR::alarmTypeToString(m_type);
+        if (m_sensorId >= 0)
         {
-            oss << ", sensor_id=" << sensor_id;
+            oss << ", sensor_id=" << m_sensorId;
         }
-        oss << ", msg=\"" << message << "\"}";
+        oss << ", msg=\"" << m_message << "\"}";
         return oss.str();
     }
 
@@ -28,30 +28,30 @@ namespace fdir
                std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
                std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
                scheduler::Scheduler<Alarm> &alarm_queue)
-        : running_(false), processor_queue_(processor_queue),
-          imu_queues_(std::move(imu_queues)), gnss_queues_(std::move(gnss_queues)),
-          alarm_queue_(alarm_queue)
+        : m_running(false), m_processorQueue(processor_queue),
+          m_imuQueues(std::move(imu_queues)), m_gnssQueues(std::move(gnss_queues)),
+          m_alarmQueue(alarm_queue)
     {
         auto now = std::chrono::steady_clock::now();
-        last_processor_output_ = now;
-        last_check_time_ = now;
+        m_lastProcessorOutput = now;
+        m_lastCheckTime = now;
 
         // Initialize IMU health status
-        for (size_t i = 0; i < imu_queues_.size(); ++i)
+        for (size_t i = 0; i < m_imuQueues.size(); ++i)
         {
             SensorHealthStatus status;
-            status.sensor_id = static_cast<int>(i + 1);
-            status.last_data_time = now;
-            imu_health_[status.sensor_id] = status;
+            status.m_sensorId = static_cast<int>(i + 1);
+            status.m_lastDataTime = now;
+            m_imuHealth[status.m_sensorId] = status;
         }
 
         // Initialize GNSS health status
-        for (size_t i = 0; i < gnss_queues_.size(); ++i)
+        for (size_t i = 0; i < m_gnssQueues.size(); ++i)
         {
             SensorHealthStatus status;
-            status.sensor_id = static_cast<int>(i + 1);
-            status.last_data_time = now;
-            gnss_health_[status.sensor_id] = status;
+            status.m_sensorId = static_cast<int>(i + 1);
+            status.m_lastDataTime = now;
+            m_gnssHealth[status.m_sensorId] = status;
         }
     }
 
@@ -62,17 +62,17 @@ namespace fdir
 
     void FDIR::start()
     {
-        running_ = true;
-        fdir_thread_ = std::thread(&FDIR::run, this);
+        m_running = true;
+        m_fdirThread = std::thread(&FDIR::run, this);
         TRC_INFO("FDIR: Started fault detection and isolation system");
     }
 
     void FDIR::stop()
     {
-        running_ = false;
-        if (fdir_thread_.joinable())
+        m_running = false;
+        if (m_fdirThread.joinable())
         {
-            fdir_thread_.join();
+            m_fdirThread.join();
         }
         TRC_INFO("FDIR: Stopped");
     }
@@ -84,7 +84,7 @@ namespace fdir
         auto period = 20ms; // Run FDIR at 50Hz (same as processor)
         auto next = start;
 
-        while (running_)
+        while (m_running)
         {
             next += period;
             auto current_time = steady_clock::now();
@@ -95,7 +95,7 @@ namespace fdir
             // Check sensor health
             checkSensorHealth();
 
-            last_check_time_ = current_time;
+            m_lastCheckTime = current_time;
             std::this_thread::sleep_until(next);
         }
     }
@@ -106,27 +106,27 @@ namespace fdir
         auto current_time = steady_clock::now();
 
         // Check if processor has produced output recently
-        auto processed_data = processor_queue_.pop_all();
+        auto processed_data = m_processorQueue.pop_all();
         if (!processed_data.empty())
         {
-            last_processor_output_ = current_time;
+            m_lastProcessorOutput = current_time;
 
             // Check the latest processed data for validity issues
             const auto &latest = processed_data.back();
 
-            if (!latest.has_valid_imu && !latest.missing_imu_data)
+            if (!latest.m_hasValidImu && !latest.m_missingImuData)
             {
                 raiseAlarm(AlarmType::PROCESSOR_INVALID_DATA,
                            "Processor output lacks valid IMU data");
             }
 
-            if (latest.gnss_outdated)
+            if (latest.m_gnssOutdated)
             {
                 raiseAlarm(AlarmType::GNSS_DATA_OUTDATED,
                            "GNSS data is outdated (>1s old)");
             }
 
-            if (latest.missing_imu_data || latest.missing_gnss_data)
+            if (latest.m_missingImuData || latest.m_missingGnssData)
             {
                 raiseAlarm(AlarmType::PROCESSOR_INVALID_DATA,
                            "Processor flagged missing sensor data");
@@ -135,7 +135,7 @@ namespace fdir
         else
         {
             // No processor output received
-            auto time_since_last = duration_cast<milliseconds>(current_time - last_processor_output_);
+            auto time_since_last = duration_cast<milliseconds>(current_time - m_lastProcessorOutput);
             if (time_since_last > PROCESSOR_TIMEOUT)
             {
                 raiseAlarm(AlarmType::PROCESSOR_NO_OUTPUT,
@@ -155,10 +155,10 @@ namespace fdir
     {
         using namespace std::chrono;
 
-        for (size_t i = 0; i < imu_queues_.size(); ++i)
+        for (size_t i = 0; i < m_imuQueues.size(); ++i)
         {
             int sensor_id = static_cast<int>(i + 1);
-            auto imu_data = imu_queues_[i].get().pop_all();
+            auto imu_data = m_imuQueues[i].get().pop_all();
             bool has_data = !imu_data.empty();
 
             if (has_data)
@@ -166,12 +166,12 @@ namespace fdir
                 // Update last data time to most recent
                 auto latest_time = std::max_element(imu_data.begin(), imu_data.end(),
                                                     [](const auto &a, const auto &b)
-                                                    { return a.timestamp < b.timestamp; })
-                                       ->timestamp;
-                imu_health_[sensor_id].last_data_time = latest_time;
+                                                    { return a.m_timestamp < b.m_timestamp; })
+                                       ->m_timestamp;
+                m_imuHealth[sensor_id].m_lastDataTime = latest_time;
             }
 
-            updateSensorStatus(imu_health_, sensor_id, has_data, AlarmType::SENSOR_FAILURE_IMU);
+            updateSensorStatus(m_imuHealth, sensor_id, has_data, AlarmType::SENSOR_FAILURE_IMU);
         }
     }
 
@@ -179,10 +179,10 @@ namespace fdir
     {
         using namespace std::chrono;
 
-        for (size_t i = 0; i < gnss_queues_.size(); ++i)
+        for (size_t i = 0; i < m_gnssQueues.size(); ++i)
         {
             int sensor_id = static_cast<int>(i + 1);
-            auto gnss_data = gnss_queues_[i].get().pop_all();
+            auto gnss_data = m_gnssQueues[i].get().pop_all();
             bool has_data = !gnss_data.empty();
 
             if (has_data)
@@ -190,12 +190,12 @@ namespace fdir
                 // Update last data time to most recent
                 auto latest_time = std::max_element(gnss_data.begin(), gnss_data.end(),
                                                     [](const auto &a, const auto &b)
-                                                    { return a.timestamp < b.timestamp; })
-                                       ->timestamp;
-                gnss_health_[sensor_id].last_data_time = latest_time;
+                                                    { return a.m_timestamp < b.m_timestamp; })
+                                       ->m_timestamp;
+                m_gnssHealth[sensor_id].m_lastDataTime = latest_time;
             }
 
-            updateSensorStatus(gnss_health_, sensor_id, has_data, AlarmType::SENSOR_FAILURE_GNSS);
+            updateSensorStatus(m_gnssHealth, sensor_id, has_data, AlarmType::SENSOR_FAILURE_GNSS);
         }
     }
 
@@ -205,15 +205,12 @@ namespace fdir
         using namespace std::chrono;
         auto current_time = steady_clock::now();
         auto &status = health_map[sensor_id];
-        // TRC_DBG("FDIR: Checking sensor " + std::to_string(sensor_id) +
-        //           " for " + alarmTypeToString(alarm_type));
         std::string sensor_type = (alarm_type == AlarmType::SENSOR_FAILURE_IMU) ? "IMU" : "GNSS";
         if (has_data)
         {
             TRC_DBG("FDIR: Sensor " + std::to_string(sensor_id) +
-                    " has produced data at " + std::to_string(duration_cast<milliseconds>(current_time - status.last_data_time).count()) + "ms since last check");
-            // Sensor is producing data - reset failure count
-            if (status.is_failed)
+                    " has produced data at " + std::to_string(duration_cast<milliseconds>(current_time - status.m_lastDataTime).count()) + "ms since last check");
+            if (status.m_isFailed)
             {
                 TRC_INFO("FDIR: " + sensor_type + " sensor " + std::to_string(sensor_id) + " recovered");
                 status.reset();
@@ -221,35 +218,27 @@ namespace fdir
         }
         else
         {
-            // No data from sensor - check timeout
             auto timeout = (alarm_type == AlarmType::SENSOR_FAILURE_IMU) ? IMU_TIMEOUT : GNSS_TIMEOUT;
-            auto time_since_data = duration_cast<milliseconds>(current_time - status.last_data_time);
-            // TRC_DBG("FDIR: Sensor " + std::to_string(sensor_id) +
-            //           " has not produced data for " + std::to_string(time_since_data.count()) + "ms");
+            auto time_since_data = duration_cast<milliseconds>(current_time - status.m_lastDataTime);
 
             if (time_since_data > timeout)
             {
-                status.consecutive_failures++;
-                // TRC_DBG("FDIR: Sensor " + std::to_string(sensor_id) +
-                //               " has not produced data for " + std::to_string(time_since_data.count()) + "ms"
-                //           << "consecutive failures: " + std::to_string(status.consecutive_failures));
-
-                if (status.consecutive_failures >= MAX_CONSECUTIVE_FAILURES && !status.is_failed)
+                status.m_consecutiveFailures++;
+                if (status.m_consecutiveFailures >= MAX_CONSECUTIVE_FAILURES && !status.m_isFailed)
                 {
-                    // Sensor has failed
-                    status.is_failed = true;
-                    status.failure_time = current_time;
+                    status.m_isFailed = true;
+                    status.m_failureTime = current_time;
 
                     raiseAlarm(alarm_type,
                                sensor_type + " failed (no data for " + std::to_string(MAX_CONSECUTIVE_FAILURES) +
                                    " consecutive intervals)",
                                sensor_id);
                 }
-                else if (status.is_failed)
+                else if (status.m_isFailed)
                 {
                     raiseAlarm(alarm_type,
                                sensor_type + " STILL IN FAILURE (no data for " + std::to_string(time_since_data.count()) +
-                                   "ms, consecutive failures: " + std::to_string(status.consecutive_failures) + ")",
+                                   "ms, consecutive failures: " + std::to_string(status.m_consecutiveFailures) + ")",
                                sensor_id);
                 }
             }
@@ -259,13 +248,13 @@ namespace fdir
     void FDIR::raiseAlarm(AlarmType type, const std::string &message, int sensor_id)
     {
         Alarm alarm;
-        alarm.timestamp = std::chrono::steady_clock::now();
-        alarm.type = type;
-        alarm.message = message;
-        alarm.sensor_id = sensor_id;
+        alarm.m_timestamp = std::chrono::steady_clock::now();
+        alarm.m_type = type;
+        alarm.m_message = message;
+        alarm.m_sensorId = sensor_id;
 
         TRC_ERROR("FDIR ALARM: [" + alarmTypeToString(type) + "]: " + alarm.toString());
-        alarm_queue_.push(std::move(alarm));
+        m_alarmQueue.push(std::move(alarm));
     }
 
     std::string FDIR::alarmTypeToString(AlarmType type)
@@ -291,37 +280,35 @@ namespace fdir
 
     void FDIR::printSystemStatus() const
     {
-        std::lock_guard<std::mutex> lock(FDIRmutex_);
+        std::lock_guard<std::mutex> lock(m_FDIRMutex);
         TRC_INFO("FDIR System Status:");
 
-        // IMU status
-        for (const auto &[id, status] : imu_health_)
+        for (const auto &[id, status] : m_imuHealth)
         {
-            std::string state = status.is_failed ? "FAILED" : "HEALTHY";
+            std::string state = status.m_isFailed ? "FAILED" : "HEALTHY";
             TRC_INFO("FDIR:  IMU[" + std::to_string(id) + "]: " + state +
-                     " (failures: " + std::to_string(status.consecutive_failures) + ")");
+                     " (failures: " + std::to_string(status.m_consecutiveFailures) + ")");
         }
 
-        // GNSS status
-        for (const auto &[id, status] : gnss_health_)
+        for (const auto &[id, status] : m_gnssHealth)
         {
-            std::string state = status.is_failed ? "FAILED" : "HEALTHY";
+            std::string state = status.m_isFailed ? "FAILED" : "HEALTHY";
             TRC_INFO("FDIR:  GNSS[" + std::to_string(id) + "]: " + state +
-                     " (failures: " + std::to_string(status.consecutive_failures) + ")");
+                     " (failures: " + std::to_string(status.m_consecutiveFailures) + ")");
         }
     }
 
     int FDIR::getFailedSensorCount() const
     {
         int count = 0;
-        for (const auto &[id, status] : imu_health_)
+        for (const auto &[id, status] : m_imuHealth)
         {
-            if (status.is_failed)
+            if (status.m_isFailed)
                 count++;
         }
-        for (const auto &[id, status] : gnss_health_)
+        for (const auto &[id, status] : m_gnssHealth)
         {
-            if (status.is_failed)
+            if (status.m_isFailed)
                 count++;
         }
         return count;

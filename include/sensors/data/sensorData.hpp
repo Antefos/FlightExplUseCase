@@ -13,20 +13,20 @@ namespace sensors
 
         struct IMUData
         {
-            std::chrono::steady_clock::time_point timestamp;
+            std::chrono::steady_clock::time_point m_timestamp;
             // Orientation rate on x, y, z axes
-            double rate[3] = {0.0, 0.0, 0.0};
-            int id;
+            double m_rate[3] = {0.0, 0.0, 0.0};
+            int m_id;
 
             std::string toString() const;
         };
 
         struct GNSSData
         {
-            std::chrono::steady_clock::time_point timestamp;
+            std::chrono::steady_clock::time_point m_timestamp;
             // Position on x, y, z axes
-            double position[3] = {0.0, 0.0, 0.0};
-            int id;
+            double m_position[3] = {0.0, 0.0, 0.0};
+            int m_id;
 
             std::string toString() const;
         };

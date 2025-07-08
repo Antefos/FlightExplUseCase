@@ -10,8 +10,8 @@ namespace sensors
         std::string IMUData::toString() const
         {
             std::ostringstream oss;
-            oss << "IMUData{id=" << id
-                << ", rate=[" << rate[0] << ", " << rate[1] << ", " << rate[2] << "]}";
+            oss << "IMUData{id=" << m_id
+                << ", rate=[" << m_rate[0] << ", " << m_rate[1] << ", " << m_rate[2] << "]}";
             return oss.str();
         }
         std::ostream &operator<<(std::ostream &os, const IMUData &data)
@@ -23,8 +23,8 @@ namespace sensors
         std::string GNSSData::toString() const
         {
             std::ostringstream oss;
-            oss << "GNSSData{id=" << id
-                << ", position=[" << position[0] << ", " << position[1] << ", " << position[2] << "]}";
+            oss << "GNSSData{id=" << m_id
+                << ", position=[" << m_position[0] << ", " << m_position[1] << ", " << m_position[2] << "]}";
             return oss.str();
         }
         std::ostream &operator<<(std::ostream &os, const GNSSData &data)
