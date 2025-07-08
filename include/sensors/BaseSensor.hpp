@@ -7,47 +7,55 @@
 using FaultFn = std::function<bool(double)>;
 
 template <typename DataType>
-class BaseSensor {
+class BaseSensor
+{
 protected:
-    int _id;
-    FaultFn _fault;
-    std::atomic<bool> running_;
-    std::thread _thread;
-    std::chrono::milliseconds _sensorPeriod = std::chrono::milliseconds(0);
+    int m_id;
+    FaultFn m_fault;
+    std::atomic<bool> m_running;
+    std::thread m_thread;
+    std::chrono::milliseconds m_sensorPeriod = std::chrono::milliseconds(0);
+
 public:
     BaseSensor(int id, FaultFn fn)
-        : _id(id), _fault(fn), running_(false) {}
+        : m_id(id), m_fault(fn), m_running(false) {}
 
     virtual ~BaseSensor() { stop(); }
 
     // Delete copy constructor and assignment
-    BaseSensor(const BaseSensor&) = delete;
-    BaseSensor& operator=(const BaseSensor&) = delete;
+    BaseSensor(const BaseSensor &) = delete;
+    BaseSensor &operator=(const BaseSensor &) = delete;
 
     // Define move constructor and assignment
-    BaseSensor(BaseSensor&& other) noexcept
-        : _id(other._id), _fault(std::move(other._fault)), running_(other.running_.load()), _thread(std::move(other._thread)) {}
+    BaseSensor(BaseSensor &&other) noexcept
+        : m_id(other.m_id), m_fault(std::move(other.m_fault)), m_running(other.m_running.load()), m_thread(std::move(other.m_thread)), m_sensorPeriod(other.m_sensorPeriod) {}
 
-    BaseSensor& operator=(BaseSensor&& other) noexcept {
-        if (this != &other) {
+    BaseSensor &operator=(BaseSensor &&other) noexcept
+    {
+        if (this != &other)
+        {
             stop();
-            _id = other._id;
-            _fault = std::move(other._fault);
-            running_ = other.running_.load();
-            _thread = std::move(other._thread);
+            m_id = other.m_id;
+            m_fault = std::move(other.m_fault);
+            m_running = other.m_running.load();
+            m_thread = std::move(other.m_thread);
+            m_sensorPeriod = other.m_sensorPeriod;
         }
         return *this;
     }
 
     virtual void run() = 0;
 
-    virtual void start() {
-        running_ = true;
-        _thread = std::thread(&BaseSensor::run, this);
+    virtual void start()
+    {
+        m_running = true;
+        m_thread = std::thread(&BaseSensor::run, this);
     }
 
-    virtual void stop() {
-        running_ = false;
-        if (_thread.joinable()) _thread.join();
+    virtual void stop()
+    {
+        m_running = false;
+        if (m_thread.joinable())
+            m_thread.join();
     }
 };

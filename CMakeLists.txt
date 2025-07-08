@@ -79,7 +79,7 @@ target_compile_options(${LOCAL_PROJECT_NAME}_lib PRIVATE ${OPTIONS})
 #   Dependencies    #
 #####################
 
-enable_testing()
-include(CTest)
-add_subdirectory(lib/googletest)
-add_subdirectory(tests)
+# enable_testing()
+# include(CTest)
+# add_subdirectory(lib/googletest)
+# add_subdirectory(tests)

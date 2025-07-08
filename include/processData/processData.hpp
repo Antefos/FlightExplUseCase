@@ -10,26 +10,27 @@
 #include <optional>
 #include <memory>
 
+static constexpr auto PROCESS_DATA_PERIOD = std::chrono::milliseconds(20); //50Hz
 namespace processData
 {
     struct ProcessedData
     {
-        std::chrono::steady_clock::time_point timestamp;
+        std::chrono::steady_clock::time_point m_timestamp;
 
         // Averaged IMU data
-        bool has_valid_imu = false;
-        double avg_rateIMU[3] = {0.0, 0.0, 0.0};
-        int valid_imu_count = 0;
+        bool m_hasValidImu = false;
+        double m_avgRateIMU[3] = {0.0, 0.0, 0.0};
+        int m_validImuCount = 0;
 
         // Most recent GNSS data
-        bool has_valid_gnss = false;
-        bool gnss_outdated = false;
-        double avg_positionGNSS[3] = {0.0, 0.0, 0.0};
-        std::chrono::steady_clock::time_point gnss_timestamp;
+        bool m_hasValidGnss = false;
+        bool m_gnssOutdated = false;
+        double m_avgPositionGNSS[3] = {0.0, 0.0, 0.0};
+        std::chrono::steady_clock::time_point m_gnssTimestamp;
 
         // Fault flags
-        bool missing_imu_data = false;
-        bool missing_gnss_data = false;
+        bool m_missingImuData = false;
+        bool m_missingGnssData = false;
 
         std::string toString() const;
     };
@@ -37,20 +38,21 @@ namespace processData
     class DataProcessor
     {
     private:
-        std::atomic<bool> running_;
-        std::thread processor_thread_;
+        std::chrono::milliseconds m_period{PROCESS_DATA_PERIOD};
+        std::atomic<bool> m_running;
+        std::thread m_processorThread;
 
         // Input queues
-        std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues_;
-        std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues_;
+        std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> m_imuQueues;
+        std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> m_gnssQueues;
 
         // Output queue
-        scheduler::Scheduler<ProcessedData> &output_queue_;
+        scheduler::Scheduler<ProcessedData> &m_outputQueue;
 
         // Internal state
-        std::optional<sensors::data::GNSSData> last_gnss_data_;
-        std::chrono::steady_clock::time_point last_imu_data_time_;
-        std::chrono::steady_clock::time_point last_gnss_data_time_;
+        std::optional<sensors::data::GNSSData> m_lastGnssData;
+        std::chrono::steady_clock::time_point m_lastImuDataTime;
+        std::chrono::steady_clock::time_point m_lastGnssDataTime;
 
         // Processing methods
         ProcessedData processCurrentTick();
@@ -59,6 +61,8 @@ namespace processData
         bool isDataOutdated(const std::chrono::steady_clock::time_point &data_time,
                             const std::chrono::steady_clock::time_point &current_time,
                             std::chrono::milliseconds max_age);
+
+        void run();
 
     public:
         DataProcessor(std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
@@ -69,7 +73,6 @@ namespace processData
 
         void start();
         void stop();
-        void run();
     };
 
     std::ostream &operator<<(std::ostream &os, const ProcessedData &data);

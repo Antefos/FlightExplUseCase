@@ -30,7 +30,6 @@ namespace scheduler
     class Scheduler;
 }
 
-
 using FaultFn = std::function<bool(double)>;
 
 namespace usecase
@@ -43,7 +42,6 @@ namespace usecase
         void run_gnss_dropout();
 
     private:
-        // Helper methods for setup/fault injection
         std::thread startAlarmMonitor(
             scheduler::Scheduler<fdir::Alarm> &alarmQueue,
             fdir::FDIR &fdir_system,

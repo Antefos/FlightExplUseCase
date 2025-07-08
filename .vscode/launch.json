@@ -1,15 +1,15 @@
 {
     "version": "0.2.0",
     "configurations": [
-        // MSVC Debugging:
+        // MSVC Debugging - Nominal:
         {
             "program": "${command:cmake.launchTargetPath}",
-            "name": "LaunchFlightUseCase (msvc)",
+            "name": "LaunchFlightUseCase (msvc) - Nominal",
             "request": "launch",
             "type": "cppvsdbg",
             "args": [
                 "nominal"
-            ], // nominal, gnss_dropout, imu_dropout
+            ],
             "environment": [
                 {
                     "name": "PATH",
@@ -21,14 +21,54 @@
             "console": "integratedTerminal",
             "internalConsoleOptions": "openOnSessionStart"
         },
-        // GDB Debugging:
+        // MSVC Debugging - GNSS Dropout:
         {
             "program": "${command:cmake.launchTargetPath}",
-            "name": "LaunchFlightUseCase (gdb)",
+            "name": "LaunchFlightUseCase (msvc) - GNSS Dropout",
+            "request": "launch",
+            "type": "cppvsdbg",
+            "args": [
+                "gnss_dropout"
+            ],
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
+                }
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "openOnSessionStart"
+        },
+        // MSVC Debugging - IMU Dropout:
+        {
+            "program": "${command:cmake.launchTargetPath}",
+            "name": "LaunchFlightUseCase (msvc) - IMU Dropout",
+            "request": "launch",
+            "type": "cppvsdbg",
+            "args": [
+                "imu_dropout"
+            ],
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
+                }
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "openOnSessionStart"
+        },
+        // GDB Debugging - Nominal:
+        {
+            "program": "${command:cmake.launchTargetPath}",
+            "name": "LaunchFlightUseCase (gdb) - Nominal",
             "request": "launch",
             "args": [
                 "nominal"
-            ], // nominal, gnss_dropout, imu_dropout
+            ],
             "environment": [
                 {
                     "name": "PATH",
@@ -49,22 +89,59 @@
                 }
             ]
         },
+        // GDB Debugging - GNSS Dropout:
         {
-            "name": "Release Build",
-            "type": "cppdbg",
+            "program": "${command:cmake.launchTargetPath}",
+            "name": "LaunchFlightUseCase (gdb) - GNSS Dropout",
             "request": "launch",
-            "program": "${workspaceFolder}/bin/release/FlightExplUseCase.exe",
             "args": [
-                "nominal"
+                "gnss_dropout"
             ],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "MIMode": "gdb",
-            "miDebuggerPath": "C:/msys64/mingw64/bin/gdb",
             "environment": [
                 {
                     "name": "PATH",
                     "value": "C:/msys64/mingw64/bin;${env:PATH}"
+                }
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "internalConsoleOptions": "openOnSessionStart",
+            "type": "cppdbg",
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/msys64/mingw64/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        // GDB Debugging - IMU Dropout:
+        {
+            "program": "${command:cmake.launchTargetPath}",
+            "name": "LaunchFlightUseCase (gdb) - IMU Dropout",
+            "request": "launch",
+            "args": [
+                "imu_dropout"
+            ],
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
+                }
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "internalConsoleOptions": "openOnSessionStart",
+            "type": "cppdbg",
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/msys64/mingw64/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
                 }
             ]
         }

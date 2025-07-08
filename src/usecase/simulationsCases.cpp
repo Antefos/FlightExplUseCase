@@ -13,8 +13,12 @@
 
 constexpr int SLEEP_DURATION_S = 10;
 constexpr int SLEEP_DURATION_MS = SLEEP_DURATION_S * 1000;
-constexpr int ALARM_CHECK_INTERVAL_MS = 100; // Check alarms every 100ms
-constexpr logger::LogLevel DEFAULT_LOG_LEVEL = logger::LogLevel::DBG;
+constexpr int ALARM_CHECK_INTERVAL_MS = 100; // 10Hz
+constexpr logger::LogLevel DEFAULT_LOG_LEVEL = logger::LogLevel::INFO;
+
+// Number of sensors is fixed by system requirements
+constexpr int NUM_IMU = 3;
+constexpr int NUM_GNSS = 2;
 
 namespace usecase
 {
@@ -95,35 +99,27 @@ namespace usecase
         logger::TraceLogger::setLogLevel(DEFAULT_LOG_LEVEL);
 
         // Queues for data passing
-        scheduler::Scheduler<sensors::data::IMUData> imu1Queue, imu2Queue, imu3Queue;
-        scheduler::Scheduler<sensors::data::GNSSData> gnss1Queue, gnss2Queue;
+        scheduler::Scheduler<sensors::data::IMUData> imuQueues[NUM_IMU];
+        scheduler::Scheduler<sensors::data::GNSSData> gnssQueues[NUM_GNSS];
         scheduler::Scheduler<processData::ProcessedData> processedQueue;
         scheduler::Scheduler<fdir::Alarm> alarmQueue;
 
-        // Create sensors
+        // Create sensors and queue references
         std::vector<sensors::IMUSensor> imus;
         std::vector<sensors::GNSSSensor> gnsses;
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues;
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues;
 
-        // Create IMU sensors
-        auto imu_queue_refs = {std::ref(imu1Queue), std::ref(imu2Queue), std::ref(imu3Queue)};
-        int imu_id = 1;
-        for (auto queue_ref : imu_queue_refs)
+        for (int i = 0; i < NUM_IMU; ++i)
         {
-            imus.emplace_back(imu_id, imu_faults[imu_id - 1], queue_ref.get());
-            imu_queues.push_back(queue_ref);
-            ++imu_id;
+            imus.emplace_back(i + 1, imu_faults[i], imuQueues[i]);
+            imu_queues.push_back(std::ref(imuQueues[i]));
         }
 
-        // Create GNSS sensors
-        auto gnss_queue_refs = {std::ref(gnss1Queue), std::ref(gnss2Queue)};
-        int gnss_id = 1;
-        for (auto queue_ref : gnss_queue_refs)
+        for (int i = 0; i < NUM_GNSS; ++i)
         {
-            gnsses.emplace_back(gnss_id, gnss_faults[gnss_id - 1], queue_ref.get());
-            gnss_queues.push_back(queue_ref);
-            ++gnss_id;
+            gnsses.emplace_back(i + 1, gnss_faults[i], gnssQueues[i]);
+            gnss_queues.push_back(std::ref(gnssQueues[i]));
         }
 
         // Create processor and FDIR system
@@ -154,8 +150,8 @@ namespace usecase
     {
         auto always_ok = [](double)
         { return true; };
-        std::vector<FaultFn> imu_faults = {always_ok, always_ok, always_ok};
-        std::vector<FaultFn> gnss_faults = {always_ok, always_ok};
+        std::vector<FaultFn> imu_faults(NUM_IMU, always_ok);
+        std::vector<FaultFn> gnss_faults(NUM_GNSS, always_ok);
 
         runSimulation("nominal", imu_faults, gnss_faults);
     }
@@ -171,9 +167,10 @@ namespace usecase
         { return t < 6.0; }; // IMU2 fails after 6s
         auto imu3_fault = [](double t)
         { return t < 9.0; }; // IMU3 fails after 9s
-
+        auto gnss1_fault = [](double t)
+        { return (t < 9.0); }; // GNSS1 fails 4.0-4.5s
         std::vector<FaultFn> imu_faults = {imu1_fault, imu2_fault, imu3_fault};
-        std::vector<FaultFn> gnss_faults = {always_ok, always_ok};
+        std::vector<FaultFn> gnss_faults(NUM_GNSS, gnss1_fault);
 
         runSimulation("IMU dropout", imu_faults, gnss_faults);
     }
@@ -184,11 +181,11 @@ namespace usecase
         auto always_ok = [](double)
         { return true; };
         auto gnss1_fault = [](double t)
-        { return (t < 4.0 ) || (t > 5); }; // GNSS1 fails 4.0-5.0s
+        { return (t < 4.0) || (t > 4.5); }; // GNSS1 fails 4.0-4.5s
         auto gnss2_fault = [](double t)
-        { return (t < 4.0) || (t > 6); }; // GNSS2 fails 4.5-6.0s
+        { return (t < 6.0) || (t > 6.5); }; // GNSS2 fails 6.0-6.5s
 
-        std::vector<FaultFn> imu_faults = {always_ok, always_ok, always_ok};
+        std::vector<FaultFn> imu_faults(NUM_IMU, always_ok);
         std::vector<FaultFn> gnss_faults = {gnss1_fault, gnss2_fault};
 
         runSimulation("GNSS dropout", imu_faults, gnss_faults);

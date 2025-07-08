@@ -4,64 +4,58 @@
 
 namespace logger
 {
-    std::mutex TraceLogger::logMutex;
-    std::ofstream TraceLogger::logFile;
-    LogLevel TraceLogger::currentLogLevel = LogLevel::TRACE; // Default to INFO level
+    std::mutex TraceLogger::m_logMutex;
+    std::ofstream TraceLogger::m_logFile;
+    LogLevel TraceLogger::m_currentLogLevel = LogLevel::TRACE; // Default to INFO level
 
     void TraceLogger::initLogFile(const std::string &filename)
     {
-        std::lock_guard<std::mutex> lock(logMutex);
+        std::lock_guard<std::mutex> lock(m_logMutex);
         if (std::filesystem::exists(filename))
         {
             std::filesystem::remove(filename);
         }
 
-        logFile.open(filename, std::ios::app);
-        if (!logFile)
+        m_logFile.open(filename, std::ios::app);
+        if (!m_logFile)
         {
             std::cerr << "Failed to open log file: " << filename << std::endl;
-        }
-
-        // Log initialization message with current log level
-        if (logFile.is_open())
-        {
         }
     }
 
     void TraceLogger::closeLogFile()
     {
-        std::lock_guard<std::mutex> lock(logMutex);
-        if (logFile.is_open())
+        std::lock_guard<std::mutex> lock(m_logMutex);
+        if (m_logFile.is_open())
         {
-            logFile.close();
+            m_logFile.close();
         }
     }
 
     void TraceLogger::log(LogLevel level, const std::string &message)
     {
-        // Double check - this should already be filtered by the macro
         if (!isLogLevelEnabled(level))
         {
             return;
         }
 
-        if (logFile.is_open())
+        if (m_logFile.is_open())
         {
-            std::lock_guard<std::mutex> lock(logMutex);
-            logFile << getTimestamp() << " [" << logLevelToString(level) << "] " << message << std::endl;
+            std::lock_guard<std::mutex> lock(m_logMutex);
+            m_logFile << getTimestamp() << " [" << logLevelToString(level) << "] " << message << std::endl;
         }
     }
 
     void TraceLogger::setLogLevel(LogLevel level)
     {
         TRC_INFO("Setting log level to " + logLevelToString(level));
-        std::lock_guard<std::mutex> lock(logMutex);
-        currentLogLevel = level;
+        std::lock_guard<std::mutex> lock(m_logMutex);
+        m_currentLogLevel = level;
     }
 
     bool TraceLogger::isLogLevelEnabled(LogLevel level)
     {
-        return static_cast<int>(level) >= static_cast<int>(currentLogLevel);
+        return static_cast<int>(level) >= static_cast<int>(m_currentLogLevel);
     }
 
     std::string TraceLogger::getTimestamp()

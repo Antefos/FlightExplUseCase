@@ -8,7 +8,7 @@ namespace sensors
 {
     class GNSSSensor : public BaseSensor<data::GNSSData>
     {
-        scheduler::Scheduler<data::GNSSData> &_queueGNSS;
+        scheduler::Scheduler<data::GNSSData> &m_queueGNSS;
 
     public:
         GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> &queueGNSS);

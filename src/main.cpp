@@ -7,35 +7,34 @@
 int main(int argc, char *argv[])
 {
     usecase::SimulationController sim;
-    std::string mode{argv[1]};
-
+    std::string simMode;
     if (argc < 2)
     {
-        TRC_INFO("No mode specified, running nominal simulation by default...");
+        TRC_INFO("No simMode specified, running nominal simulation by default...");
         logger::TraceLogger::initLogFile("nominal_flight_expl.log");
         sim.run_nominal();
     }
     else
     {
-        if (mode == "nominal")
+        simMode = argv[1];
+        if (simMode == "nominal")
         {
-
-            logger::TraceLogger::initLogFile(mode + "_flight_expl.log");
+            logger::TraceLogger::initLogFile(simMode + "_flight_expl.log");
             sim.run_nominal();
         }
-        else if (mode == "imu_dropout")
+        else if (simMode == "imu_dropout")
         {
-            logger::TraceLogger::initLogFile(mode + "_flight_expl.log");
+            logger::TraceLogger::initLogFile(simMode + "_flight_expl.log");
             sim.run_imu_dropout();
         }
-        else if (mode == "gnss_dropout")
+        else if (simMode == "gnss_dropout")
         {
-            logger::TraceLogger::initLogFile(mode + "_flight_expl.log");
+            logger::TraceLogger::initLogFile(simMode + "_flight_expl.log");
             sim.run_gnss_dropout();
         }
         else
         {
-            std::cout << "Unknown mode: " << mode << '\n';
+            std::cout << "Unknown simMode: " << simMode << '\n';
         }
     }
     logger::TraceLogger::closeLogFile();
