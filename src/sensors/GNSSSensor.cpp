@@ -2,7 +2,7 @@
 #include <chrono>
 #include <thread>
 
-static constexpr auto GNSS_SENSOR_PERIOD = std::chrono::milliseconds(50);
+static constexpr auto GNSS_SENSOR_PERIOD = std::chrono::milliseconds(50); // 20Hz
 namespace sensors
 {
     GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> &queueGNSS)
@@ -19,7 +19,8 @@ namespace sensors
             double t = duration_cast<duration<double>>(steady_clock::now() - start).count();
             if (m_fault(t))
             {
-                data::GNSSData data{steady_clock::now(), {3.0 + data::noise_gen(data::rng), 5.0 + data::noise_gen(data::rng), 10.0 + data::noise_gen(data::rng)}, m_id};
+                static double z{0.0};
+                data::GNSSData data{steady_clock::now(), {3.0 + data::noise_gen(data::rng), 5.0 + data::noise_gen(data::rng), (z += 0.5) + data::noise_gen(data::rng)}, m_id};
                 TRC_DBG("GNSSSensor: Generated data at " + data.toString());
                 m_queueGNSS.push(data);
             }

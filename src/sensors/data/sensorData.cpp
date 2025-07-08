@@ -5,7 +5,8 @@ namespace sensors
     {
         // Random noise
         std::default_random_engine rng(std::random_device{}());
-        std::normal_distribution<double> noise_gen(0.0, 0.01);
+        
+        std::normal_distribution<double> noise_gen(0.0, 0.05);
 
         std::string IMUData::toString() const
         {

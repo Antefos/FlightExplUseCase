@@ -2,7 +2,7 @@
 #include <chrono>
 #include <thread>
 
-static constexpr auto IMU_SENSOR_PERIOD = std::chrono::milliseconds(10);
+static constexpr auto IMU_SENSOR_PERIOD = std::chrono::milliseconds(10); // 100Hz
 namespace sensors
 {
     IMUSensor::IMUSensor(int id, FaultFn fn, scheduler::Scheduler<data::IMUData> &queueIMU)
@@ -19,7 +19,8 @@ namespace sensors
             double t = duration_cast<duration<double>>(steady_clock::now() - start).count();
             if (m_fault(t))
             {
-                data::IMUData data{steady_clock::now(), {1.0 + data::noise_gen(data::rng), 0.5 + data::noise_gen(data::rng), 0.0 + data::noise_gen(data::rng)}, m_id};
+                static double z{0.0};
+                data::IMUData data{steady_clock::now(), {0.0 + data::noise_gen(data::rng), 0.0 + data::noise_gen(data::rng), (z += 0.002) + data::noise_gen(data::rng)}, m_id};
                 TRC_DBG("IMUSensor: Generated data at " + data.toString());
                 m_queueIMU.push(data);
             }

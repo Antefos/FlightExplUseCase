@@ -13,8 +13,8 @@
 
 constexpr int SLEEP_DURATION_S = 10;
 constexpr int SLEEP_DURATION_MS = SLEEP_DURATION_S * 1000;
-constexpr int ALARM_CHECK_INTERVAL_MS = 66; // Check alarms every 66ms ->15Hz
-constexpr logger::LogLevel DEFAULT_LOG_LEVEL = logger::LogLevel::DBG;
+constexpr int ALARM_CHECK_INTERVAL_MS = 100; // 10Hz
+constexpr logger::LogLevel DEFAULT_LOG_LEVEL = logger::LogLevel::INFO;
 
 // Number of sensors is fixed by system requirements
 constexpr int NUM_IMU = 3;
@@ -167,9 +167,10 @@ namespace usecase
         { return t < 6.0; }; // IMU2 fails after 6s
         auto imu3_fault = [](double t)
         { return t < 9.0; }; // IMU3 fails after 9s
-
+        auto gnss1_fault = [](double t)
+        { return (t < 9.0); }; // GNSS1 fails 4.0-4.5s
         std::vector<FaultFn> imu_faults = {imu1_fault, imu2_fault, imu3_fault};
-        std::vector<FaultFn> gnss_faults(NUM_GNSS, always_ok);
+        std::vector<FaultFn> gnss_faults(NUM_GNSS, gnss1_fault);
 
         runSimulation("IMU dropout", imu_faults, gnss_faults);
     }
@@ -180,9 +181,9 @@ namespace usecase
         auto always_ok = [](double)
         { return true; };
         auto gnss1_fault = [](double t)
-        { return (t < 4.0) || (t > 5); }; // GNSS1 fails 4.0-5.0s
+        { return (t < 4.0) || (t > 4.5); }; // GNSS1 fails 4.0-4.5s
         auto gnss2_fault = [](double t)
-        { return (t < 4.0) || (t > 6); }; // GNSS2 fails 4.0-6.0s
+        { return (t < 6.0) || (t > 6.5); }; // GNSS2 fails 6.0-6.5s
 
         std::vector<FaultFn> imu_faults(NUM_IMU, always_ok);
         std::vector<FaultFn> gnss_faults = {gnss1_fault, gnss2_fault};

@@ -37,19 +37,19 @@ namespace fdir
         m_lastCheckTime = now;
 
         // Initialize IMU health status
-        for (size_t i = 0; i < m_imuQueues.size(); ++i)
+        for (int i = 0; i < static_cast<int>(m_imuQueues.size()); ++i)
         {
             SensorHealthStatus status;
-            status.m_sensorId = static_cast<int>(i + 1);
+            status.m_sensorId = i + 1;
             status.m_lastDataTime = now;
             m_imuHealth[status.m_sensorId] = status;
         }
 
         // Initialize GNSS health status
-        for (size_t i = 0; i < m_gnssQueues.size(); ++i)
+        for (int i = 0; i < m_gnssQueues.size(); ++i)
         {
             SensorHealthStatus status;
-            status.m_sensorId = static_cast<int>(i + 1);
+            status.m_sensorId = i + 1;
             status.m_lastDataTime = now;
             m_gnssHealth[status.m_sensorId] = status;
         }
@@ -64,7 +64,7 @@ namespace fdir
     {
         m_running = true;
         m_fdirThread = std::thread(&FDIR::run, this);
-        TRC_INFO("FDIR: Started fault detection and isolation system");
+        TRC_DBG("FDIR: Started fault detection and isolation system");
     }
 
     void FDIR::stop()
@@ -74,19 +74,18 @@ namespace fdir
         {
             m_fdirThread.join();
         }
-        TRC_INFO("FDIR: Stopped");
+        TRC_DBG("FDIR: Stopped");
     }
 
     void FDIR::run()
     {
         using namespace std::chrono;
         auto start = steady_clock::now();
-        auto period = 20ms; // Run FDIR at 50Hz (same as processor)
         auto next = start;
 
         while (m_running)
         {
-            next += period;
+            next += m_period;
             auto current_time = steady_clock::now();
 
             // Check processor health
@@ -212,7 +211,7 @@ namespace fdir
                     " has produced data at " + std::to_string(duration_cast<milliseconds>(current_time - status.m_lastDataTime).count()) + "ms since last check");
             if (status.m_isFailed)
             {
-                TRC_INFO("FDIR: " + sensor_type + " sensor " + std::to_string(sensor_id) + " recovered");
+                TRC_WARN("FDIR: " + sensor_type + " sensor " + std::to_string(sensor_id) + " recovered");
                 status.reset();
             }
         }
@@ -234,10 +233,10 @@ namespace fdir
                                    " consecutive intervals)",
                                sensor_id);
                 }
-                else if (status.m_isFailed)
+                if (status.m_isFailed && time_since_data > timeout * 1.5)
                 {
                     raiseAlarm(alarm_type,
-                               sensor_type + " STILL IN FAILURE (no data for " + std::to_string(time_since_data.count()) +
+                               sensor_type + " still in failure (no data for " + std::to_string(time_since_data.count()) +
                                    "ms, consecutive failures: " + std::to_string(status.m_consecutiveFailures) + ")",
                                sensor_id);
                 }
@@ -253,7 +252,7 @@ namespace fdir
         alarm.m_message = message;
         alarm.m_sensorId = sensor_id;
 
-        TRC_ERROR("FDIR ALARM: [" + alarmTypeToString(type) + "]: " + alarm.toString());
+        // TRC_ERROR("FDIR ALARM: [" + alarmTypeToString(type) + "]: " + alarm.toString());
         m_alarmQueue.push(std::move(alarm));
     }
 

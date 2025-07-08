@@ -11,6 +11,7 @@
 #include <unordered_map>
 #include <memory>
 
+static constexpr auto FDIR_PERIOD = std::chrono::milliseconds(50); // 20Hz
 namespace fdir
 {
     enum class AlarmType
@@ -50,10 +51,29 @@ namespace fdir
 
     class FDIR
     {
+    public:
+        static std::string alarmTypeToString(AlarmType type);
+
+        FDIR(scheduler::Scheduler<processData::ProcessedData> &processor_queue,
+             std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
+             std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
+             scheduler::Scheduler<Alarm> &alarm_queue);
+
+        ~FDIR();
+
+        void start();
+        void stop();
+
+        // Status reporting
+        void printSystemStatus() const;
+        int getFailedSensorCount() const;
+        bool isSystemHealthy() const;
+
     private:
         std::atomic<bool> m_running;
         static std::mutex m_FDIRMutex;
         std::thread m_fdirThread;
+        std::chrono::milliseconds m_period{FDIR_PERIOD};
 
         // Input queues for monitoring
         scheduler::Scheduler<processData::ProcessedData> &m_processorQueue;
@@ -73,7 +93,7 @@ namespace fdir
         // Configuration
         static constexpr int MAX_CONSECUTIVE_FAILURES = 3;
         static constexpr std::chrono::milliseconds PROCESSOR_TIMEOUT{100}; // 100ms for 50Hz processor
-        static constexpr std::chrono::milliseconds IMU_TIMEOUT{50};        // 50ms for 100Hz IMU
+        static constexpr std::chrono::milliseconds IMU_TIMEOUT{30};        // 30ms for 100Hz IMU
         static constexpr std::chrono::milliseconds GNSS_TIMEOUT{100};      // 100ms for 20Hz GNSS
 
         // Internal methods
@@ -84,25 +104,7 @@ namespace fdir
         void updateSensorStatus(std::unordered_map<int, SensorHealthStatus> &health_map,
                                 int sensor_id, bool has_data, AlarmType alarm_type);
         void raiseAlarm(AlarmType type, const std::string &message, int sensor_id = -1);
-
-    public:
-        static std::string alarmTypeToString(AlarmType type);
-
-        FDIR(scheduler::Scheduler<processData::ProcessedData> &processor_queue,
-             std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-             std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
-             scheduler::Scheduler<Alarm> &alarm_queue);
-
-        ~FDIR();
-
-        void start();
-        void stop();
         void run();
-
-        // Status reporting
-        void printSystemStatus() const;
-        int getFailedSensorCount() const;
-        bool isSystemHealthy() const;
     };
 
     std::ostream &operator<<(std::ostream &os, const Alarm &alarm);

@@ -10,7 +10,7 @@
 #include <optional>
 #include <memory>
 
-static constexpr auto PROCESS_DATA_PERIOD = std::chrono::milliseconds(20);
+static constexpr auto PROCESS_DATA_PERIOD = std::chrono::milliseconds(20); //50Hz
 namespace processData
 {
     struct ProcessedData

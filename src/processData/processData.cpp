@@ -4,44 +4,12 @@
 #include <iomanip>
 #include <algorithm>
 
+static constexpr auto kImuMaxAge = std::chrono::milliseconds(30); // 1.5 ticks of 50Hz
+static constexpr auto kGNSSMaxAge = std::chrono::milliseconds(100); // 1.5 ticks of 50Hz
+static constexpr auto kNoGnssTimeout = std::chrono::seconds(1); // 1 second for GNSS data
+constexpr auto kNoImuTimeout = std::chrono::milliseconds(50); //1 tick of 50Hz
 namespace processData
 {
-    std::string ProcessedData::toString() const
-    {
-        std::ostringstream oss;
-        oss << std::fixed << std::setprecision(3);
-        oss << "ProcessedData{";
-
-        if (m_hasValidImu)
-        {
-            oss << "IMU_avg=[" << m_avgRateIMU[0] << "," << m_avgRateIMU[1] << "," << m_avgRateIMU[2]
-                << "], count=" << m_validImuCount;
-        }
-        else
-        {
-            oss << "IMU=INVALID";
-        }
-
-        if (m_hasValidGnss)
-        {
-            oss << ", GNSS=[" << m_avgPositionGNSS[0] << "," << m_avgPositionGNSS[1] << "," << m_avgPositionGNSS[2] << "]";
-            if (m_gnssOutdated)
-                oss << "(OUTDATED)";
-        }
-        else
-        {
-            oss << ", GNSS=MISSING";
-        }
-
-        if (m_missingImuData)
-            oss << ", FLAG:NO_IMU";
-        if (m_missingGnssData)
-            oss << ", FLAG:NO_GNSS";
-
-        oss << "}";
-        return oss.str();
-    }
-
     std::ostream &operator<<(std::ostream &os, const ProcessedData &data)
     {
         os << data.toString();
@@ -69,7 +37,7 @@ namespace processData
     {
         m_running = true;
         m_processorThread = std::thread(&DataProcessor::run, this);
-        TRC_INFO("DataProcessor: Started processing data");
+        TRC_DBG("DataProcessor: Started processing data");
     }
 
     void DataProcessor::stop()
@@ -79,7 +47,7 @@ namespace processData
         {
             m_processorThread.join();
         }
-        TRC_INFO("DataProcessor: Stopped");
+        TRC_DBG("DataProcessor: Stopped");
     }
 
     void DataProcessor::run()
@@ -92,11 +60,9 @@ namespace processData
         {
             next += m_period;
 
-            // Process current tick
             ProcessedData processed = processCurrentTick();
 
-            // Log and output processed data
-            TRC_DBG("DataProcessor: " + processed.toString());
+            TRC_INFO("DataProcessor: " + processed.toString());
             m_outputQueue.push(std::move(processed));
 
             std::this_thread::sleep_until(next);
@@ -139,12 +105,17 @@ namespace processData
 
         // Check for missing data flags
         result.m_missingImuData = all_imu_data.empty() &&
-                                  duration_cast<milliseconds>(current_time - m_lastImuDataTime).count() > 100; // antefos  No IMU for >100ms
+                      duration_cast<milliseconds>(current_time - m_lastImuDataTime) > kNoImuTimeout;
 
-        if (duration_cast<milliseconds>(current_time - m_lastGnssDataTime).count() > 200)
+        if (duration_cast<milliseconds>(current_time - m_lastGnssDataTime) > kGNSSMaxAge)
+        {
+            // If no GNSS data received for more than kGNSSMaxAge, set missing flag
+            result.m_missingGnssData = true;
+        }
+        else
         {
             result.m_missingGnssData = all_gnss_data.empty() &&
-                                       duration_cast<milliseconds>(current_time - m_lastGnssDataTime).count() > 200; // antefos No GNSS for >200
+                                       duration_cast<milliseconds>(current_time - m_lastGnssDataTime) > kNoGnssTimeout;
         }
         return result;
     }
@@ -158,7 +129,7 @@ namespace processData
         std::vector<sensors::data::IMUData> valid_imu;
         for (const auto &data : imu_data)
         {
-            if (!isDataOutdated(data.m_timestamp, current_time, 50ms))
+            if (!isDataOutdated(data.m_timestamp, current_time, kImuMaxAge))
             {
                 valid_imu.push_back(data);
             }
@@ -221,8 +192,8 @@ namespace processData
             output.m_gnssTimestamp = m_lastGnssData->m_timestamp;
             output.m_hasValidGnss = true;
 
-            // Check if GNSS data is outdated (older than 1s)
-            output.m_gnssOutdated = isDataOutdated(m_lastGnssData->m_timestamp, current_time, 1000ms);
+            // Check if GNSS data is outdated (older than 3 tick)
+            output.m_gnssOutdated = isDataOutdated(m_lastGnssData->m_timestamp, current_time, kGNSSMaxAge);
 
             if (output.m_gnssOutdated)
             {
@@ -242,6 +213,42 @@ namespace processData
     {
         auto age = std::chrono::duration_cast<std::chrono::milliseconds>(current_time - data_time);
         return age > max_age;
+    }
+
+    std::string ProcessedData::toString() const
+    {
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(3);
+        oss << "ProcessedData{";
+
+        if (m_hasValidImu)
+        {
+            oss << "IMU_avg=[" << m_avgRateIMU[0] << "," << m_avgRateIMU[1] << "," << m_avgRateIMU[2]
+                << "], count=" << m_validImuCount;
+        }
+        else
+        {
+            oss << "IMU=INVALID";
+        }
+
+        if (m_hasValidGnss)
+        {
+            oss << ", GNSS=[" << m_avgPositionGNSS[0] << "," << m_avgPositionGNSS[1] << "," << m_avgPositionGNSS[2] << "]";
+            if (m_gnssOutdated)
+                oss << "(OUTDATED)";
+        }
+        else
+        {
+            oss << ", GNSS=INVALID";
+        }
+
+        if (m_missingImuData)
+            oss << ", FLAG:NO_IMU";
+        if (m_missingGnssData)
+            oss << ", FLAG:NO_GNSS";
+
+        oss << "}";
+        return oss.str();
     }
 
 } // namespace processData
