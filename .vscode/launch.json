@@ -1,66 +1,6 @@
 {
     "version": "0.2.0",
     "configurations": [
-        // MSVC Debugging - Nominal:
-        {
-            "program": "${command:cmake.launchTargetPath}",
-            "name": "LaunchFlightUseCase (msvc) - Nominal",
-            "request": "launch",
-            "type": "cppvsdbg",
-            "args": [
-                "nominal"
-            ],
-            "environment": [
-                {
-                    "name": "PATH",
-                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
-                }
-            ],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal",
-            "internalConsoleOptions": "openOnSessionStart"
-        },
-        // MSVC Debugging - GNSS Dropout:
-        {
-            "program": "${command:cmake.launchTargetPath}",
-            "name": "LaunchFlightUseCase (msvc) - GNSS Dropout",
-            "request": "launch",
-            "type": "cppvsdbg",
-            "args": [
-                "gnss_dropout"
-            ],
-            "environment": [
-                {
-                    "name": "PATH",
-                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
-                }
-            ],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal",
-            "internalConsoleOptions": "openOnSessionStart"
-        },
-        // MSVC Debugging - IMU Dropout:
-        {
-            "program": "${command:cmake.launchTargetPath}",
-            "name": "LaunchFlightUseCase (msvc) - IMU Dropout",
-            "request": "launch",
-            "type": "cppvsdbg",
-            "args": [
-                "imu_dropout"
-            ],
-            "environment": [
-                {
-                    "name": "PATH",
-                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
-                }
-            ],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal",
-            "internalConsoleOptions": "openOnSessionStart"
-        },
         // GDB Debugging - Nominal:
         {
             "program": "${command:cmake.launchTargetPath}",
@@ -69,10 +9,11 @@
             "args": [
                 "nominal"
             ],
+            "miDebuggerPath": "/usr/bin/gdb",
             "environment": [
                 {
                     "name": "PATH",
-                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
+                    "value": "/usr/bin:${env:PATH}"
                 }
             ],
             "stopAtEntry": false,
@@ -80,7 +21,6 @@
             "internalConsoleOptions": "openOnSessionStart",
             "type": "cppdbg",
             "MIMode": "gdb",
-            "miDebuggerPath": "C:/msys64/mingw64/bin/gdb.exe",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
@@ -97,10 +37,11 @@
             "args": [
                 "gnss_dropout"
             ],
+            "miDebuggerPath": "/usr/bin/gdb",
             "environment": [
                 {
                     "name": "PATH",
-                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
+                    "value": "/usr/bin:${env:PATH}"
                 }
             ],
             "stopAtEntry": false,
@@ -108,7 +49,6 @@
             "internalConsoleOptions": "openOnSessionStart",
             "type": "cppdbg",
             "MIMode": "gdb",
-            "miDebuggerPath": "C:/msys64/mingw64/bin/gdb.exe",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
@@ -125,10 +65,11 @@
             "args": [
                 "imu_dropout"
             ],
+            "miDebuggerPath": "/usr/bin/gdb",
             "environment": [
                 {
                     "name": "PATH",
-                    "value": "C:/msys64/mingw64/bin;${env:PATH}"
+                    "value": "/usr/bin:${env:PATH}"
                 }
             ],
             "stopAtEntry": false,
@@ -136,7 +77,6 @@
             "internalConsoleOptions": "openOnSessionStart",
             "type": "cppdbg",
             "MIMode": "gdb",
-            "miDebuggerPath": "C:/msys64/mingw64/bin/gdb.exe",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",

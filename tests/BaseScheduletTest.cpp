@@ -3,8 +3,9 @@
 using Clock = std::chrono::steady_clock;
 using TimePoint = Clock::time_point;
 
-class BaseSchedulerTest : public ::testing::Test {
-protected:
+class BaseSchedulerTest : public ::testing::Test
+{
+   protected:
     // You can use SetUp() and TearDown() if needed
     void SetUp() override {
         // Initialize resources if needed

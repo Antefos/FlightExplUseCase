@@ -6,13 +6,13 @@
 
 namespace sensors
 {
-    class GNSSSensor : public BaseSensor<data::GNSSData>
-    {
-        scheduler::Scheduler<data::GNSSData> &m_queueGNSS;
+class GNSSSensor : public BaseSensor<data::GNSSData>
+{
+    scheduler::Scheduler<data::GNSSData>& m_queueGNSS;
 
-    public:
-        GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData> &queueGNSS);
+   public:
+    GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData>& queueGNSS);
 
-        void run() override;
-    };
-} // namespace sensors
+    void run() override;
+};
+}  // namespace sensors

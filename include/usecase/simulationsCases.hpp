@@ -8,60 +8,52 @@
 // Forward declarations
 namespace sensors
 {
-    class IMUSensor;
-    class GNSSSensor;
-}
+class IMUSensor;
+class GNSSSensor;
+}  // namespace sensors
 
 namespace processData
 {
-    class DataProcessor;
+class DataProcessor;
 }
 
 namespace fdir
 {
-    class FDIR;
-    class Alarm;
+class FDIR;
+class Alarm;
 
-}
+}  // namespace fdir
 
 namespace scheduler
 {
-    template <typename T>
-    class Scheduler;
+template <typename T>
+class Scheduler;
 }
 
 using FaultFn = std::function<bool(double)>;
 
 namespace usecase
 {
-    class SimulationController
-    {
-    public:
-        void run_nominal();
-        void run_imu_dropout();
-        void run_gnss_dropout();
+class SimulationController
+{
+   public:
+    void run_nominal();
+    void run_imu_dropout();
+    void run_gnss_dropout();
 
-    private:
-        std::thread startAlarmMonitor(
-            scheduler::Scheduler<fdir::Alarm> &alarmQueue,
-            fdir::FDIR &fdir_system,
-            int duration_seconds);
+   private:
+    std::thread startAlarmMonitor(scheduler::Scheduler<fdir::Alarm>& alarmQueue, fdir::FDIR& fdir_system, int duration_seconds);
 
-        void startAllComponents(
-            std::vector<sensors::IMUSensor> &imus,
-            std::vector<sensors::GNSSSensor> &gnsses,
-            processData::DataProcessor &processor,
-            fdir::FDIR &fdir_system);
+    void startAllComponents(std::vector<sensors::IMUSensor>& imus,
+                            std::vector<sensors::GNSSSensor>& gnsses,
+                            processData::DataProcessor& processor,
+                            fdir::FDIR& fdir_system);
 
-        void stopAllComponents(
-            std::vector<sensors::IMUSensor> &imus,
-            std::vector<sensors::GNSSSensor> &gnsses,
-            processData::DataProcessor &processor,
-            fdir::FDIR &fdir_system);
+    void stopAllComponents(std::vector<sensors::IMUSensor>& imus,
+                           std::vector<sensors::GNSSSensor>& gnsses,
+                           processData::DataProcessor& processor,
+                           fdir::FDIR& fdir_system);
 
-        void runSimulation(
-            const std::string &scenario_name,
-            const std::vector<FaultFn> &imu_faults,
-            const std::vector<FaultFn> &gnss_faults);
-    };
-}
+    void runSimulation(const std::string& scenario_name, const std::vector<FaultFn>& imu_faults, const std::vector<FaultFn>& gnss_faults);
+};
+}  // namespace usecase

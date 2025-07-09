@@ -1,5 +1,5 @@
 {
-   "cmake.sourceDirectory": "C:/Users/smste/MyProjects/MyProjects/FlightExplUseCase",
+   "cmake.sourceDirectory": "/home/stefano/MyProject/FlightExplUseCase",
    "files.associations": {
       "any": "cpp",
       "array": "cpp",
@@ -89,6 +89,10 @@
       "codecvt": "cpp",
       "queue": "cpp",
       "xhash": "cpp",
-      "shared_mutex": "cpp"
+      "shared_mutex": "cpp",
+      "bitset": "cpp",
+      "complex": "cpp",
+      "source_location": "cpp",
+      "typeindex": "cpp"
    }
 }
