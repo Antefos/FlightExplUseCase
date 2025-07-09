@@ -92,7 +92,7 @@ namespace processData
                     output.m_timestamp - data.m_timestamp);
                 if (age <= kImuMaxAge)
                 {
-                    fresh_imu.push_back(data);
+                    fresh_imu.push_back(std::move(data));
                 }
             }
         }

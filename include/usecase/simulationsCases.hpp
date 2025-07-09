@@ -47,19 +47,17 @@ namespace usecase
             fdir::FDIR &fdir_system,
             int duration_seconds);
 
-        void startAllSensors(
+        void startAllComponents(
             std::vector<sensors::IMUSensor> &imus,
             std::vector<sensors::GNSSSensor> &gnsses,
             processData::DataProcessor &processor,
             fdir::FDIR &fdir_system);
 
-        void stopAllSensors(
+        void stopAllComponents(
             std::vector<sensors::IMUSensor> &imus,
             std::vector<sensors::GNSSSensor> &gnsses,
             processData::DataProcessor &processor,
             fdir::FDIR &fdir_system);
-
-        void printFinalStatus(fdir::FDIR &fdir_system, const std::string &scenario_name);
 
         void runSimulation(
             const std::string &scenario_name,

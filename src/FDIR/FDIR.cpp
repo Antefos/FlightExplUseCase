@@ -44,6 +44,9 @@ namespace fdir
 
     FDIR::~FDIR()
     {
+        printSystemStatus();
+        TRC_INFO("Failed sensors: " + std::to_string(getFailedSensorCount()));
+        TRC_INFO("System health: " + std::string(isSystemHealthy() ? "HEALTHY" : "DEGRADED"));
         stop();
     }
 
@@ -179,12 +182,6 @@ namespace fdir
             return "IMU_FAILURE";
         case AlarmType::SENSOR_FAILURE_GNSS:
             return "GNSS_FAILURE";
-        case AlarmType::PROCESSOR_INVALID_DATA:
-            return "PROCESSOR_INVALID_DATA";
-        case AlarmType::GNSS_DATA_OUTDATED:
-            return "GNSS_OUTDATED";
-        case AlarmType::SYSTEM_DEGRADED:
-            return "SYSTEM_DEGRADED";
         default:
             return "UNKNOWN";
         }

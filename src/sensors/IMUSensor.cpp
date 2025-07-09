@@ -22,7 +22,7 @@ namespace sensors
                 static double z{0.0};
                 data::IMUData data{steady_clock::now(), {0.0 + data::noise_gen(data::rng), 0.0 + data::noise_gen(data::rng), (z += 0.002) + data::noise_gen(data::rng)}, m_id};
                 TRC_DBG("IMUSensor: Generated data at " + data.toString());
-                m_queueIMU.push(data);
+                m_queueIMU.push(std::move(data));
             }
             else
             {
