@@ -4,10 +4,9 @@
 #include <iomanip>
 #include <algorithm>
 
-static constexpr auto kImuMaxAge = std::chrono::milliseconds(30); // 1.5 ticks of 50Hz
-static constexpr auto kGNSSMaxAge = std::chrono::milliseconds(100); // 1.5 ticks of 50Hz
-static constexpr auto kNoGnssTimeout = std::chrono::seconds(1); // 1 second for GNSS data
-constexpr auto kNoImuTimeout = std::chrono::milliseconds(50); //1 tick of 50Hz
+static constexpr auto kImuMaxAge = std::chrono::milliseconds(30); // Max age for IMU data
+static constexpr auto kGnssMaxAge = std::chrono::seconds(1); // 1 second for GNSS staleness
+
 namespace processData
 {
     std::ostream &operator<<(std::ostream &os, const ProcessedData &data)
@@ -23,9 +22,6 @@ namespace processData
         : m_running(false), m_imuQueues(std::move(imu_queues)), m_gnssQueues(std::move(gnss_queues)),
           m_outputQueue(output_queue)
     {
-        auto now = std::chrono::steady_clock::now();
-        m_lastImuDataTime = now;
-        m_lastGnssDataTime = now;
     }
 
     DataProcessor::~DataProcessor()
@@ -53,8 +49,7 @@ namespace processData
     void DataProcessor::run()
     {
         using namespace std::chrono;
-        auto start = steady_clock::now();
-        auto next = start;
+        auto next = steady_clock::now();
 
         while (m_running)
         {
@@ -71,77 +66,42 @@ namespace processData
 
     ProcessedData DataProcessor::processCurrentTick()
     {
-        using namespace std::chrono;
-        auto current_time = steady_clock::now();
+        auto current_time = std::chrono::steady_clock::now();
 
         ProcessedData result;
         result.m_timestamp = current_time;
 
-        // Collect all IMU data from queues
-        std::vector<sensors::data::IMUData> all_imu_data;
-        for (auto &queue_ref : m_imuQueues)
-        {
-            auto imu_data = queue_ref.get().pop_all();
-            all_imu_data.insert(all_imu_data.end(),
-                                std::make_move_iterator(imu_data.begin()),
-                                std::make_move_iterator(imu_data.end()));
-        }
+        // Process IMU and GNSS data
+        processIMUData(result);
+        processGNSSData(result);
 
-        // Collect all GNSS data from queues
-        std::vector<sensors::data::GNSSData> all_gnss_data;
-        for (auto &queue_ref : m_gnssQueues)
-        {
-            auto gnss_data = queue_ref.get().pop_all();
-            all_gnss_data.insert(all_gnss_data.end(),
-                                 std::make_move_iterator(gnss_data.begin()),
-                                 std::make_move_iterator(gnss_data.end()));
-        }
-
-        // Process IMU data
-        averageIMUData(all_imu_data, result);
-
-        // Process GNSS data
-        processGNSSData(all_gnss_data, result);
-
-        // Check for missing data flags
-        result.m_missingImuData = all_imu_data.empty() &&
-                      duration_cast<milliseconds>(current_time - m_lastImuDataTime) > kNoImuTimeout;
-
-        if (duration_cast<milliseconds>(current_time - m_lastGnssDataTime) > kGNSSMaxAge)
-        {
-            // If no GNSS data received for more than kGNSSMaxAge, set missing flag
-            result.m_missingGnssData = true;
-        }
-        else
-        {
-            result.m_missingGnssData = all_gnss_data.empty() &&
-                                       duration_cast<milliseconds>(current_time - m_lastGnssDataTime) > kNoGnssTimeout;
-        }
         return result;
     }
 
-    void DataProcessor::averageIMUData(const std::vector<sensors::data::IMUData> &imu_data, ProcessedData &output)
+    void DataProcessor::processIMUData(ProcessedData &output)
     {
-        using namespace std::chrono;
-        auto current_time = output.m_timestamp;
-
-        // Filter out outdated IMU data (older than 50ms for 100Hz sensors)
-        std::vector<sensors::data::IMUData> valid_imu;
-        for (const auto &data : imu_data)
+        // Collect fresh IMU data directly
+        std::vector<sensors::data::IMUData> fresh_imu;
+        
+        for (auto &queue_ref : m_imuQueues)
         {
-            if (!isDataOutdated(data.m_timestamp, current_time, kImuMaxAge))
+            auto imu_data = queue_ref.get().pop_all();
+            for (const auto &data : imu_data)
             {
-                valid_imu.push_back(data);
+                auto age = std::chrono::duration_cast<std::chrono::milliseconds>(
+                    output.m_timestamp - data.m_timestamp);
+                if (age <= kImuMaxAge)
+                {
+                    fresh_imu.push_back(data);
+                }
             }
         }
 
-        if (!valid_imu.empty())
+        if (!fresh_imu.empty())
         {
-            m_lastImuDataTime = current_time;
-
-            // Average the valid IMU readings
+            // Average fresh IMU readings
             double sum_rate[3] = {0.0, 0.0, 0.0};
-            for (const auto &data : valid_imu)
+            for (const auto &data : fresh_imu)
             {
                 for (int i = 0; i < 3; ++i)
                 {
@@ -151,40 +111,56 @@ namespace processData
 
             for (int i = 0; i < 3; ++i)
             {
-                output.m_avgRateIMU[i] = sum_rate[i] / valid_imu.size();
+                output.m_avgRateIMU[i] = sum_rate[i] / fresh_imu.size();
             }
 
+            // Store averaged result as last valid IMU data
+            sensors::data::IMUData avgImuData;
+            avgImuData.m_timestamp = output.m_timestamp;
+            avgImuData.m_rate[0] = output.m_avgRateIMU[0];
+            avgImuData.m_rate[1] = output.m_avgRateIMU[1];
+            avgImuData.m_rate[2] = output.m_avgRateIMU[2];
+            avgImuData.m_id = -1; // Indicates averaged data
+            
+            m_lastValidImuData = avgImuData;
+
             output.m_hasValidImu = true;
-            output.m_validImuCount = static_cast<int>(valid_imu.size());
+            output.m_validImuCount = static_cast<int>(fresh_imu.size());
         }
         else
         {
+            // No fresh IMU data - use last valid values for display but mark as invalid
+            if (m_lastValidImuData)
+            {
+                for (int i = 0; i < 3; ++i)
+                {
+                    output.m_avgRateIMU[i] = m_lastValidImuData->m_rate[i];
+                }
+            }
+            
             output.m_hasValidImu = false;
             output.m_validImuCount = 0;
         }
     }
 
-    void DataProcessor::processGNSSData(const std::vector<sensors::data::GNSSData> &gnss_data, ProcessedData &output)
+    void DataProcessor::processGNSSData(ProcessedData &output)
     {
-        using namespace std::chrono;
-        auto current_time = output.m_timestamp;
-
-        // Find the most recent GNSS data
-        if (!gnss_data.empty())
+        // Find newest GNSS data directly
+        for (auto &queue_ref : m_gnssQueues)
         {
-            auto latest_gnss = std::max_element(gnss_data.begin(), gnss_data.end(),
-                                                [](const sensors::data::GNSSData &a, const sensors::data::GNSSData &b)
-                                                {
-                                                    return a.m_timestamp < b.m_timestamp;
-                                                });
-
-            m_lastGnssData = *latest_gnss;
-            m_lastGnssDataTime = current_time;
+            auto gnss_data = queue_ref.get().pop_all();
+            for (const auto &data : gnss_data)
+            {
+                if (!m_lastGnssData || data.m_timestamp > m_lastGnssData->m_timestamp)
+                {
+                    m_lastGnssData = data;
+                }
+            }
         }
 
-        // Use the most recent GNSS data (either from this tick or stored)
         if (m_lastGnssData)
         {
+            // Always use last available GNSS position
             for (int i = 0; i < 3; ++i)
             {
                 output.m_avgPositionGNSS[i] = m_lastGnssData->m_position[i];
@@ -192,13 +168,10 @@ namespace processData
             output.m_gnssTimestamp = m_lastGnssData->m_timestamp;
             output.m_hasValidGnss = true;
 
-            // Check if GNSS data is outdated (older than 3 tick)
-            output.m_gnssOutdated = isDataOutdated(m_lastGnssData->m_timestamp, current_time, kGNSSMaxAge);
-
-            if (output.m_gnssOutdated)
-            {
-                TRC_WARN("DataProcessor: GNSS data is outdated (>1s old)");
-            }
+            // Check if GNSS data is outdated
+            auto age = std::chrono::duration_cast<std::chrono::milliseconds>(
+                output.m_timestamp - m_lastGnssData->m_timestamp);
+            output.m_gnssOutdated = (age > kGnssMaxAge);
         }
         else
         {
@@ -207,28 +180,31 @@ namespace processData
         }
     }
 
-    bool DataProcessor::isDataOutdated(const std::chrono::steady_clock::time_point &data_time,
-                                       const std::chrono::steady_clock::time_point &current_time,
-                                       std::chrono::milliseconds max_age)
-    {
-        auto age = std::chrono::duration_cast<std::chrono::milliseconds>(current_time - data_time);
-        return age > max_age;
-    }
-
     std::string ProcessedData::toString() const
     {
         std::ostringstream oss;
         oss << std::fixed << std::setprecision(3);
         oss << "ProcessedData{";
 
+        // Always show IMU values if available, with validity indicator
         if (m_hasValidImu)
         {
-            oss << "IMU_avg=[" << m_avgRateIMU[0] << "," << m_avgRateIMU[1] << "," << m_avgRateIMU[2]
+            oss << "IMU=[" << m_avgRateIMU[0] << "," << m_avgRateIMU[1] << "," << m_avgRateIMU[2]
                 << "], count=" << m_validImuCount;
         }
         else
         {
-            oss << "IMU=INVALID";
+            // Check if we have values to display (even if outdated)
+            bool hasImuValues = (m_avgRateIMU[0] != 0.0 || m_avgRateIMU[1] != 0.0 || m_avgRateIMU[2] != 0.0);
+            if (hasImuValues)
+            {
+                oss << "IMU=[" << m_avgRateIMU[0] << "," << m_avgRateIMU[1] << "," << m_avgRateIMU[2]
+                    << "](OUTDATED)";
+            }
+            else
+            {
+                oss << "IMU=NONE";
+            }
         }
 
         if (m_hasValidGnss)
@@ -239,13 +215,8 @@ namespace processData
         }
         else
         {
-            oss << ", GNSS=INVALID";
+            oss << ", GNSS=NONE";
         }
-
-        if (m_missingImuData)
-            oss << ", FLAG:NO_IMU";
-        if (m_missingGnssData)
-            oss << ", FLAG:NO_GNSS";
 
         oss << "}";
         return oss.str();
