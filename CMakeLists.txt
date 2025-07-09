@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.12)
 
 #####################
-#      Project      #
+# Project Settings  #
 #####################
 
 set(LOCAL_PROJECT_NAME "FlightExplUseCase")
@@ -17,29 +17,15 @@ project(${LOCAL_PROJECT_NAME}
 set(CMAKE_CXX_STANDARD 17)
 
 #####################
-#    Directories    #
+# Directory Paths   #
 #####################
 
 set(INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
 set(SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
-set(PWD_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 
 #####################
-#     Sources       #
+# Source Files      #
 #####################
-
-set(HEADERS
-    ${INCLUDE_DIR}/scheduler/Scheduler.hpp
-    ${INCLUDE_DIR}/logger/TraceLogger.hpp
-    ${INCLUDE_DIR}/sensors/data/sensorData.hpp
-    ${INCLUDE_DIR}/sensors/BaseSensor.hpp
-    ${INCLUDE_DIR}/sensors/IMUSensor.hpp
-    ${INCLUDE_DIR}/sensors/GNSSSensor.hpp
-    ${INCLUDE_DIR}/FDIR/FDIR.hpp
-    ${INCLUDE_DIR}/processData/processData.hpp
-    ${INCLUDE_DIR}/usecase/simulationsCases.hpp
-    ${INCLUDE_DIR}/BaseComponent.hpp
-)
 
 set(SOURCES
     ${SRC_DIR}/main.cpp
@@ -53,34 +39,18 @@ set(SOURCES
 )
 
 #####################
-#   Build Targets   #
+# Build Targets     #
 #####################
 
-add_library(${LOCAL_PROJECT_NAME}_lib STATIC ${SOURCES} ${HEADERS})
+# Create static library
+add_library(${LOCAL_PROJECT_NAME}_lib STATIC ${SOURCES})
 target_include_directories(${LOCAL_PROJECT_NAME}_lib PUBLIC ${INCLUDE_DIR})
 
+# Create executable
 add_executable(${LOCAL_PROJECT_NAME} ${SRC_DIR}/main.cpp)
 target_link_libraries(${LOCAL_PROJECT_NAME} PRIVATE ${LOCAL_PROJECT_NAME}_lib)
 target_include_directories(${LOCAL_PROJECT_NAME} PRIVATE ${INCLUDE_DIR})
 
+# Set output directories for binaries and libraries
 set_target_properties(${LOCAL_PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin")
 set_target_properties(${LOCAL_PROJECT_NAME}_lib PROPERTIES ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/lib")
-
-#####################
-#   Compilation     #
-#####################
-
-set(DEFINES)
-set(OPTIONS)
-
-target_compile_definitions(${LOCAL_PROJECT_NAME}_lib PRIVATE ${DEFINES})
-target_compile_options(${LOCAL_PROJECT_NAME}_lib PRIVATE ${OPTIONS})
-
-#####################
-#   Dependencies    #
-#####################
-
-# enable_testing()
-# include(CTest)
-# add_subdirectory(lib/googletest)
-# add_subdirectory(tests)

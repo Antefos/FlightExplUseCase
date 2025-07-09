@@ -15,12 +15,12 @@ class BaseSensor {
 note for BaseSensor "Template: BaseSensor<T>"
 
 class IMUSensor {
-    - m_queueIMU : Scheduler
+    - m_queueIMU : TaskQueue
     + IMUSensor()
     + run()
 }
 class GNSSSensor {
-    - m_queueGNSS : Scheduler
+    - m_queueGNSS : TaskQueue
     + GNSSSensor()
     + run()
 }
@@ -39,14 +39,14 @@ class GNSSData {
     + toString()
 }
 
-%% ==== Scheduler ====
-class Scheduler {
+%% ==== TaskQueue ====
+class TaskQueue {
     - m_schedQueue : queue
     - m_schedMutex : mutex
     + push(val)
     + pop_all() : vector
 }
-note for Scheduler "Template: Scheduler<T>"
+note for TaskQueue "Template: TaskQueue<T>"
 
 %% ==== Processing ====
 class ProcessedData {
@@ -66,9 +66,9 @@ class ProcessedData {
 class DataProcessor {
     - m_running : atomic\<bool\>
     - m_processorThread : thread
-    - m_imuQueues : vector<Scheduler>
-    - m_gnssQueues : vector<Scheduler>
-    - m_outputQueue : Scheduler
+    - m_imuQueues : vector<TaskQueue>
+    - m_gnssQueues : vector<TaskQueue>
+    - m_outputQueue : TaskQueue
     - m_lastGnssData : optional\<GNSSData\>
     - m_lastImuDataTime : chrono::steady_clock::time_point
     - m_lastGnssDataTime : chrono::steady_clock::time_point
@@ -81,10 +81,10 @@ class DataProcessor {
 class FDIR {
     - m_running : atomic\<bool\>
     - m_fdirThread : thread
-    - m_processorQueue : Scheduler
-    - m_imuQueues : vector<Scheduler>
-    - m_gnssQueues : vector<Scheduler>
-    - m_alarmQueue : Scheduler
+    - m_processorQueue : TaskQueue
+    - m_imuQueues : vector<TaskQueue>
+    - m_gnssQueues : vector<TaskQueue>
+    - m_alarmQueue : TaskQueue
     - m_imuHealth : map\<int, SensorHealthStatus\>
     - m_gnssHealth : map\<int, SensorHealthStatus\>
     - m_lastProcessorOutput : chrono::steady_clock::time_point
@@ -137,15 +137,15 @@ class SimulationController {
 %% ==== Relationships ====
 IMUSensor --|> BaseSensor
 GNSSSensor --|> BaseSensor
-IMUSensor --> Scheduler
-GNSSSensor --> Scheduler
+IMUSensor --> TaskQueue
+GNSSSensor --> TaskQueue
 IMUSensor ..> IMUData
 GNSSSensor ..> GNSSData
 
-DataProcessor --> Scheduler
+DataProcessor --> TaskQueue
 DataProcessor ..> ProcessedData
 
-FDIR --> Scheduler
+FDIR --> TaskQueue
 FDIR ..> Alarm
 FDIR ..> SensorHealthStatus
 

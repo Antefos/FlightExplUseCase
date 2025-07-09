@@ -3,7 +3,7 @@
 #include "BaseSensor.hpp"
 #include "data/sensorData.hpp"
 #include "logger/TraceLogger.hpp"
-#include "scheduler/Scheduler.hpp"
+#include "taskqueue/TaskQueue.hpp"
 
 using FaultFn = std::function<bool(double)>;
 namespace sensors
@@ -11,10 +11,10 @@ namespace sensors
 
 class IMUSensor : public BaseComponent, public BaseSensor
 {
-    scheduler::Scheduler<data::IMUData>& m_queueIMU;
+    taskqueue::TaskQueue<data::IMUData>& m_queueIMU;
 
    public:
-    IMUSensor(int id, FaultFn fn, scheduler::Scheduler<data::IMUData>& queueIMU);
+    IMUSensor(int id, FaultFn fn, taskqueue::TaskQueue<data::IMUData>& queueIMU);
 
     void run() override;
 };

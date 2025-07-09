@@ -19,10 +19,10 @@ std::ostream& operator<<(std::ostream& os, const Alarm& alarm) {
     return os;
 }
 
-FDIR::FDIR(scheduler::Scheduler<processData::ProcessedData>& processor_queue,
-           std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-           std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
-           scheduler::Scheduler<Alarm>& alarm_queue)
+FDIR::FDIR(taskqueue::TaskQueue<processData::ProcessedData>& processor_queue,
+           std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> imu_queues,
+           std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> gnss_queues,
+           taskqueue::TaskQueue<Alarm>& alarm_queue)
     : BaseComponent(FDIR_PERIOD),
       m_processorQueue(processor_queue),
       m_imuQueues(std::move(imu_queues)),

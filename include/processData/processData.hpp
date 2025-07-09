@@ -2,7 +2,7 @@
 
 #include "BaseComponent.hpp"
 #include "sensors/data/sensorData.hpp"
-#include "scheduler/Scheduler.hpp"
+#include "taskqueue/TaskQueue.hpp"
 #include "logger/TraceLogger.hpp"
 #include <vector>
 #include <chrono>
@@ -34,9 +34,9 @@ struct ProcessedData {
 class DataProcessor : public BaseComponent
 {
    private:
-    std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> m_imuQueues;
-    std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> m_gnssQueues;
-    scheduler::Scheduler<ProcessedData>& m_outputQueue;
+    std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> m_imuQueues;
+    std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> m_gnssQueues;
+    taskqueue::TaskQueue<ProcessedData>& m_outputQueue;
 
     // Consistent approach: use std::optional for both sensors with proper data types
     std::optional<sensors::data::IMUData> m_lastValidImuData;
@@ -48,9 +48,9 @@ class DataProcessor : public BaseComponent
     void processGNSSData(ProcessedData& output);
 
    public:
-    DataProcessor(std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-                  std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
-                  scheduler::Scheduler<ProcessedData>& output_queue);
+    DataProcessor(std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> imu_queues,
+                  std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> gnss_queues,
+                  taskqueue::TaskQueue<ProcessedData>& output_queue);
 
     ~DataProcessor() override;
 };

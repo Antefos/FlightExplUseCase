@@ -59,7 +59,7 @@ The system demonstrates real-world aerospace software challenges including:
 ├───────┼────────────┼────────────┼───────────┼──────────┼───────┤
 │       │            │            │           │          │       │
 │  ┌────▼────────────▼────────────▼───────────▼──────────▼─────┐ │
-│  │              Thread-Safe Scheduler Queues                 │ │
+│  │              Thread-Safe TaskQueue Queues                 │ │
 │  └────┬─────────────────────────────────────────────────┬────┘ │
 ├───────┼─────────────────────────────────────────────────┼──────┤
 │  ┌────▼─────────────────────────────────────────────────▼────┐ │
@@ -211,8 +211,8 @@ make clean
 ```
 FlightExplUseCase/
 ├── include/                    # Header files
-│   ├── scheduler/              # Thread-safe queue implementation
-│   │   └── Scheduler.hpp
+│   ├── taskqueue/              # Thread-safe queue implementation
+│   │   └── TaskQueue.hpp
 │   ├── sensors/                # Sensor framework
 │   │   ├── BaseSensor.hpp      # Template base class
 │   │   ├── IMUSensor.hpp       # IMU sensor implementation
@@ -229,7 +229,7 @@ FlightExplUseCase/
 │       └── simulationsCases.hpp
 ├── src/                        # Implementation files
 │   ├── main.cpp               # Application entry point
-│   ├── scheduler/
+│   ├── taskqueue/
 │   ├── sensors/
 │   ├── processData/
 │   ├── FDIR/

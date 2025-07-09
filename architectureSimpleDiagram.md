@@ -6,24 +6,24 @@ class GNSSSensor
 class DataProcessor
 class FDIR
 class SimulationController
-class Scheduler
+class TaskQueue
 class TraceLogger
 
 %% Dependencies between main modules and data flow
-IMUSensor --> Scheduler : pushes IMUData
-GNSSSensor --> Scheduler : pushes GNSSData
+IMUSensor --> TaskQueue : pushes IMUData
+GNSSSensor --> TaskQueue : pushes GNSSData
 
-DataProcessor --> Scheduler : reads IMUData, GNSSData
-DataProcessor --> Scheduler : writes ProcessedData
+DataProcessor --> TaskQueue : reads IMUData, GNSSData
+DataProcessor --> TaskQueue : writes ProcessedData
 
-FDIR --> Scheduler : reads ProcessedData, IMUData, GNSSData
-FDIR --> Scheduler : writes Alarm
+FDIR --> TaskQueue : reads ProcessedData, IMUData, GNSSData
+FDIR --> TaskQueue : writes Alarm
 
 SimulationController ..> IMUSensor : controls
 SimulationController ..> GNSSSensor : controls
 SimulationController ..> DataProcessor : controls
 SimulationController ..> FDIR : controls
-SimulationController ..> Scheduler : configures
+SimulationController ..> TaskQueue : configures
 
 %% TraceLogger usage
 IMUSensor ..> TraceLogger : logs events
@@ -43,9 +43,9 @@ GNSSSensor --|> GNSSData
 DataProcessor --|> ProcessedData
 FDIR --|> Alarm
 
-%% Show what is pushed to Scheduler
-Scheduler o-- IMUData
-Scheduler o-- GNSSData
-Scheduler o-- ProcessedData
-Scheduler o-- Alarm
+%% Show what is pushed to TaskQueue
+TaskQueue o-- IMUData
+TaskQueue o-- GNSSData
+TaskQueue o-- ProcessedData
+TaskQueue o-- Alarm
 ```

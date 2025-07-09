@@ -5,7 +5,8 @@
 static constexpr auto GNSS_SENSOR_PERIOD = std::chrono::milliseconds(50);  // 20Hz
 namespace sensors
 {
-GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData>& queueGNSS) : BaseComponent(GNSS_SENSOR_PERIOD), BaseSensor(id, fn), m_queueGNSS(queueGNSS) {
+GNSSSensor::GNSSSensor(int id, FaultFn fn, taskqueue::TaskQueue<data::GNSSData>& queueGNSS)
+    : BaseComponent(GNSS_SENSOR_PERIOD), BaseSensor(id, fn), m_queueGNSS(queueGNSS) {
 }
 
 void GNSSSensor::run() {
