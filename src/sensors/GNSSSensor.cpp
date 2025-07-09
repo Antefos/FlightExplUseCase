@@ -5,16 +5,15 @@
 static constexpr auto GNSS_SENSOR_PERIOD = std::chrono::milliseconds(50);  // 20Hz
 namespace sensors
 {
-GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData>& queueGNSS) : BaseSensor(id, fn), m_queueGNSS(queueGNSS) {
-    m_sensorPeriod = GNSS_SENSOR_PERIOD;
+GNSSSensor::GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData>& queueGNSS) : BaseComponent(GNSS_SENSOR_PERIOD), BaseSensor(id, fn), m_queueGNSS(queueGNSS) {
 }
 
 void GNSSSensor::run() {
     using namespace std::chrono;
     const auto start = steady_clock::now();
-    auto next = start + m_sensorPeriod;
+    auto next = start + m_period;
     while (m_running.load()) {
-        next += m_sensorPeriod;
+        next += m_period;
         double t = duration_cast<duration<double>>(steady_clock::now() - start).count();
         if (m_fault(t)) {
             static double z{ 0.0 };

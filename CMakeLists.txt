@@ -38,6 +38,7 @@ set(HEADERS
     ${INCLUDE_DIR}/FDIR/FDIR.hpp
     ${INCLUDE_DIR}/processData/processData.hpp
     ${INCLUDE_DIR}/usecase/simulationsCases.hpp
+    ${INCLUDE_DIR}/BaseComponent.hpp
 )
 
 set(SOURCES

@@ -17,25 +17,11 @@ std::ostream& operator<<(std::ostream& os, const ProcessedData& data) {
 DataProcessor::DataProcessor(std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
                              std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
                              scheduler::Scheduler<ProcessedData>& output_queue)
-    : m_running(false), m_imuQueues(std::move(imu_queues)), m_gnssQueues(std::move(gnss_queues)), m_outputQueue(output_queue) {
+    : BaseComponent(PROCESS_DATA_PERIOD), m_imuQueues(std::move(imu_queues)), m_gnssQueues(std::move(gnss_queues)), m_outputQueue(output_queue) {
 }
 
 DataProcessor::~DataProcessor() {
     stop();
-}
-
-void DataProcessor::start() {
-    m_running = true;
-    m_processorThread = std::thread(&DataProcessor::run, this);
-    TRC_DBG("DataProcessor: Started processing data");
-}
-
-void DataProcessor::stop() {
-    m_running = false;
-    if (m_processorThread.joinable()) {
-        m_processorThread.join();
-    }
-    TRC_DBG("DataProcessor: Stopped");
 }
 
 void DataProcessor::run() {

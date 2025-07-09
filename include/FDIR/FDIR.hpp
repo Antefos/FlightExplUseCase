@@ -1,5 +1,5 @@
 #pragma once
-
+#include "BaseComponent.hpp"
 #include "processData/processData.hpp"
 #include "sensors/data/sensorData.hpp"
 #include "scheduler/Scheduler.hpp"
@@ -25,7 +25,7 @@ struct Alarm {
     std::string toString() const;
 };
 
-class FDIR
+class FDIR : public BaseComponent  // Base class for FDIR components
 {
    public:
     static std::string alarmTypeToString(AlarmType type);
@@ -35,21 +35,13 @@ class FDIR
          std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
          scheduler::Scheduler<Alarm>& alarm_queue);
 
-    ~FDIR();
-
-    void start();
-    void stop();
+    ~FDIR() override;
 
     void printSystemStatus() const;
     int getFailedSensorCount() const;
     bool isSystemHealthy() const;
 
    private:
-    std::atomic<bool> m_running;
-    static std::mutex m_FDIRMutex;
-    std::thread m_fdirThread;
-    std::chrono::milliseconds m_period{ FDIR_PERIOD };
-
     scheduler::Scheduler<processData::ProcessedData>& m_processorQueue;
     std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> m_imuQueues;
     std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> m_gnssQueues;
@@ -65,7 +57,7 @@ class FDIR
     static constexpr int MAX_PROCESSOR_MISS = 5;  // 5 * 20ms = 100ms
 
     // Modular methods
-    void run();
+    void run() override;
     void checkProcessorHealth();
     void checkSensorHealth();
     void checkIMUHealth();
