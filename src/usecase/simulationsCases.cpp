@@ -11,8 +11,7 @@
 #include <vector>
 #include <chrono>
 
-constexpr int SLEEP_DURATION_S = 10;
-constexpr int SLEEP_DURATION_MS = SLEEP_DURATION_S * 1000;
+constexpr int SIM_DURATION_S = 10;
 constexpr int ALARM_CHECK_INTERVAL_MS = 100; // 10Hz
 constexpr logger::LogLevel DEFAULT_LOG_LEVEL = logger::LogLevel::INFO;
 
@@ -43,7 +42,7 @@ namespace usecase
     }
 
     // Helper function to create and start all sensors
-    void SimulationController::startAllSensors(
+    void SimulationController::startAllComponents(
         std::vector<sensors::IMUSensor> &imus,
         std::vector<sensors::GNSSSensor> &gnsses,
         processData::DataProcessor &processor,
@@ -62,7 +61,7 @@ namespace usecase
     }
 
     // Helper function to stop all sensors
-    void SimulationController::stopAllSensors(
+    void SimulationController::stopAllComponents(
         std::vector<sensors::IMUSensor> &imus,
         std::vector<sensors::GNSSSensor> &gnsses,
         processData::DataProcessor &processor,
@@ -78,15 +77,6 @@ namespace usecase
         {
             gnss.stop();
         }
-    }
-
-    // Helper function to print final status
-    void SimulationController::printFinalStatus(fdir::FDIR &fdir_system, const std::string &scenario_name)
-    {
-        fdir_system.printSystemStatus();
-        TRC_INFO("Failed sensors: " + std::to_string(fdir_system.getFailedSensorCount()));
-        TRC_INFO("System health: " + std::string(fdir_system.isSystemHealthy() ? "HEALTHY" : "DEGRADED"));
-        TRC_INFO(scenario_name + " simulation completed.");
     }
 
     // Common simulation runner
@@ -127,19 +117,16 @@ namespace usecase
         fdir::FDIR fdir_system(processedQueue, imu_queues, gnss_queues, alarmQueue);
 
         // Start all components
-        startAllSensors(imus, gnsses, processor, fdir_system);
+        startAllComponents(imus, gnsses, processor, fdir_system);
 
         // Monitor alarms during simulation
-        auto alarm_monitor = startAlarmMonitor(alarmQueue, fdir_system, SLEEP_DURATION_S);
+        auto alarm_monitor = startAlarmMonitor(alarmQueue, fdir_system, SIM_DURATION_S);
 
         // Run simulation
-        std::this_thread::sleep_for(std::chrono::seconds(SLEEP_DURATION_S));
-
-        // Print final status
-        printFinalStatus(fdir_system, scenario_name);
+        std::this_thread::sleep_for(std::chrono::seconds(SIM_DURATION_S));
 
         // Stop all components
-        stopAllSensors(imus, gnsses, processor, fdir_system);
+        stopAllComponents(imus, gnsses, processor, fdir_system);
 
         // Wait for alarm monitor to finish
         alarm_monitor.join();

@@ -22,7 +22,7 @@ namespace sensors
                 static double z{0.0};
                 data::GNSSData data{steady_clock::now(), {3.0 + data::noise_gen(data::rng), 5.0 + data::noise_gen(data::rng), (z += 0.5) + data::noise_gen(data::rng)}, m_id};
                 TRC_DBG("GNSSSensor: Generated data at " + data.toString());
-                m_queueGNSS.push(data);
+                m_queueGNSS.push(std::move(data));
             }
             else
             {

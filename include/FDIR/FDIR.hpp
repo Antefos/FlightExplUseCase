@@ -18,10 +18,7 @@ namespace fdir
     {
         PROCESSOR_NO_VALID_OUTPUT,
         SENSOR_FAILURE_IMU,
-        SENSOR_FAILURE_GNSS,
-        PROCESSOR_INVALID_DATA,
-        GNSS_DATA_OUTDATED,
-        SYSTEM_DEGRADED
+        SENSOR_FAILURE_GNSS
     };
 
     struct Alarm
