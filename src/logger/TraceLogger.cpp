@@ -6,7 +6,7 @@ namespace logger
 {
     std::mutex TraceLogger::m_logMutex;
     std::ofstream TraceLogger::m_logFile;
-    LogLevel TraceLogger::m_currentLogLevel = LogLevel::TRACE; // Default to INFO level
+    LogLevel TraceLogger::m_currentLogLevel = LogLevel::INFO; // Default to INFO level
 
     void TraceLogger::initLogFile(const std::string &filename)
     {
@@ -77,8 +77,6 @@ namespace logger
     {
         switch (level)
         {
-        case LogLevel::TRACE:
-            return "TRACE";
         case LogLevel::DBG:
             return "DBG";
         case LogLevel::INFO:

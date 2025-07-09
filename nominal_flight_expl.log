@@ -1,833 +1,779 @@
-2025-07-08 20:14:23 [INFO] Running nominal simulation...
-2025-07-08 20:14:23 [INFO] Setting log level to INFO
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.087,0.049,0.041], count=3, GNSS=[3.001,5.017,0.917]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,0.049,0.030], count=4, GNSS=[3.001,5.017,0.917]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.017,-0.003,-0.001], count=4, GNSS=[3.001,5.017,0.917]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.048,0.024,0.021], count=2, GNSS=[3.001,5.017,0.917]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.012,-0.001,0.045], count=8, GNSS=[3.001,5.017,0.917]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.033,0.026,0.047], count=7, GNSS=[2.979,5.133,1.978]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.979,5.133,1.978]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,0.026,0.085], count=9, GNSS=[3.076,5.050,2.474]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.043,-0.028,0.114], count=6, GNSS=[3.092,5.066,2.989]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.026,0.041,0.133], count=2, GNSS=[3.092,5.066,2.989]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.092,5.066,2.989], FLAG:NO_IMU}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.014,-0.007,0.101], count=7, GNSS=[3.092,5.066,2.989]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.021,-0.019,0.135], count=6, GNSS=[3.092,5.066,2.989]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.092,5.066,2.989]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.007,0.184], count=9, GNSS=[3.004,4.969,5.028]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.032,-0.011,0.205], count=7, GNSS=[2.925,4.981,6.081]}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.320121s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.320309s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.320429s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 107ms, consecutive failures: 4)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.320538s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 114ms, consecutive failures: 4)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.320644s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.320750s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 114ms, consecutive failures: 3)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.320858s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.009,0.032,0.200], count=5, GNSS=[2.925,4.981,6.081]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.030,0.013,0.207], count=4, GNSS=[2.925,4.981,6.081]}
-2025-07-08 20:14:23 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:23 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,-0.034,0.217], count=7, GNSS=[2.981,4.921,7.013]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.008,-0.040,0.256], count=4, GNSS=[2.981,4.921,7.013]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.045,0.014,0.240], count=2, GNSS=[3.011,5.056,7.967]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,0.008,0.242], count=8, GNSS=[3.011,5.056,7.967]}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.434357s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 154ms, consecutive failures: 5)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.434533s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 154ms, consecutive failures: 4)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.434632s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.434719s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 217ms, consecutive failures: 6)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.434805s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 217ms, consecutive failures: 5)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.434889s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 202ms, consecutive failures: 4)"}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.001,0.026,0.298], count=4, GNSS=[3.011,5.056,7.967]}
-2025-07-08 20:14:23 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.000,0.022,0.252], count=5, GNSS=[2.979,5.036,8.468]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.033,0.021,0.278], count=4, GNSS=[2.979,5.036,8.468]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.012,0.066,0.292], count=7, GNSS=[2.991,4.941,9.476]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,-0.004,0.323], count=4, GNSS=[2.991,4.941,9.476]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.060,-0.030,0.346], count=1, GNSS=[2.991,4.941,9.476]}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.542388s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 264ms, consecutive failures: 6)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.542596s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 249ms, consecutive failures: 5)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.542754s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 317ms, consecutive failures: 7)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.542910s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 302ms, consecutive failures: 6)"}
-2025-07-08 20:14:23 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.007,-0.004,0.329], count=6, GNSS=[2.964,4.907,10.464]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.034,-0.008,0.356], count=7, GNSS=[2.964,4.907,10.464]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.038,0.012,0.365], count=5, GNSS=[2.985,5.035,11.423]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.015,0.002,0.363], count=5, GNSS=[2.985,5.035,11.423]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.039,0.006,0.382], count=5, GNSS=[2.985,5.035,11.423]}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.650386s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 343ms, consecutive failures: 7)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.650579s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 402ms, consecutive failures: 8)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.650706s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.650836s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 110ms, consecutive failures: 3)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.650962s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.651093s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 108ms, consecutive failures: 3)"}
-2025-07-08 20:14:23 [ERROR] SYSTEM ALARM: [0.651211s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 437ms, consecutive failures: 9)"}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.014,-0.008,0.357], count=8, GNSS=[3.016,4.943,12.583]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,-0.011,0.383], count=4, GNSS=[3.016,4.943,12.583]}
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.022,-0.024,0.413], count=4, GNSS=[3.067,4.997,13.530]}
-2025-07-08 20:14:23 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:23 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.007,-0.037,0.430], count=2, GNSS=[3.067,4.997,13.530]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.004,-0.000,0.412], count=11, GNSS=[3.067,4.997,13.530]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.067,4.997,13.530]}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.759080s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 169ms, consecutive failures: 4)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.759370s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 499ms, consecutive failures: 10)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.759541s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 216ms, consecutive failures: 5)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.759696s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 546ms, consecutive failures: 11)"}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.031,-0.009,0.434], count=9, GNSS=[2.992,5.040,14.517]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,0.008,0.494], count=9, GNSS=[3.078,5.072,15.000]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.008,-0.004,0.511], count=5, GNSS=[3.078,5.072,15.000]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.027,0.013,0.510], count=3, GNSS=[3.078,5.072,15.000]}
-2025-07-08 20:14:24 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:24 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:24 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.867210s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 268ms, consecutive failures: 6)"}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.024,0.020,0.509], count=4, GNSS=[3.078,5.072,15.000]}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.867353s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.867561s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 99ms, consecutive failures: 3)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.867652s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 598ms, consecutive failures: 12)"}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.027,0.019,0.511], count=6, GNSS=[3.078,5.072,15.000]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.998,4.968,17.012]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.019,0.012,0.545], count=8, GNSS=[2.991,5.030,17.543]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.017,-0.008,0.561], count=6, GNSS=[2.949,4.949,17.974]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.023,-0.020,0.551], count=4, GNSS=[2.949,4.949,17.974]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.022,0.072,0.598], count=1, GNSS=[2.949,4.949,17.974]}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.979471s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [0.979645s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.017,-0.008,0.597], count=9, GNSS=[2.985,5.080,18.972]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.006,-0.002,0.614], count=7, GNSS=[2.870,4.967,19.463]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.870,4.967,19.463]}
-2025-07-08 20:14:24 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.015,-0.069,0.644], count=2, GNSS=[2.870,4.967,19.463]}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.085651s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 154ms, consecutive failures: 4)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.085783s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,-0.019,0.631], count=6, GNSS=[2.870,4.967,19.463]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.002,5.048,21.491], FLAG:NO_IMU}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.002,5.048,21.491], FLAG:NO_IMU}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.001,-0.026,0.687], count=9, GNSS=[2.987,4.925,22.024]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,-0.023,0.680], count=8, GNSS=[3.008,5.023,22.450]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.014,-0.047,0.687], count=2, GNSS=[3.008,5.023,22.450]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.008,0.020,0.714], count=9, GNSS=[2.897,4.915,23.519]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.019,-0.014,0.719], count=5, GNSS=[2.897,4.915,23.519]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.028,0.006,0.743], count=6, GNSS=[2.897,4.915,23.519]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.024,0.010,0.760], count=4, GNSS=[3.109,5.017,23.933]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,-0.011,0.732], count=7, GNSS=[3.109,5.017,23.933]}
-2025-07-08 20:14:24 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.304706s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.304830s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 107ms, consecutive failures: 3)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.305001s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.305099s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 158ms, consecutive failures: 3)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.305194s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 158ms, consecutive failures: 4)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.305287s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 200ms, consecutive failures: 5)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.305380s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.305483s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 197ms, consecutive failures: 3)"}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.109,5.017,23.933]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.036,0.021,0.791], count=4, GNSS=[3.064,5.071,25.473]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.015,-0.008,0.781], count=8, GNSS=[3.064,5.071,25.473]}
-2025-07-08 20:14:24 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:24 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.064,5.071,25.473]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.022,-0.015,0.833], count=10, GNSS=[3.064,5.071,25.473]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.948,5.043,27.018]}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.413232s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.024,-0.002,0.841], count=9, GNSS=[3.038,4.960,27.536]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.012,-0.004,0.850], count=7, GNSS=[3.038,4.960,27.536]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.050,0.055,0.867], count=2, GNSS=[3.038,4.960,27.536]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.024,-0.014,0.863], count=4, GNSS=[3.038,4.960,27.536]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.039,-0.007,0.856], count=1, GNSS=[3.038,4.960,27.536]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.005,0.049,0.892], count=6, GNSS=[2.920,4.942,29.534]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.920,4.942,29.534]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.920,4.942,29.534], FLAG:NO_IMU}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.015,-0.004,0.914], count=8, GNSS=[2.920,4.942,29.534]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.085,5.002,31.543], FLAG:NO_IMU}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.031,-0.025,0.938], count=2, GNSS=[3.085,5.002,31.543]}
-2025-07-08 20:14:24 [ERROR] SYSTEM ALARM: [1.634614s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.023,-0.011,0.976], count=7, GNSS=[3.085,5.002,31.543]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.059,0.006,0.970], count=8, GNSS=[2.942,5.057,32.548]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.942,5.057,32.548]}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.942,5.057,32.548], FLAG:NO_IMU}
-2025-07-08 20:14:24 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,0.026,1.017], count=4, GNSS=[2.942,5.057,32.548]}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [1.743008s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,-0.013,1.014], count=8, GNSS=[2.942,5.057,32.548]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.038,0.039,1.021], count=1, GNSS=[2.985,5.021,33.973]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.046,0.027,1.059], count=6, GNSS=[2.985,5.021,33.973]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.027,-0.003,1.112], count=7, GNSS=[3.009,4.961,34.989]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.017,0.002,1.093], count=3, GNSS=[3.046,5.046,35.580]}
-2025-07-08 20:14:25 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [1.853075s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.024,0.021,1.111], count=2, GNSS=[2.953,5.066,36.052]}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [1.853353s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 110ms, consecutive failures: 3)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.018,0.002,1.099], count=2, GNSS=[3.003,5.049,36.594]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.012,-0.022,1.136], count=8, GNSS=[3.003,5.049,36.594]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.017,5.009,37.010]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.026,0.021,1.125], count=7, GNSS=[2.918,5.055,37.508]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.001,-0.028,1.159], count=9, GNSS=[3.035,5.002,38.047]}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [1.961202s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [1.961591s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [1.962045s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 201ms, consecutive failures: 3)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.005,0.021,1.193], count=4, GNSS=[3.035,5.002,38.047]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.058,-0.005,1.193], count=3, GNSS=[3.035,5.002,38.047]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.021,-0.033,1.182], count=7, GNSS=[2.917,4.938,39.049]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,-0.011,1.185], count=8, GNSS=[2.917,4.938,39.049]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.917,4.938,39.049]}
-2025-07-08 20:14:25 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:25 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.917,4.938,39.049], FLAG:NO_IMU}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.068695s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 265ms, consecutive failures: 4)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.068995s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.069094s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 177ms, consecutive failures: 3)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.069190s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 315ms, consecutive failures: 5)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.069275s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.004,0.008,1.232], count=7, GNSS=[2.917,4.938,39.049]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.023,0.005,1.260], count=7, GNSS=[3.017,5.064,41.105]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.021,0.047,1.284], count=2, GNSS=[3.017,5.064,41.105]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.003,-0.022,1.256], count=9, GNSS=[2.954,4.959,42.078]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.042,0.019,1.252], count=7, GNSS=[3.058,4.930,42.522]}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.182990s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.183140s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.183242s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 96ms, consecutive failures: 4)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.183428s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 94ms, consecutive failures: 4)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.021,0.034,1.330], count=6, GNSS=[3.058,4.930,42.522]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.014,0.016,1.313], count=3, GNSS=[2.921,4.976,42.991]}
-2025-07-08 20:14:25 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,-0.027,1.320], count=7, GNSS=[2.923,5.049,43.477]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.039,0.041,1.334], count=5, GNSS=[2.923,5.049,43.477]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,-0.005,1.356], count=4, GNSS=[3.015,4.921,44.528]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.012,0.016,1.328], count=8, GNSS=[3.015,4.921,44.528]}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.291039s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.291212s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 157ms, consecutive failures: 3)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.291372s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 155ms, consecutive failures: 5)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.291453s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.291546s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 202ms, consecutive failures: 4)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.291627s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 201ms, consecutive failures: 6)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.010,0.026,1.369], count=6, GNSS=[3.056,5.030,45.036]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.004,0.022,1.400], count=6, GNSS=[3.056,5.030,45.036]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.031,-0.036,1.345], count=4, GNSS=[3.056,5.030,45.036]}
-2025-07-08 20:14:25 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:25 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.010,4.955,46.018], FLAG:NO_IMU}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.025,-0.002,1.431], count=9, GNSS=[3.010,4.955,46.018]}
-2025-07-08 20:14:25 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.397824s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 257ms, consecutive failures: 5)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.002,-0.010,1.424], count=2, GNSS=[3.010,4.955,46.018]}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.398070s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 255ms, consecutive failures: 7)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.398290s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 202ms, consecutive failures: 5)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.398385s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 248ms, consecutive failures: 6)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.045,-0.002,1.450], count=8, GNSS=[3.023,4.984,47.033]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.006,-0.024,1.454], count=7, GNSS=[2.993,4.928,47.541]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.993,4.928,47.541]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.008,0.000,1.500], count=4, GNSS=[2.993,4.928,47.541]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.016,0.006,1.472], count=8, GNSS=[2.981,5.036,48.524]}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.511894s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.512028s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 206ms, consecutive failures: 3)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.512118s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 254ms, consecutive failures: 4)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,-0.045,1.483], count=6, GNSS=[2.981,5.036,48.524]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.054,-0.029,1.549], count=2, GNSS=[2.981,5.036,48.524]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.034,0.009,1.505], count=4, GNSS=[3.073,4.946,49.980]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.002,-0.022,1.539], count=7, GNSS=[3.073,4.946,49.980]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.023,0.002,1.585], count=7, GNSS=[2.924,4.968,50.980]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.924,4.968,50.980]}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.620449s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 298ms, consecutive failures: 5)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.620599s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.620706s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 356ms, consecutive failures: 6)"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,-0.001,1.587], count=9, GNSS=[3.034,4.990,52.016]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.011,1.571], count=9, GNSS=[3.034,4.990,52.016]}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.034,4.990,52.016]}
-2025-07-08 20:14:25 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:25 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.034,4.990,52.016], FLAG:NO_IMU}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.727038s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 108ms, consecutive failures: 4)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.727159s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 393ms, consecutive failures: 7)"}
-2025-07-08 20:14:25 [ERROR] SYSTEM ALARM: [2.727239s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:25 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.029,0.011,1.603], count=6, GNSS=[3.034,4.990,52.016]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.012,-0.030,1.629], count=7, GNSS=[3.034,4.990,52.016]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.034,4.990,52.016]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.027,0.013,1.657], count=9, GNSS=[3.079,5.006,54.056]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.028,-0.037,1.672], count=7, GNSS=[2.951,4.993,54.966]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.017,0.014,1.649], count=6, GNSS=[2.951,4.993,54.966]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.055,-0.028,1.675], count=3, GNSS=[2.951,4.993,54.966]}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [2.840223s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [2.840567s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [2.840704s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 114ms, consecutive failures: 4)"}
-2025-07-08 20:14:26 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:26 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.017,0.003,1.759], count=2, GNSS=[3.012,4.964,56.015]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.024,0.015,1.722], count=7, GNSS=[3.012,4.964,56.015]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.015,5.001,56.583]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.024,0.009,1.724], count=8, GNSS=[2.942,5.111,56.953]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.010,0.028,1.754], count=5, GNSS=[2.995,4.978,57.530]}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [2.947649s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [2.947824s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 188ms, consecutive failures: 4)"}
-2025-07-08 20:14:26 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.012,-0.028,1.753], count=4, GNSS=[2.995,4.978,57.530]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.007,1.768], count=4, GNSS=[2.995,4.978,57.530]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.022,-0.053,1.734], count=2, GNSS=[3.034,5.064,58.989]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.023,0.030,1.776], count=6, GNSS=[3.034,5.064,58.989]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.034,5.064,58.989]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.019,-0.027,1.917], count=1, GNSS=[3.034,5.064,58.989]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,-0.015,1.855], count=4, GNSS=[3.034,5.064,58.989]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.025,5.045,60.997], FLAG:NO_IMU}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.020,0.068,1.825], count=1, GNSS=[3.025,5.045,60.997]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.018,0.005,1.868], count=9, GNSS=[3.025,5.045,60.997]}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.163206s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.016,0.041,1.893], count=6, GNSS=[3.085,4.998,62.079]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.013,-0.020,1.901], count=5, GNSS=[3.085,4.998,62.079]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.014,-0.002,1.922], count=5, GNSS=[3.054,5.042,63.057]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.029,0.019,1.912], count=5, GNSS=[3.054,5.042,63.057]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.037,0.021,1.889], count=8, GNSS=[3.054,5.042,63.057]}
-2025-07-08 20:14:26 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.030,-0.002,1.918], count=2, GNSS=[2.920,5.046,63.998]}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.277538s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.277645s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.277720s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 108ms, consecutive failures: 4)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.277791s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.277862s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 153ms, consecutive failures: 3)"}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.005,-0.012,1.948], count=7, GNSS=[2.920,5.046,63.998]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.020,-0.020,1.936], count=8, GNSS=[3.010,5.015,65.067]}
-2025-07-08 20:14:26 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.017,0.002,1.931], count=5, GNSS=[3.010,5.015,65.067]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,0.028,1.950], count=3, GNSS=[3.010,5.015,65.067]}
-2025-07-08 20:14:26 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:26 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.010,5.015,65.067], FLAG:NO_IMU}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.385445s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 207ms, consecutive failures: 4)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.385546s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.385614s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 255ms, consecutive failures: 3)"}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.030,0.002,2.013], count=6, GNSS=[3.010,5.015,65.067]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.983,5.028,66.470]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.021,0.020,1.991], count=8, GNSS=[2.951,5.046,67.035]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.040,0.007,2.049], count=6, GNSS=[2.951,5.046,67.035]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.019,-0.039,2.073], count=5, GNSS=[3.020,4.976,68.000]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.023,-0.020,2.005], count=3, GNSS=[3.020,4.976,68.000]}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.492957s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.493056s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.017,-0.005,2.067], count=8, GNSS=[3.007,4.951,68.538]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.010,-0.013,2.086], count=7, GNSS=[2.996,5.017,68.978]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.996,5.017,68.978]}
-2025-07-08 20:14:26 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.032,-0.002,2.132], count=4, GNSS=[2.996,5.017,68.978]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.010,0.001,2.176], count=5, GNSS=[2.996,5.017,68.978]}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.600537s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 109ms, consecutive failures: 4)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.600654s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.008,4.936,70.968]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.046,-0.009,2.187], count=4, GNSS=[3.008,4.936,70.968]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.014,0.019,2.156], count=8, GNSS=[2.977,4.946,71.436]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.026,0.018,2.171], count=7, GNSS=[2.982,4.934,72.046]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.055,0.012,2.132], count=2, GNSS=[2.982,4.934,72.046]}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.007,0.021,2.193], count=9, GNSS=[3.000,5.021,72.552]}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.715163s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.715260s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 110ms, consecutive failures: 3)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.715329s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:26 [ERROR] SYSTEM ALARM: [3.715393s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 156ms, consecutive failures: 3)"}
-2025-07-08 20:14:26 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.021,-0.018,2.216], count=6, GNSS=[2.952,5.023,72.998]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.009,2.257], count=8, GNSS=[2.952,5.023,72.998]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.071,5.054,73.975]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,0.039,2.230], count=9, GNSS=[3.071,5.054,73.975]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,-0.002,2.244], count=9, GNSS=[3.104,4.963,75.002]}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822308s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822409s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 155ms, consecutive failures: 3)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822477s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 156ms, consecutive failures: 4)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822542s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 202ms, consecutive failures: 4)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822606s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 209ms, consecutive failures: 4)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822669s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 210ms, consecutive failures: 5)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822731s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822793s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 207ms, consecutive failures: 3)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822855s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822917s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 204ms, consecutive failures: 3)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.822979s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 256ms, consecutive failures: 5)"}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.014,-0.028,2.265], count=4, GNSS=[3.104,4.963,75.002]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,-0.038,2.247], count=5, GNSS=[3.104,4.963,75.002]}
-2025-07-08 20:14:27 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.015,0.010,2.289], count=6, GNSS=[3.029,5.012,75.542]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.011,0.014,2.294], count=7, GNSS=[3.029,5.012,75.542]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.972,4.965,76.463]}
-2025-07-08 20:14:27 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:27 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:27 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.929436s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 249ms, consecutive failures: 6)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.929534s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 246ms, consecutive failures: 4)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.929583s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 243ms, consecutive failures: 4)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.929629s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 295ms, consecutive failures: 6)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.929673s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [3.929723s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 359ms, consecutive failures: 7)"}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,0.002,2.325], count=2, GNSS=[2.972,4.965,76.463]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,0.041,2.363], count=5, GNSS=[2.972,4.965,76.463]}
-2025-07-08 20:14:27 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.022,0.014,2.326], count=2, GNSS=[2.972,4.965,76.463]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.041,0.026,2.351], count=2, GNSS=[2.972,4.965,76.463]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.017,0.005,2.390], count=7, GNSS=[2.961,4.995,78.489]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.009,-0.027,2.401], count=7, GNSS=[2.961,4.995,78.489]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.961,4.995,78.489]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.022,0.051,2.398], count=4, GNSS=[2.961,4.995,78.489]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.003,2.413], count=6, GNSS=[2.961,4.995,78.489]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.032,0.014,2.384], count=3, GNSS=[3.007,4.960,80.502]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.050,0.001,2.475], count=4, GNSS=[3.000,4.989,81.087]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.019,-0.042,2.435], count=6, GNSS=[3.023,5.007,81.514]}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.151653s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.021,0.028,2.446], count=4, GNSS=[3.023,5.007,81.514]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.023,5.007,81.514]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,-0.008,2.489], count=11, GNSS=[3.002,5.050,82.944]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.004,-0.029,2.497], count=4, GNSS=[3.002,5.050,82.944]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.022,0.004,2.504], count=8, GNSS=[3.002,5.050,82.944]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.942,4.949,83.565]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.032,-0.017,2.548], count=10, GNSS=[2.942,4.949,83.565]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.027,-0.044,2.537], count=6, GNSS=[2.987,5.049,84.069]}
-2025-07-08 20:14:27 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:27 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.050,-0.006,2.527], count=2, GNSS=[2.987,5.049,84.069]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.011,0.000,2.575], count=9, GNSS=[2.987,5.049,84.069]}
-2025-07-08 20:14:27 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.365992s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.366097s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.366172s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 110ms, consecutive failures: 3)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.366241s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.366308s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 111ms, consecutive failures: 3)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.366375s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.366440s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 205ms, consecutive failures: 3)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.366506s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 156ms, consecutive failures: 4)"}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.013,-0.040,2.583], count=2, GNSS=[2.987,5.049,84.069]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.027,-0.008,2.626], count=5, GNSS=[2.987,5.049,84.069]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.024,0.022,2.649], count=3, GNSS=[2.964,4.965,85.987]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.001,0.003,2.630], count=10, GNSS=[2.968,5.095,86.614]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,-0.004,2.648], count=7, GNSS=[3.027,5.002,86.963]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,0.018,2.634], count=3, GNSS=[3.009,5.053,87.487]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,-0.018,2.636], count=4, GNSS=[3.009,5.053,87.487]}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.479262s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.057,0.029,2.629], count=2, GNSS=[3.064,4.982,88.580]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.007,0.007,2.698], count=7, GNSS=[3.064,4.982,88.580]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.021,0.006,2.708], count=4, GNSS=[3.064,4.982,88.580]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,-0.023,2.742], count=5, GNSS=[2.954,4.913,89.023]}
-2025-07-08 20:14:27 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.011,-0.002,2.732], count=5, GNSS=[2.954,4.913,89.023]}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.586326s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.586505s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 202ms, consecutive failures: 3)"}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.105,4.967,90.510], FLAG:NO_IMU}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.042,0.046,2.669], count=1, GNSS=[3.105,4.967,90.510]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.000,-0.005,2.733], count=9, GNSS=[3.092,4.990,91.023]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.008,0.011,2.764], count=7, GNSS=[3.092,4.990,91.023]}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,0.002,2.866], count=1, GNSS=[3.092,4.990,91.023]}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.693608s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 248ms, consecutive failures: 4)"}
-2025-07-08 20:14:27 [ERROR] SYSTEM ALARM: [4.693723s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 291ms, consecutive failures: 5)"}
-2025-07-08 20:14:27 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.092,4.990,91.023], FLAG:NO_IMU}
-2025-07-08 20:14:27 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.018,-0.023,2.769], count=6, GNSS=[3.092,4.990,91.023]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.001,-0.029,2.842], count=8, GNSS=[3.092,4.990,91.023]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.044,0.013,2.890], count=2, GNSS=[3.092,4.990,91.023]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.046,-0.021,2.819], count=8, GNSS=[3.092,4.990,91.023]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.010,0.037,2.825], count=7, GNSS=[2.951,4.992,93.491]}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [4.806361s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [4.806442s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [4.806493s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:28 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.006,0.011,2.863], count=5, GNSS=[2.951,4.992,93.491]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.047,0.050,2.800], count=3, GNSS=[2.951,4.992,93.491]}
-2025-07-08 20:14:28 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:28 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.052,-0.006,2.921], count=2, GNSS=[2.951,4.992,93.491]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.019,0.011,2.931], count=8, GNSS=[2.951,4.992,93.491]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.951,4.992,93.491]}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [4.914275s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 113ms, consecutive failures: 4)"}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [4.914381s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 112ms, consecutive failures: 4)"}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [4.914450s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.007,-0.006,2.865], count=9, GNSS=[3.036,5.035,95.954]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,0.001,2.967], count=7, GNSS=[3.036,5.035,95.954]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.018,-0.019,2.950], count=4, GNSS=[3.036,5.035,95.954]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.098,-0.079,2.898], count=1, GNSS=[3.036,5.035,95.954]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,0.016,2.946], count=8, GNSS=[3.007,5.050,98.090]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.013,0.029,2.962], count=9, GNSS=[3.007,5.050,98.090]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.007,5.050,98.090]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.030,-0.030,3.086], count=1, GNSS=[3.007,5.050,98.090]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.026,0.003,3.028], count=7, GNSS=[3.007,5.050,98.090]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.007,5.050,98.090], FLAG:NO_IMU}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.051,-0.020,3.035], count=4, GNSS=[3.007,5.050,98.090]}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [5.135228s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,0.001,3.038], count=6, GNSS=[2.956,4.971,100.515]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,0.006,3.078], count=7, GNSS=[2.979,5.009,100.938]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.015,0.013,3.107], count=5, GNSS=[2.979,5.009,100.938]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.009,-0.000,3.177], count=2, GNSS=[2.890,5.044,101.582]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.017,-0.028,3.112], count=2, GNSS=[2.890,5.044,101.582]}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [5.242931s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.008,0.014,3.101], count=9, GNSS=[2.890,5.044,101.582]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.010,5.002,102.923]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.010,-0.011,3.127], count=7, GNSS=[3.010,5.002,102.923]}
-2025-07-08 20:14:28 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.010,5.002,102.923]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.011,-0.012,3.205], count=4, GNSS=[3.010,5.002,102.923]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.019,0.009,3.180], count=10, GNSS=[3.010,5.002,102.923]}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [5.350565s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [5.350882s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 112ms, consecutive failures: 4)"}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.001,-0.032,3.173], count=5, GNSS=[2.999,5.062,105.030]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,-0.025,3.212], count=5, GNSS=[2.999,5.062,105.030]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.007,-0.005,3.225], count=3, GNSS=[2.964,4.995,105.462]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.014,-0.000,3.152], count=1, GNSS=[2.964,4.995,105.462]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.010,0.004,3.229], count=9, GNSS=[2.983,4.970,106.505]}
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [5.464017s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,0.026,3.237], count=4, GNSS=[2.983,4.970,106.505]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.022,-0.023,3.273], count=2, GNSS=[2.983,4.970,106.505]}
-2025-07-08 20:14:28 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.035,0.028,3.270], count=6, GNSS=[2.979,4.992,107.561]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.021,0.011,3.267], count=6, GNSS=[3.041,5.012,108.006]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,0.055,3.255], count=2, GNSS=[3.041,5.012,108.006]}
-2025-07-08 20:14:28 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:28 [ERROR] SYSTEM ALARM: [5.571396s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,-0.058,3.317], count=4, GNSS=[3.041,5.012,108.006]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.002,0.043,3.320], count=5, GNSS=[3.041,5.012,108.006]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.041,5.012,108.006]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.004,0.004,3.375], count=4, GNSS=[3.007,4.965,109.927]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.040,0.004,3.348], count=8, GNSS=[2.990,5.077,110.490]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.014,-0.005,3.374], count=8, GNSS=[2.995,4.989,111.020]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.018,0.007,3.383], count=5, GNSS=[2.995,4.989,111.020]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.034,0.040,3.447], count=4, GNSS=[2.986,5.074,111.540]}
-2025-07-08 20:14:28 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.033,0.017,3.400], count=6, GNSS=[2.986,5.074,111.540]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.026,3.406], count=8, GNSS=[2.986,5.074,111.540]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.986,5.074,111.540]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,-0.025,3.421], count=8, GNSS=[3.116,5.010,112.994]}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [5.792641s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [5.792810s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 157ms, consecutive failures: 3)"}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.009,-0.002,3.460], count=8, GNSS=[3.074,4.978,113.929]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.025,0.003,3.456], count=6, GNSS=[3.074,4.978,113.929]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.074,4.978,113.929]}
-2025-07-08 20:14:29 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:29 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:29 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,0.021,3.501], count=4, GNSS=[3.074,4.978,113.929]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.021,0.010,3.534], count=7, GNSS=[3.074,4.978,113.929]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.067,4.959,115.451]}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [5.900477s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [5.900572s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 208ms, consecutive failures: 4)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [5.900650s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [5.900722s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 205ms, consecutive failures: 3)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [5.900792s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.023,0.004,3.478], count=10, GNSS=[3.011,4.986,115.959]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.005,-0.049,3.544], count=7, GNSS=[3.049,4.981,116.585]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.016,0.060,3.562], count=4, GNSS=[3.049,4.981,116.585]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,-0.044,3.558], count=3, GNSS=[3.049,4.981,116.585]}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.008232s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.006,0.001,3.576], count=1, GNSS=[2.990,4.951,117.479]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.014,-0.018,3.591], count=7, GNSS=[3.005,4.947,118.069]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.005,4.947,118.069]}
-2025-07-08 20:14:29 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.004,-0.014,3.605], count=1, GNSS=[3.005,4.947,118.069]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.036,0.026,3.612], count=4, GNSS=[3.005,4.947,118.069]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.984,4.999,120.042], FLAG:NO_IMU}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.115955s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,-0.021,3.620], count=4, GNSS=[2.984,4.999,120.042]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,-0.039,3.633], count=2, GNSS=[2.984,4.999,120.042]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.019,0.002,3.651], count=9, GNSS=[3.038,5.015,120.954]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.038,5.015,120.954]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.038,5.015,120.954], FLAG:NO_IMU}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,0.012,3.689], count=4, GNSS=[3.038,5.015,120.954]}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.230566s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.030,-0.005,3.724], count=9, GNSS=[3.038,5.015,120.954]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.951,5.028,122.523]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.012,-0.015,3.711], count=9, GNSS=[3.082,5.029,122.970]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.026,-0.022,3.737], count=9, GNSS=[3.031,4.947,124.098]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.011,-0.036,3.788], count=5, GNSS=[3.031,4.947,124.098]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.010,-0.018,3.778], count=3, GNSS=[3.031,4.947,124.098]}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.337827s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.337954s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 107ms, consecutive failures: 3)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.338021s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.338085s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 114ms, consecutive failures: 3)"}
-2025-07-08 20:14:29 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:29 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.037,0.005,3.721], count=3, GNSS=[3.001,5.065,124.994]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,0.027,3.829], count=7, GNSS=[3.001,5.065,124.994]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.945,5.031,125.401]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.023,-0.002,3.781], count=9, GNSS=[3.080,5.008,125.950]}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.445030s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.445119s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 187ms, consecutive failures: 3)"}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.028,-0.003,3.789], count=7, GNSS=[3.009,5.022,126.523]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.014,-0.008,3.815], count=4, GNSS=[3.054,5.090,127.015]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.032,0.024,3.805], count=1, GNSS=[3.054,5.090,127.015]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.015,0.001,3.853], count=8, GNSS=[3.036,4.965,127.538]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.003,-0.014,3.850], count=7, GNSS=[2.902,5.012,128.040]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.902,5.012,128.040]}
-2025-07-08 20:14:29 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:29 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.558932s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 248ms, consecutive failures: 4)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.559057s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.559160s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 296ms, consecutive failures: 5)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.559245s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.015,0.002,3.953], count=2, GNSS=[2.902,5.012,128.040]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.001,-0.007,3.893], count=6, GNSS=[2.902,5.012,128.040]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.024,0.039,3.896], count=7, GNSS=[2.963,5.053,129.488]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.012,-0.012,3.918], count=3, GNSS=[2.963,5.053,129.488]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.021,-0.031,3.946], count=7, GNSS=[3.009,5.005,130.539]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.013,0.006,3.936], count=8, GNSS=[2.983,4.971,131.026]}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.667944s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.668053s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 107ms, consecutive failures: 4)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.668126s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.668193s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 95ms, consecutive failures: 3)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.668316s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:29 [ERROR] SYSTEM ALARM: [6.668385s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 91ms, consecutive failures: 3)"}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.004,-0.008,3.931], count=7, GNSS=[2.983,4.971,131.026]}
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.046,0.038,3.921], count=2, GNSS=[3.003,4.971,131.466]}
-2025-07-08 20:14:29 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:29 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.011,0.036,3.972], count=6, GNSS=[2.962,4.942,132.069]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.020,-0.006,3.991], count=7, GNSS=[2.962,4.942,132.069]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.935,4.986,133.042]}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.774981s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 155ms, consecutive failures: 4)"}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.775097s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 151ms, consecutive failures: 4)"}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.775177s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 202ms, consecutive failures: 5)"}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.775255s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 198ms, consecutive failures: 5)"}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.015,-0.040,4.020], count=8, GNSS=[2.935,4.986,133.042]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.009,0.021,4.034], count=9, GNSS=[3.020,4.953,134.015]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.018,0.007,4.050], count=4, GNSS=[3.020,4.953,134.015]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,0.003,4.032], count=5, GNSS=[3.020,4.953,134.015]}
-2025-07-08 20:14:30 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:30 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:30 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:30 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,-0.001,4.092], count=4, GNSS=[3.020,4.953,134.015]}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.881471s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 256ms, consecutive failures: 6)"}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.881588s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 252ms, consecutive failures: 6)"}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.881659s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.881726s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 203ms, consecutive failures: 3)"}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.881792s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [6.881858s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 252ms, consecutive failures: 3)"}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.002,0.006,4.041], count=4, GNSS=[3.020,4.953,134.015]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.009,0.012,4.036], count=2, GNSS=[3.032,4.946,135.422]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,-0.012,4.094], count=9, GNSS=[3.010,5.042,135.988]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.004,-0.020,4.125], count=6, GNSS=[3.010,5.042,135.988]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.014,0.011,4.130], count=4, GNSS=[3.010,5.042,135.988]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,0.083,4.093], count=2, GNSS=[3.010,5.042,135.988]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.999,4.996,137.941], FLAG:NO_IMU}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,-0.013,4.211], count=9, GNSS=[2.999,4.996,137.941]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.999,4.996,137.941]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.079,0.039,4.189], count=2, GNSS=[2.999,4.996,137.941]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.049,0.007,4.203], count=7, GNSS=[2.999,4.996,137.941]}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [7.105365s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.982,5.005,139.964]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.037,-0.027,4.244], count=3, GNSS=[2.982,5.005,139.964]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.027,-0.020,4.247], count=8, GNSS=[2.974,4.939,140.480]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.027,-0.022,4.265], count=8, GNSS=[3.082,4.987,140.973]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.013,0.018,4.253], count=5, GNSS=[3.082,4.987,140.973]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.018,-0.004,4.240], count=3, GNSS=[3.049,4.982,141.503]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.010,0.014,4.290], count=7, GNSS=[3.049,4.982,141.503]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.027,-0.006,4.353], count=4, GNSS=[3.049,4.982,141.503]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.049,4.982,141.503]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.029,-0.012,4.309], count=8, GNSS=[2.973,4.966,143.094]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.041,-0.026,4.331], count=5, GNSS=[2.989,4.911,143.481]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.989,4.911,143.481]}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [7.319620s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.017,-0.016,4.349], count=10, GNSS=[2.989,4.911,143.481]}
-2025-07-08 20:14:30 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,-0.014,4.372], count=2, GNSS=[2.991,5.007,144.945]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.017,-0.001,4.367], count=7, GNSS=[2.991,5.007,144.945]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.973,5.020,145.497]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,-0.008,4.411], count=9, GNSS=[2.962,4.968,146.058]}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [7.433386s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.008,0.019,4.436], count=6, GNSS=[2.962,4.968,146.058]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.020,0.004,4.418], count=5, GNSS=[2.981,5.042,146.976]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.069,-0.003,4.435], count=2, GNSS=[2.981,5.042,146.976]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.028,0.014,4.430], count=1, GNSS=[2.981,5.042,146.976]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.010,0.023,4.446], count=8, GNSS=[2.953,4.976,148.058]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.953,4.976,148.058]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.040,-0.005,4.459], count=3, GNSS=[2.953,4.976,148.058]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.047,-0.017,4.443], count=4, GNSS=[2.953,4.976,148.058]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.953,4.976,148.058], FLAG:NO_IMU}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.033,-0.007,4.583], count=2, GNSS=[2.953,4.976,148.058]}
-2025-07-08 20:14:30 [ERROR] SYSTEM ALARM: [7.648100s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.001,0.005,4.529], count=10, GNSS=[3.033,4.951,150.454]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,-0.000,4.551], count=6, GNSS=[2.919,5.010,150.980]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.919,5.010,150.980]}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.919,5.010,150.980], FLAG:NO_IMU}
-2025-07-08 20:14:30 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.007,0.043,4.571], count=5, GNSS=[3.074,5.045,152.002]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.002,-0.009,4.617], count=7, GNSS=[3.074,5.045,152.002]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.074,5.045,152.002]}
-2025-07-08 20:14:31 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.762618s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.762986s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.763297s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.013,-0.006,4.590], count=6, GNSS=[2.914,5.040,152.876]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,0.023,4.649], count=9, GNSS=[2.886,4.978,153.967]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.003,-0.021,4.594], count=2, GNSS=[2.886,4.978,153.967]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,0.032,4.634], count=9, GNSS=[2.886,4.978,153.967]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.018,0.009,4.641], count=7, GNSS=[2.872,4.979,155.005]}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.871734s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 106ms, consecutive failures: 4)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.871824s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.871879s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.871931s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 147ms, consecutive failures: 5)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.871981s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 93ms, consecutive failures: 4)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.872032s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 154ms, consecutive failures: 4)"}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,0.011,4.627], count=6, GNSS=[2.872,4.979,155.005]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.005,0.048,4.635], count=2, GNSS=[2.973,4.986,155.564]}
-2025-07-08 20:14:31 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:31 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:31 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.048,0.016,4.646], count=2, GNSS=[2.973,4.986,155.564]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.014,-0.014,4.683], count=7, GNSS=[3.004,4.913,156.420]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.011,0.016,4.679], count=3, GNSS=[3.004,4.913,156.420]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.015,0.006,4.714], count=4, GNSS=[3.004,4.913,156.420]}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.979589s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.979675s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 157ms, consecutive failures: 3)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [7.979735s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 203ms, consecutive failures: 4)"}
-2025-07-08 20:14:31 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.973,4.907,157.943], FLAG:NO_IMU}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.002,0.001,4.754], count=5, GNSS=[2.973,4.907,157.943]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.973,4.907,157.943]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.973,4.907,157.943], FLAG:NO_IMU}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.086360s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.002,0.041,4.787], count=8, GNSS=[2.973,4.907,157.943]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.047,4.788], count=5, GNSS=[2.973,4.907,157.943]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.005,-0.003,4.797], count=4, GNSS=[2.973,4.907,157.943]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,-0.004,4.818], count=7, GNSS=[3.076,4.916,160.499]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.006,0.019,4.845], count=8, GNSS=[3.005,4.950,160.858]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.005,0.036,4.895], count=1, GNSS=[3.005,4.950,160.858]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.173,5.006,162.021], FLAG:NO_IMU}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.019,-0.010,4.861], count=8, GNSS=[3.173,5.006,162.021]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.036,-0.017,4.914], count=5, GNSS=[3.173,5.006,162.021]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.959,4.982,162.952]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,-0.001,4.904], count=11, GNSS=[2.959,4.982,162.952]}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.305533s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.305626s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.305676s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.305722s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.004,0.018,4.916], count=9, GNSS=[3.004,4.950,164.013]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.031,-0.025,4.949], count=5, GNSS=[3.004,4.950,164.013]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.004,0.028,4.933], count=3, GNSS=[3.004,4.950,164.013]}
-2025-07-08 20:14:31 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:31 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:31 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,-0.073,4.943], count=1, GNSS=[2.941,5.067,165.016]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.028,-0.040,4.959], count=8, GNSS=[2.941,5.067,165.016]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.000,4.958,165.518]}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.413003s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 114ms, consecutive failures: 4)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.413085s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 117ms, consecutive failures: 4)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.413141s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 116ms, consecutive failures: 4)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.413190s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 203ms, consecutive failures: 4)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.413237s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 249ms, consecutive failures: 5)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.413285s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.413331s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 292ms, consecutive failures: 6)"}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.028,0.021,4.994], count=10, GNSS=[3.046,5.016,166.003]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.012,0.013,4.951], count=5, GNSS=[3.046,5.016,166.003]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.020,0.034,4.988], count=4, GNSS=[3.029,4.851,166.934]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.029,-0.047,5.063], count=2, GNSS=[3.029,4.851,166.934]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.020,0.010,5.023], count=8, GNSS=[3.013,4.924,167.490]}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.526425s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 352ms, consecutive failures: 7)"}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.526523s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 400ms, consecutive failures: 8)"}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.019,0.004,5.036], count=9, GNSS=[3.029,4.916,167.975]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.029,4.916,167.975]}
-2025-07-08 20:14:31 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,-0.001,5.081], count=2, GNSS=[3.029,4.916,167.975]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.009,0.009,5.097], count=6, GNSS=[3.029,4.916,167.975]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.953,4.992,170.010], FLAG:NO_IMU}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.015,-0.024,5.106], count=5, GNSS=[2.953,4.992,170.010]}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.633192s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.010,5.160], count=8, GNSS=[2.965,4.969,170.425]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.021,-0.012,5.123], count=5, GNSS=[3.049,5.089,170.869]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.049,5.089,170.869]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.000,0.040,5.176], count=2, GNSS=[3.044,5.057,171.969]}
-2025-07-08 20:14:31 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.044,5.057,171.969]}
-2025-07-08 20:14:31 [ERROR] SYSTEM ALARM: [8.741001s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,0.010,5.189], count=9, GNSS=[3.044,5.057,171.969]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.044,5.057,171.969]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.017,0.004,5.189], count=8, GNSS=[3.044,5.057,171.969]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.023,0.009,5.209], count=8, GNSS=[2.936,4.988,173.463]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.024,0.019,5.217], count=3, GNSS=[3.104,4.957,174.115]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.003,0.008,5.253], count=6, GNSS=[3.104,4.957,174.115]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [8.854499s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [8.854810s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [8.855050s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 106ms, consecutive failures: 3)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [8.855342s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 112ms, consecutive failures: 4)"}
-2025-07-08 20:14:32 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:32 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.089,-0.074,5.369], count=1, GNSS=[3.104,4.957,174.115]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.006,-0.021,5.259], count=8, GNSS=[3.104,4.957,174.115]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.031,4.934,175.493]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.005,5.293], count=9, GNSS=[2.906,4.974,176.006]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.023,0.014,5.276], count=7, GNSS=[2.975,5.038,176.468]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [8.962619s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [8.962708s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 105ms, consecutive failures: 3)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [8.962758s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.035,0.018,5.347], count=2, GNSS=[2.975,5.038,176.468]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.008,-0.012,5.324], count=4, GNSS=[2.975,5.038,176.468]}
-2025-07-08 20:14:32 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.016,0.001,5.347], count=3, GNSS=[2.927,5.030,177.547]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.002,-0.006,5.384], count=8, GNSS=[3.062,4.979,177.981]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.043,-0.020,5.386], count=1, GNSS=[3.062,4.979,177.981]}
-2025-07-08 20:14:32 [WARN] FDIR: GNSS sensor 1 recovered
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.069585s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=1, msg="GNSS still in failure (no data for 156ms, consecutive failures: 4)"}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.021,-0.005,5.409], count=3, GNSS=[3.062,4.979,177.981]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.062,4.979,177.981]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.008,0.025,5.421], count=4, GNSS=[3.006,5.011,180.071]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.025,0.054,5.425], count=4, GNSS=[3.006,5.011,180.071]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.000,-0.029,5.382], count=7, GNSS=[3.052,4.956,180.538]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.046,0.001,5.413], count=2, GNSS=[3.052,4.956,180.538]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.052,4.956,180.538]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.183259s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.016,0.036,5.445], count=9, GNSS=[2.948,5.020,182.063]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.004,-0.013,5.475], count=7, GNSS=[2.948,5.020,182.063]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.002,0.008,5.474], count=8, GNSS=[2.948,5.020,182.063]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.987,5.030,182.455]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.291041s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.022,-0.020,5.485], count=8, GNSS=[2.987,5.030,182.455]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.291572s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.292227s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 156ms, consecutive failures: 3)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.292509s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.292794s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 209ms, consecutive failures: 4)"}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.003,0.031,5.501], count=3, GNSS=[3.002,5.010,183.968]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.028,0.017,5.543], count=6, GNSS=[3.002,5.010,183.968]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.110,0.112,5.579], count=1, GNSS=[3.002,5.010,183.968]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.013,-0.017,5.540], count=5, GNSS=[3.033,5.060,184.956]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.044,0.006,5.546], count=8, GNSS=[3.033,5.060,184.956]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.033,5.060,184.956]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.400408s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 250ms, consecutive failures: 5)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.400502s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.400581s] {type=[2] SENSOR_FAILURE_GNSS, sensor_id=2, msg="GNSS still in failure (no data for 295ms, consecutive failures: 6)"}
-2025-07-08 20:14:32 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:32 [WARN] FDIR: GNSS sensor 2 recovered
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.009,0.039,5.571], count=3, GNSS=[3.033,5.060,184.956]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.015,-0.014,5.567], count=8, GNSS=[3.033,5.060,184.956]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,0.014,5.597], count=5, GNSS=[3.033,5.060,184.956]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.060,-0.030,5.614], count=1, GNSS=[3.033,5.060,184.956]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.506987s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.507080s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.026,0.041,5.606], count=8, GNSS=[2.993,4.950,187.977]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.016,0.017,5.673], count=9, GNSS=[2.993,4.950,187.977]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[2.993,4.950,187.977]}
-2025-07-08 20:14:32 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.018,-0.010,5.635], count=2, GNSS=[2.993,4.950,187.977]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.036,-0.012,5.650], count=6, GNSS=[2.993,4.950,187.977]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.002,0.000,5.715], count=6, GNSS=[2.993,4.950,187.977]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.615441s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 108ms, consecutive failures: 4)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.615520s] {type=[3] PROCESSOR_INVALID_DATA, msg="Processor output lacks valid IMU data"}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.033,0.020,5.667], count=1, GNSS=[2.993,4.950,187.977]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.004,0.015,5.740], count=8, GNSS=[3.034,5.017,190.436]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.001,-0.021,5.710], count=9, GNSS=[2.973,5.027,191.092]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.004,0.010,5.757], count=6, GNSS=[2.973,5.027,191.092]}
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.042,-0.027,5.735], count=2, GNSS=[3.052,5.079,191.493]}
-2025-07-08 20:14:32 [WARN] FDIR: IMU sensor 1 recovered
-2025-07-08 20:14:32 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.002,-0.009,5.755], count=6, GNSS=[3.018,5.041,191.957]}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.728626s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.728692s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=1, msg="IMU still in failure (no data for 106ms, consecutive failures: 3)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.728741s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.728787s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 156ms, consecutive failures: 3)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.728832s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU failed (no data for 3 consecutive intervals)"}
-2025-07-08 20:14:32 [ERROR] SYSTEM ALARM: [9.728877s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 104ms, consecutive failures: 3)"}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.009,0.043,5.797], count=8, GNSS=[3.018,5.041,191.957]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU=INVALID, GNSS=[3.018,5.041,191.957]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.015,-0.012,5.790], count=9, GNSS=[2.947,4.977,192.982]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.018,0.031,5.809], count=7, GNSS=[3.078,4.959,193.412]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.008,0.008,5.818], count=7, GNSS=[3.078,4.959,193.412]}
-2025-07-08 20:14:33 [ERROR] SYSTEM ALARM: [9.835691s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 201ms, consecutive failures: 4)"}
-2025-07-08 20:14:33 [ERROR] SYSTEM ALARM: [9.835778s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 150ms, consecutive failures: 4)"}
-2025-07-08 20:14:33 [ERROR] SYSTEM ALARM: [9.835833s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=2, msg="IMU still in failure (no data for 255ms, consecutive failures: 5)"}
-2025-07-08 20:14:33 [ERROR] SYSTEM ALARM: [9.835888s] {type=[1] SENSOR_FAILURE_IMU, sensor_id=3, msg="IMU still in failure (no data for 204ms, consecutive failures: 5)"}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.002,0.020,5.833], count=2, GNSS=[3.078,4.959,193.412]}
-2025-07-08 20:14:33 [WARN] FDIR: IMU sensor 2 recovered
-2025-07-08 20:14:33 [WARN] FDIR: IMU sensor 3 recovered
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.057,-0.007,5.852], count=2, GNSS=[3.004,5.039,194.968]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.007,0.006,5.852], count=7, GNSS=[3.004,5.039,194.968]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.008,0.038,5.905], count=2, GNSS=[3.012,4.870,195.474]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.006,-0.003,5.885], count=8, GNSS=[3.020,4.915,196.031]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[0.006,0.013,5.895], count=9, GNSS=[3.020,4.915,196.031]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.040,-0.008,5.924], count=2, GNSS=[3.020,4.915,196.031]}
-2025-07-08 20:14:33 [INFO] DataProcessor: ProcessedData{IMU_avg=[-0.002,-0.016,5.887], count=6, GNSS=[3.020,4.915,196.031]}
-2025-07-08 20:14:33 [INFO] FDIR System Status:
-2025-07-08 20:14:33 [INFO] FDIR:  IMU[3]: HEALTHY (failures: 1)
-2025-07-08 20:14:33 [INFO] FDIR:  IMU[2]: HEALTHY (failures: 1)
-2025-07-08 20:14:33 [INFO] FDIR:  IMU[1]: HEALTHY (failures: 2)
-2025-07-08 20:14:33 [INFO] FDIR:  GNSS[2]: HEALTHY (failures: 2)
-2025-07-08 20:14:33 [INFO] FDIR:  GNSS[1]: HEALTHY (failures: 2)
-2025-07-08 20:14:33 [INFO] Failed sensors: 0
-2025-07-08 20:14:33 [INFO] System health: HEALTHY
-2025-07-08 20:14:33 [INFO] nominal simulation completed.
+2025-07-09 09:00:20 [INFO] Running nominal simulation...
+2025-07-09 09:00:20 [INFO] Setting log level to INFO
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[-0.019,0.032,-0.047], count=3, GNSS=[3.030,5.030,0.921]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.013,0.006,-0.029], count=3, GNSS=[3.030,5.030,0.921]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.016,-0.021,0.014], count=4, GNSS=[3.030,5.030,0.921]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.016,-0.021,0.014](OUTDATED), GNSS=[3.030,5.030,0.921]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[-0.046,-0.004,0.004], count=3, GNSS=[3.030,5.030,0.921]}
+2025-07-09 09:00:20 [ERROR] SYSTEM ALARM: [0.106306s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[-0.011,-0.024,0.087], count=2, GNSS=[3.030,5.030,0.921]}
+2025-07-09 09:00:20 [ERROR] SYSTEM ALARM: [0.106504s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.006,0.017,0.079], count=5, GNSS=[3.030,5.030,0.921]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.002,0.030,0.073], count=5, GNSS=[3.070,5.076,2.469]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.002,0.030,0.073](OUTDATED), GNSS=[3.070,5.076,2.469]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[-0.004,-0.002,0.154], count=6, GNSS=[3.070,5.076,2.469]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.016,0.007,0.189], count=2, GNSS=[3.070,5.076,2.469]}
+2025-07-09 09:00:20 [ERROR] SYSTEM ALARM: [0.218211s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.013,-0.013,0.133], count=5, GNSS=[3.001,4.992,4.019]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.002,0.005,0.113], count=6, GNSS=[3.001,4.992,4.019]}
+2025-07-09 09:00:20 [INFO] DataProcessor: ProcessedData{IMU=[0.002,0.005,0.113](OUTDATED), GNSS=[3.001,4.992,4.019]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.035,0.005,0.156], count=7, GNSS=[3.001,4.992,4.019]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.051,-0.005,0.192], count=2, GNSS=[3.001,4.992,4.019]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.333543s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.013,0.210], count=4, GNSS=[3.001,4.992,4.019]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.013,0.210](OUTDATED), GNSS=[3.001,4.992,4.019]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.005,-0.027,0.204], count=8, GNSS=[2.984,4.963,6.445]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.012,0.025,0.275], count=2, GNSS=[2.984,4.963,6.445]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.013,-0.012,0.245], count=4, GNSS=[3.001,5.108,7.902]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.012,0.289], count=4, GNSS=[3.001,5.108,7.902]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.003,0.016,0.273], count=6, GNSS=[3.023,4.976,8.464]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.447875s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.448133s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.009,0.035,0.242], count=3, GNSS=[2.925,5.016,8.998]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,0.015,0.241], count=4, GNSS=[2.925,5.016,8.998]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.023,0.005,0.342], count=4, GNSS=[3.009,4.946,9.943]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.026,0.386], count=2, GNSS=[3.009,4.946,9.943]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,0.009,0.324], count=3, GNSS=[3.009,4.946,9.943]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.039,0.039,0.330], count=3, GNSS=[3.016,4.959,10.949]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.557570s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.558069s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.558138s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.558206s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.558269s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.004,-0.002,0.349], count=4, GNSS=[3.016,4.959,10.949]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.004,-0.002,0.349](OUTDATED), GNSS=[3.016,4.959,10.949]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,-0.013,0.356], count=5, GNSS=[3.016,4.959,10.949]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,-0.005,0.392], count=4, GNSS=[2.973,4.957,13.059]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.666734s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,-0.005,0.392](OUTDATED), GNSS=[2.973,4.957,13.059]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.666884s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,-0.013,0.367], count=7, GNSS=[2.973,4.957,13.059]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.040,0.021,0.474], count=2, GNSS=[2.973,4.957,13.059]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.017,-0.012,0.398], count=7, GNSS=[2.973,4.957,13.059]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.024,0.004,0.420], count=4, GNSS=[3.020,4.995,14.866]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.024,0.004,0.420](OUTDATED), GNSS=[3.020,4.995,14.866]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,0.074,0.406], count=2, GNSS=[3.020,4.995,14.866]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.008,0.434], count=3, GNSS=[3.020,4.995,14.866]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.003,0.482], count=6, GNSS=[3.020,4.995,14.866]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.002,0.000,0.510], count=8, GNSS=[2.955,4.999,16.501]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.002,0.000,0.510](OUTDATED), GNSS=[2.955,4.999,16.501]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.009,-0.032,0.504], count=6, GNSS=[2.955,4.999,16.501]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.026,0.009,0.535], count=4, GNSS=[2.955,4.999,16.501]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.023,0.005,0.555], count=9, GNSS=[2.955,4.999,16.501]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.042,0.605], count=2, GNSS=[3.002,4.951,18.055]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.003,0.009,0.558], count=5, GNSS=[3.002,4.951,18.055]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,0.018,0.582], count=9, GNSS=[3.002,4.951,18.055]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.999507s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,0.018,0.582](OUTDATED), GNSS=[3.076,5.011,19.061]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.999673s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [0.999820s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.007,-0.038,0.613], count=11, GNSS=[3.076,5.011,19.061]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.007,-0.038,0.613](OUTDATED), GNSS=[3.076,5.011,19.061]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.012,0.638], count=6, GNSS=[2.942,4.937,19.963]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.008,0.011,0.684], count=9, GNSS=[2.942,4.937,19.963]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [1.099718s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.040,0.101,0.666], count=1, GNSS=[2.942,4.937,19.963]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [1.099835s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [1.099983s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [1.100037s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [1.100088s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [1.100138s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,0.019,0.667], count=11, GNSS=[2.942,4.937,19.963]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.040,-0.077,0.752], count=1, GNSS=[3.007,5.009,21.536]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.052,-0.044,0.662], count=3, GNSS=[3.007,5.009,21.536]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,-0.015,0.705], count=3, GNSS=[3.007,5.009,21.536]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.015,0.013,0.743], count=6, GNSS=[3.007,5.009,21.536]}
+2025-07-09 09:00:21 [ERROR] SYSTEM ALARM: [1.216848s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.017,0.003,0.721], count=6, GNSS=[3.007,5.009,21.536]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[0.012,-0.025,0.747], count=4, GNSS=[2.991,4.975,23.988]}
+2025-07-09 09:00:21 [INFO] DataProcessor: ProcessedData{IMU=[-0.025,-0.059,0.727], count=3, GNSS=[2.991,4.975,23.988]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.006,-0.018,0.748], count=5, GNSS=[2.991,4.975,23.988]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.023,0.788], count=8, GNSS=[2.984,4.992,24.921]}
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.317006s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.317229s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.317297s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.317354s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.317406s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.317463s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.017,0.762], count=6, GNSS=[2.984,4.992,24.921]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.000,-0.049,0.802], count=9, GNSS=[3.102,4.968,26.091]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.006,-0.002,0.805], count=6, GNSS=[3.102,4.968,26.091]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.023,0.001,0.835], count=5, GNSS=[3.102,4.968,26.091]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.019,0.001,0.800], count=6, GNSS=[2.906,4.992,27.028]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.000,0.006,0.829], count=2, GNSS=[2.906,4.992,27.028]}
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434296s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434449s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434502s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434549s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434592s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434640s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434686s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434728s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434770s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434811s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434853s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434895s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434936s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.434977s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.435019s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.435060s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.435104s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.002,0.046,0.840], count=9, GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.002,-0.020,0.847], count=2, GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,-0.007,0.896], count=8, GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,-0.007,0.896](OUTDATED), GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.028,0.020,0.914], count=5, GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.544264s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.007,-0.022,0.924], count=5, GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.544627s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.545127s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.053,0.022,0.957], count=2, GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.053,0.022,0.957](OUTDATED), GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.053,0.022,0.957](OUTDATED), GNSS=[2.980,5.014,28.062]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.015,0.011,0.938], count=7, GNSS=[3.029,5.036,31.034]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.031,0.010,1.005], count=5, GNSS=[3.029,5.036,31.034]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.024,0.977], count=4, GNSS=[3.029,5.036,31.034]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.024,0.977](OUTDATED), GNSS=[3.029,5.036,31.034]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.026,0.038,1.069], count=3, GNSS=[2.989,4.989,33.058]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.020,0.035,1.011], count=2, GNSS=[2.989,4.989,33.058]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.006,0.034,1.074], count=3, GNSS=[2.959,4.974,33.983]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.006,0.034,1.074](OUTDATED), GNSS=[2.959,4.974,33.983]}
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.764857s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.765444s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,-0.010,1.081], count=8, GNSS=[2.959,4.974,33.983]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.019,0.005,1.068], count=10, GNSS=[3.015,5.038,34.954]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.012,1.064], count=1, GNSS=[3.015,5.038,34.954]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.027,1.055], count=4, GNSS=[3.015,5.038,34.954]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.067,0.007,1.088], count=1, GNSS=[3.015,5.038,34.954]}
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.875296s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.875860s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.876194s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [1.876518s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.011,0.006,1.152], count=7, GNSS=[3.015,5.038,34.954]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.015,0.047,1.158], count=3, GNSS=[2.951,5.090,37.068]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.008,-0.027,1.144], count=2, GNSS=[2.951,5.090,37.068]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.029,0.049,1.172], count=2, GNSS=[2.951,5.090,37.068]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.016,-0.023,1.187], count=4, GNSS=[2.951,5.090,37.068]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.021,-0.007,1.204], count=5, GNSS=[2.951,5.090,37.068]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.027,-0.028,1.150], count=4, GNSS=[3.002,4.943,38.494]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.030,0.005,1.177], count=5, GNSS=[3.002,4.943,38.494]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.024,-0.030,1.175], count=1, GNSS=[3.002,4.943,38.494]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.019,1.246], count=5, GNSS=[3.002,4.943,38.494]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.019,1.246](OUTDATED), GNSS=[3.002,4.943,38.494]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.003,0.029,1.222], count=3, GNSS=[3.034,4.999,40.902]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.019,-0.041,1.307], count=3, GNSS=[3.034,4.999,40.902]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.023,-0.009,1.229], count=6, GNSS=[3.034,4.999,40.902]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.061,-0.030,1.268], count=4, GNSS=[2.802,5.050,42.077]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,-0.020,1.295], count=6, GNSS=[2.802,5.050,42.077]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,-0.020,1.295](OUTDATED), GNSS=[2.802,5.050,42.077]}
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [2.206163s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [ERROR] SYSTEM ALARM: [2.206695s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.007,0.027,1.325], count=8, GNSS=[2.946,4.979,43.014]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.023,1.265], count=3, GNSS=[2.946,4.979,43.014]}
+2025-07-09 09:00:22 [INFO] DataProcessor: ProcessedData{IMU=[-0.050,-0.046,1.288], count=2, GNSS=[2.946,4.979,43.014]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.015,0.034,1.432], count=2, GNSS=[2.946,4.979,43.014]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.014,-0.013,1.382], count=2, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.316692s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.316897s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.317058s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.013,-0.001,1.382], count=6, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.118,-0.014,1.411], count=1, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.013,-0.013,1.384], count=6, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.014,-0.025,1.439], count=5, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.013,0.008,1.407], count=10, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.003,-0.008,1.433], count=3, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.429273s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.003,-0.008,1.433](OUTDATED), GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.003,-0.008,1.433](OUTDATED), GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.030,-0.017,1.485], count=5, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.016,-0.017,1.493], count=7, GNSS=[2.943,4.968,44.964]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.006,-0.013,1.509], count=3, GNSS=[3.008,4.980,49.073]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.047,-0.036,1.540], count=3, GNSS=[2.928,4.927,50.039]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.024,0.009,1.525], count=4, GNSS=[2.928,4.927,50.039]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.002,0.011,1.446], count=3, GNSS=[2.928,4.927,50.039]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.015,0.050,1.551], count=4, GNSS=[3.001,5.019,51.012]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.024,0.007,1.580], count=4, GNSS=[3.001,5.019,51.012]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.024,0.007,1.580](OUTDATED), GNSS=[3.001,5.019,51.012]}
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.646382s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.646568s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.646635s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.646694s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.646753s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.646806s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.646857s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,0.002,1.570], count=3, GNSS=[3.014,5.054,51.931]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.031,-0.008,1.625], count=5, GNSS=[3.014,5.054,51.931]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.002,0.004,1.601], count=2, GNSS=[3.014,5.054,51.931]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.006,-0.006,1.624], count=7, GNSS=[2.974,4.912,53.103]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.048,-0.045,1.682], count=1, GNSS=[2.974,4.912,53.103]}
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.756573s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.757195s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.757509s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.757805s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.758096s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.758388s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.015,0.032,1.690], count=1, GNSS=[2.974,4.912,53.103]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.015,0.032,1.690](OUTDATED), GNSS=[2.974,4.912,53.103]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.015,-0.005,1.678], count=5, GNSS=[3.002,4.931,54.889]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.013,0.010,1.659], count=4, GNSS=[3.002,4.931,54.889]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.012,0.039,1.710], count=4, GNSS=[3.002,4.931,54.889]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,0.046,1.664], count=1, GNSS=[3.002,4.931,54.889]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,0.040,1.718], count=5, GNSS=[3.002,4.931,54.889]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.036,-0.005,1.781], count=3, GNSS=[3.070,5.057,56.534]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.023,-0.026,1.730], count=4, GNSS=[3.070,5.057,56.534]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.010,0.005,1.753], count=4, GNSS=[3.070,5.057,56.534]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.049,-0.047,1.789], count=3, GNSS=[3.070,5.057,56.534]}
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.976872s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [ERROR] SYSTEM ALARM: [2.977073s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.014,0.062,1.812], count=4, GNSS=[3.070,5.057,56.534]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.036,-0.041,1.731], count=1, GNSS=[3.043,5.038,58.541]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.036,-0.041,1.731](OUTDATED), GNSS=[3.043,5.038,58.541]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.025,0.005,1.812], count=8, GNSS=[3.043,5.038,58.541]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.025,0.005,1.812](OUTDATED), GNSS=[3.043,5.038,58.541]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,0.018,1.832], count=5, GNSS=[3.043,5.038,58.541]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.047,0.027,1.915], count=2, GNSS=[3.043,5.038,58.541]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,-0.028,1.820], count=4, GNSS=[3.043,5.038,58.541]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.028,-0.021,1.879], count=6, GNSS=[2.992,5.024,62.049]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,-0.030,1.891], count=6, GNSS=[2.992,5.024,62.049]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.034,-0.048,1.905], count=4, GNSS=[2.992,5.024,62.049]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,-0.004,1.911], count=10, GNSS=[3.018,4.980,62.505]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.008,0.063,1.938], count=4, GNSS=[3.018,4.980,62.505]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[-0.017,-0.002,1.933], count=5, GNSS=[3.018,4.980,62.505]}
+2025-07-09 09:00:23 [INFO] DataProcessor: ProcessedData{IMU=[0.003,-0.035,1.908], count=4, GNSS=[2.989,5.010,62.993]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.008,0.004,1.912], count=7, GNSS=[2.989,5.010,62.993]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.306169s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,-0.010,1.928], count=6, GNSS=[3.006,5.002,64.519]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.306324s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.306522s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.306610s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.306692s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.306772s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.306855s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.306938s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.307018s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.307097s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.307180s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.307260s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,-0.010,1.928](OUTDATED), GNSS=[3.006,5.002,64.519]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.001,1.986], count=9, GNSS=[3.006,5.002,64.519]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.001,1.986](OUTDATED), GNSS=[3.006,5.002,64.519]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,-0.014,2.002], count=6, GNSS=[3.006,5.002,64.519]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.006,-0.096,2.136], count=1, GNSS=[3.006,5.002,64.519]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.416803s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.417125s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.417309s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.417464s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.417630s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.417781s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.417932s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.418080s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.031,0.031,2.050], count=6, GNSS=[3.006,5.002,64.519]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.010,-0.041,2.019], count=4, GNSS=[3.017,4.971,67.474]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.065,2.122], count=5, GNSS=[3.017,4.971,67.474]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,-0.000,2.057], count=4, GNSS=[3.017,4.971,67.474]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.003,-0.004,2.051], count=10, GNSS=[3.013,5.024,68.511]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.526867s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.018,2.052], count=5, GNSS=[3.013,5.024,68.511]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.527056s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.527191s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.527284s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.527373s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.018,2.052](OUTDATED), GNSS=[3.013,5.024,68.511]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.018,2.052](OUTDATED), GNSS=[3.013,5.024,68.511]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,-0.057,2.113], count=4, GNSS=[3.013,5.024,68.511]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,-0.057,2.113](OUTDATED), GNSS=[3.013,5.024,68.511]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,0.008,2.195], count=2, GNSS=[3.013,5.024,68.511]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.637369s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.637568s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,-0.014,2.162], count=5, GNSS=[3.029,4.988,71.446]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,-0.014,2.162](OUTDATED), GNSS=[3.029,4.988,71.446]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.017,-0.036,2.150], count=5, GNSS=[3.029,4.988,71.446]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.026,-0.003,2.205], count=2, GNSS=[3.029,4.988,71.446]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.007,-0.024,2.195], count=6, GNSS=[3.029,4.988,71.446]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.004,-0.045,2.135], count=1, GNSS=[3.039,4.973,73.037]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.033,0.011,2.211], count=5, GNSS=[3.010,4.986,73.497]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.010,-0.046,2.182], count=5, GNSS=[3.010,4.986,73.497]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,0.006,2.271], count=4, GNSS=[3.001,5.081,74.416]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.000,-0.010,2.248], count=3, GNSS=[3.001,5.081,74.416]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.000,-0.010,2.248](OUTDATED), GNSS=[3.001,5.081,74.416]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.858322s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.039,0.012,2.253], count=8, GNSS=[3.006,4.942,75.483]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.858957s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.859780s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.860004s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.860212s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.022,0.018,2.285], count=4, GNSS=[3.006,4.942,75.483]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.027,-0.009,2.317], count=5, GNSS=[3.018,4.976,76.462]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.016,2.344], count=4, GNSS=[3.018,4.976,76.462]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.014,0.014,2.353], count=6, GNSS=[2.904,4.951,77.515]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.968818s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.084,0.021,2.330], count=1, GNSS=[2.904,4.951,77.515]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.969409s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.970140s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.970546s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.970912s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [3.971254s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.004,0.044,2.321], count=3, GNSS=[2.904,4.951,77.515]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.087,0.035,2.309], count=2, GNSS=[2.928,4.932,78.471]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.087,0.035,2.309](OUTDATED), GNSS=[2.928,4.932,78.471]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.087,0.035,2.309](OUTDATED), GNSS=[2.928,4.932,78.471]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.022,0.011,2.374], count=5, GNSS=[3.036,5.063,79.530]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.009,-0.022,2.433], count=4, GNSS=[3.036,5.063,79.530]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.079178s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.079774s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.079943s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.080089s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.080228s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.080364s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.080499s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.080634s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.009,-0.022,2.433](OUTDATED), GNSS=[3.036,5.063,79.530]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.013,0.013,2.562], count=1, GNSS=[3.036,5.063,79.530]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.003,-0.027,2.430], count=5, GNSS=[3.036,5.063,79.530]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.009,0.067,2.433], count=4, GNSS=[3.030,4.980,81.492]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.189524s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.009,0.067,2.433](OUTDATED), GNSS=[3.030,4.980,81.492]}
+2025-07-09 09:00:24 [ERROR] SYSTEM ALARM: [4.189956s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.009,0.067,2.433](OUTDATED), GNSS=[3.030,4.980,81.492]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[-0.016,-0.007,2.499], count=8, GNSS=[2.968,4.975,82.462]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.033,-0.002,2.531], count=5, GNSS=[2.967,4.976,83.471]}
+2025-07-09 09:00:24 [INFO] DataProcessor: ProcessedData{IMU=[0.033,-0.002,2.531](OUTDATED), GNSS=[2.967,4.976,83.471]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.007,-0.017,2.539], count=8, GNSS=[2.967,4.976,83.471]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.014,0.005,2.529], count=4, GNSS=[3.053,5.024,84.531]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.298940s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.299159s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.299214s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.299263s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.035,0.027,2.544], count=9, GNSS=[3.053,5.024,84.531]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.003,0.022,2.545], count=6, GNSS=[3.004,5.022,84.960]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.009,0.022,2.599], count=3, GNSS=[3.008,5.003,85.476]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.006,-0.014,2.600], count=5, GNSS=[3.008,5.003,85.476]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.002,-0.019,2.611], count=4, GNSS=[2.961,5.081,86.505]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.409825s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.410626s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.410921s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.411176s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.411392s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.411601s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.411808s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.412027s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.412244s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.412451s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.412657s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.412877s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.413101s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.024,-0.013,2.633], count=4, GNSS=[2.961,5.081,86.505]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.024,-0.013,2.633](OUTDATED), GNSS=[2.961,5.081,86.505]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.013,-0.006,2.638], count=5, GNSS=[2.909,4.969,87.438]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.013,-0.006,2.638](OUTDATED), GNSS=[2.909,4.969,87.438]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.039,0.005,2.705], count=3, GNSS=[3.028,5.026,88.519]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.519726s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,-0.033,2.679], count=2, GNSS=[3.028,5.026,88.519]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.519882s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.520079s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.520164s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.032,0.008,2.694], count=10, GNSS=[3.025,4.928,89.452]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.004,2.710], count=5, GNSS=[3.025,4.928,89.452]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,0.015,2.722], count=2, GNSS=[3.025,4.928,89.452]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.015,-0.001,2.630], count=2, GNSS=[2.958,5.040,90.471]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.629797s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,0.022,2.728], count=3, GNSS=[2.958,5.040,90.471]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.629964s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.630161s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.630250s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.630338s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,0.022,2.728](OUTDATED), GNSS=[2.958,5.040,90.471]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.018,0.015,2.744], count=10, GNSS=[3.091,4.992,91.437]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.020,0.039,2.707], count=3, GNSS=[3.091,4.992,91.437]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.020,0.039,2.707](OUTDATED), GNSS=[3.091,4.992,91.437]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.025,-0.005,2.807], count=4, GNSS=[3.002,4.949,92.523]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,0.024,2.810], count=7, GNSS=[3.002,4.949,92.523]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.740885s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.741834s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.742241s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.742615s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.743024s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.743365s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.030,0.046,2.839], count=6, GNSS=[3.002,4.949,92.523]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.033,0.018,2.769], count=1, GNSS=[3.002,4.949,92.523]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.033,0.018,2.769](OUTDATED), GNSS=[3.061,5.024,93.968]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.015,2.809], count=5, GNSS=[3.061,5.024,93.968]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.052,0.031,2.811], count=2, GNSS=[3.061,5.024,93.968]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.019,0.004,2.897], count=6, GNSS=[3.061,5.024,93.968]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.028,-0.028,2.885], count=5, GNSS=[3.061,5.024,93.968]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.032,0.041,2.898], count=4, GNSS=[3.098,5.042,96.457]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.007,-0.018,2.913], count=7, GNSS=[3.098,5.042,96.457]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.019,0.021,2.931], count=8, GNSS=[3.098,5.042,96.457]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.019,0.021,2.931](OUTDATED), GNSS=[3.098,5.042,96.457]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.961508s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [4.961701s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.014,-0.006,2.978], count=4, GNSS=[3.098,5.042,96.457]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.024,-0.001,3.007], count=2, GNSS=[2.909,5.025,98.425]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.075,0.036,2.965], count=2, GNSS=[2.909,5.025,98.425]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.008,-0.021,3.010], count=3, GNSS=[2.909,5.025,98.425]}
+2025-07-09 09:00:25 [ERROR] SYSTEM ALARM: [5.072065s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.011,0.009,3.018], count=4, GNSS=[2.909,5.025,98.425]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.011,0.009,3.018](OUTDATED), GNSS=[2.909,5.025,98.425]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,0.035,2.959], count=2, GNSS=[2.909,5.025,98.425]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.021,-0.029,3.010], count=5, GNSS=[3.054,4.992,100.561]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.014,0.001,3.014], count=6, GNSS=[3.054,4.992,100.561]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.024,0.047,3.054], count=5, GNSS=[3.054,4.992,100.561]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.003,0.010,3.080], count=2, GNSS=[3.054,4.992,100.561]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.003,0.010,3.080](OUTDATED), GNSS=[3.054,4.992,100.561]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.070,0.033,3.055], count=1, GNSS=[3.054,4.992,100.561]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[-0.008,-0.025,3.168], count=2, GNSS=[3.054,4.992,100.561]}
+2025-07-09 09:00:25 [INFO] DataProcessor: ProcessedData{IMU=[0.023,0.006,3.111], count=5, GNSS=[3.030,4.993,102.966]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.005,-0.027,3.116], count=6, GNSS=[3.030,4.993,102.966]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.019,0.010,3.145], count=4, GNSS=[3.030,4.993,102.966]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.032,3.137], count=3, GNSS=[3.012,4.987,103.559]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.033,-0.021,3.189], count=3, GNSS=[3.012,4.987,103.559]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.033,-0.021,3.189](OUTDATED), GNSS=[3.012,4.987,103.559]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.019,0.010,3.199], count=3, GNSS=[3.012,4.987,103.559]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.403392s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.032,-0.004,3.214], count=5, GNSS=[3.071,5.003,105.966]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,0.046,3.178], count=2, GNSS=[3.071,5.003,105.966]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,0.046,3.178](OUTDATED), GNSS=[2.956,4.879,106.985]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.017,-0.028,3.252], count=4, GNSS=[2.956,4.879,106.985]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.060,0.024,3.226], count=3, GNSS=[2.956,4.879,106.985]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,0.004,3.231], count=3, GNSS=[2.959,5.087,108.071]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.513936s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.514519s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.514918s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.515288s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.029,0.024,3.251], count=4, GNSS=[2.959,5.087,108.071]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.012,0.020,3.279], count=4, GNSS=[2.959,5.087,108.071]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.012,0.020,3.279](OUTDATED), GNSS=[2.959,5.087,108.071]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.018,-0.032,3.354], count=2, GNSS=[2.959,5.087,108.071]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.014,0.019,3.314], count=8, GNSS=[2.981,4.886,109.462]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.039,0.004,3.292], count=4, GNSS=[2.981,4.886,109.462]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.624690s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.625626s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.626017s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.626460s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.070,0.005,3.327], count=1, GNSS=[2.981,4.886,109.462]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,0.009,3.375], count=6, GNSS=[2.981,4.886,109.462]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.047,-0.001,3.371], count=3, GNSS=[2.981,4.886,109.462]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.017,0.010,3.396], count=5, GNSS=[3.071,5.017,112.128]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.045,-0.036,3.425], count=2, GNSS=[3.071,5.017,112.128]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.000,-0.001,3.373], count=9, GNSS=[3.071,5.017,112.128]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.015,0.009,3.393], count=4, GNSS=[3.071,5.017,112.128]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.003,0.006,3.465], count=5, GNSS=[3.071,5.017,112.128]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.003,0.006,3.465](OUTDATED), GNSS=[3.059,5.090,114.055]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.010,0.030,3.454], count=4, GNSS=[3.059,5.090,114.055]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.845246s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.011,0.058,3.471], count=2, GNSS=[3.059,5.090,114.055]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.845929s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.846858s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.847315s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.045,-0.017,3.461], count=1, GNSS=[3.059,5.090,114.055]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.030,0.002,3.487], count=5, GNSS=[3.059,5.090,114.055]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,-0.017,3.532], count=4, GNSS=[2.967,5.053,115.979]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.032,0.004,3.510], count=5, GNSS=[2.967,5.053,115.979]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.060,0.031,3.561], count=1, GNSS=[2.967,5.053,115.979]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [5.955426s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.020,0.018,3.516], count=10, GNSS=[3.038,4.986,116.958]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.020,0.018,3.516](OUTDATED), GNSS=[3.038,4.986,116.958]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.020,0.018,3.516](OUTDATED), GNSS=[3.038,4.986,116.958]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.057,-0.010,3.547], count=3, GNSS=[3.038,4.986,116.958]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.052,0.028,3.629], count=3, GNSS=[3.038,4.986,116.958]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [6.065803s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.032,-0.003,3.591], count=6, GNSS=[3.038,4.986,116.958]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [6.066541s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.040,3.646], count=1, GNSS=[3.038,4.986,116.958]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.014,-0.018,3.628], count=5, GNSS=[2.886,5.024,120.018]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.023,-0.025,3.602], count=3, GNSS=[2.886,5.024,120.018]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.031,-0.004,3.644], count=6, GNSS=[2.886,5.024,120.018]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.031,-0.004,3.644](OUTDATED), GNSS=[2.886,5.024,120.018]}
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [6.176096s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [ERROR] SYSTEM ALARM: [6.176408s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.013,3.664], count=4, GNSS=[2.886,5.024,120.018]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.013,3.664](OUTDATED), GNSS=[2.886,5.024,120.018]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.007,-0.035,3.697], count=6, GNSS=[2.982,5.009,121.950]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[-0.007,-0.035,3.697](OUTDATED), GNSS=[2.982,5.009,121.950]}
+2025-07-09 09:00:26 [INFO] DataProcessor: ProcessedData{IMU=[0.107,-0.074,3.689], count=1, GNSS=[2.982,5.009,121.950]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.107,-0.074,3.689](OUTDATED), GNSS=[2.982,5.009,121.950]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.010,0.004,3.701], count=3, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.010,-0.007,3.805], count=4, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.010,-0.007,3.805](OUTDATED), GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.039,-0.051,3.773], count=5, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.039,-0.051,3.773](OUTDATED), GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.004,-0.033,3.753], count=5, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.011,0.039,3.807], count=3, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.006,0.019,3.822], count=5, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.020,-0.015,3.812], count=3, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.024,-0.012,3.771], count=3, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.024,-0.012,3.771](OUTDATED), GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.031,-0.019,3.835], count=4, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.033,0.004,3.890], count=5, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.065,-0.129,3.920], count=1, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.010,0.041,3.909], count=7, GNSS=[3.020,5.057,124.035]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.018,3.983], count=1, GNSS=[3.071,4.955,129.476]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.020,-0.007,3.925], count=10, GNSS=[3.071,4.955,129.476]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.020,-0.007,3.925](OUTDATED), GNSS=[3.071,4.955,129.476]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.020,-0.007,3.925](OUTDATED), GNSS=[3.071,4.955,129.476]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.032,0.017,3.978], count=8, GNSS=[3.071,4.955,129.476]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.032,0.017,3.978](OUTDATED), GNSS=[3.092,4.952,131.467]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.001,0.051,4.025], count=3, GNSS=[3.092,4.952,131.467]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.010,-0.020,3.977], count=4, GNSS=[3.092,4.952,131.467]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.021,-0.029,3.972], count=2, GNSS=[3.092,4.952,131.467]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.021,-0.029,3.972](OUTDATED), GNSS=[3.092,4.952,131.467]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.015,0.029,4.028], count=9, GNSS=[2.918,4.881,133.972]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.015,0.029,4.028](OUTDATED), GNSS=[2.918,4.881,133.972]}
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [6.835215s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.028,-0.013,4.074], count=6, GNSS=[3.065,5.037,135.002]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.041,0.013,4.092], count=4, GNSS=[3.065,5.037,135.002]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.041,0.013,4.092](OUTDATED), GNSS=[3.065,5.037,135.002]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.001,4.106], count=5, GNSS=[3.065,5.037,135.002]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.006,0.001,4.124], count=8, GNSS=[3.065,5.037,135.002]}
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [6.945567s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.016,0.006,4.109], count=6, GNSS=[3.065,5.037,135.002]}
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [6.945735s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [6.945942s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,0.004,4.201], count=4, GNSS=[2.953,4.950,136.482]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.002,0.010,4.158], count=10, GNSS=[2.953,4.950,136.482]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.037,-0.032,4.177], count=4, GNSS=[3.000,5.077,138.030]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.026,0.023,4.145], count=5, GNSS=[3.000,5.077,138.030]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.007,-0.010,4.187], count=4, GNSS=[3.000,5.077,138.030]}
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.056147s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.056617s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.056844s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.057054s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.057264s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.057472s] IMU_FAILURE [sensor_1]: IMU no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.057675s] IMU_FAILURE [sensor_2]: IMU no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.057879s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.058083s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:27 [ERROR] SYSTEM ALARM: [7.058292s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.007,-0.010,4.187](OUTDATED), GNSS=[3.000,5.077,138.030]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.037,0.029,4.196], count=5, GNSS=[3.000,5.077,138.030]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.021,-0.013,4.176], count=4, GNSS=[3.000,5.077,138.030]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.009,-0.014,4.254], count=4, GNSS=[3.000,5.077,138.030]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.046,0.041,4.231], count=4, GNSS=[3.063,4.986,140.553]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[-0.036,-0.047,4.278], count=2, GNSS=[3.063,4.986,140.553]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.001,0.004,4.251], count=5, GNSS=[3.063,4.986,140.553]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.001,0.004,4.251](OUTDATED), GNSS=[2.981,4.952,141.524]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.001,0.004,4.251](OUTDATED), GNSS=[2.981,4.952,141.524]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.005,-0.013,4.328], count=2, GNSS=[2.981,4.952,141.524]}
+2025-07-09 09:00:27 [INFO] DataProcessor: ProcessedData{IMU=[0.038,0.007,4.342], count=4, GNSS=[3.017,4.982,142.534]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.276261s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.276394s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.038,0.007,4.342](OUTDATED), GNSS=[3.017,4.982,142.534]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.038,0.007,4.342](OUTDATED), GNSS=[3.017,4.982,142.534]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.013,0.012,4.329], count=7, GNSS=[2.980,5.015,144.014]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,-0.027,4.365], count=5, GNSS=[2.980,5.015,144.014]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.004,-0.004,4.321], count=4, GNSS=[2.980,5.015,144.014]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.004,-0.004,4.321](OUTDATED), GNSS=[2.980,5.015,144.014]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.387077s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.008,0.001,4.344], count=8, GNSS=[2.993,5.004,145.602]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,0.031,4.455], count=2, GNSS=[2.993,5.004,145.602]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.009,-0.048,4.399], count=6, GNSS=[3.020,4.947,146.985]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,0.044,4.424], count=4, GNSS=[3.020,4.947,146.985]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.030,0.044,4.424](OUTDATED), GNSS=[3.020,4.947,146.985]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.496551s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.076,-0.008,4.503], count=5, GNSS=[3.020,4.947,146.985]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.010,0.005,4.467], count=2, GNSS=[3.020,4.947,146.985]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.005,-0.002,4.426], count=5, GNSS=[3.020,4.947,146.985]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.088,0.060,4.621], count=1, GNSS=[3.060,4.981,148.508]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.015,0.025,4.512], count=6, GNSS=[3.055,4.975,149.066]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.606628s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.035,-0.026,4.519], count=5, GNSS=[3.079,5.100,149.509]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.606766s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.035,-0.026,4.519](OUTDATED), GNSS=[2.966,4.893,149.998]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.047,0.026,4.528], count=4, GNSS=[2.966,4.893,149.998]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.006,-0.036,4.523], count=3, GNSS=[2.966,4.893,149.998]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.020,-0.021,4.556], count=6, GNSS=[2.966,4.893,149.998]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.038,-0.023,4.591], count=2, GNSS=[2.966,4.893,149.998]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.717232s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.024,-0.063,4.560], count=4, GNSS=[2.966,4.893,149.998]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.718078s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.008,-0.032,4.615], count=4, GNSS=[2.981,4.930,152.962]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.004,-0.032,4.565], count=2, GNSS=[2.981,4.930,152.962]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.011,-0.062,4.627], count=1, GNSS=[2.981,4.930,152.962]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,-0.028,4.635], count=4, GNSS=[2.982,4.986,153.496]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.827683s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.040,0.040,4.653], count=3, GNSS=[2.982,4.986,153.496]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.828346s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.040,0.040,4.653](OUTDATED), GNSS=[2.982,4.986,153.496]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.009,0.002,4.654], count=8, GNSS=[2.987,4.928,154.934]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.046,-0.015,4.700], count=1, GNSS=[2.987,4.928,154.934]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.013,0.003,4.667], count=4, GNSS=[2.942,4.950,155.500]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.041,-0.006,4.724], count=4, GNSS=[3.090,5.041,156.012]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.044,4.698], count=2, GNSS=[3.090,5.041,156.012]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.937796s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.938035s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.938126s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.938211s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.938291s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.938369s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.938447s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [7.938526s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.044,4.698](OUTDATED), GNSS=[3.090,5.041,156.012]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.000,0.014,4.742], count=3, GNSS=[3.090,5.041,156.012]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.019,-0.013,4.780], count=3, GNSS=[2.934,5.010,157.419]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.042,0.000,4.744], count=8, GNSS=[2.934,5.010,157.419]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.011,0.011,4.743], count=4, GNSS=[2.987,4.945,159.067]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.011,0.011,4.743](OUTDATED), GNSS=[2.987,4.945,159.067]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.011,0.011,4.743](OUTDATED), GNSS=[2.987,4.945,159.067]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.010,0.008,4.856], count=4, GNSS=[2.967,5.059,160.001]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.074,0.040,4.849], count=1, GNSS=[2.967,5.059,160.001]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.010,0.006,4.814], count=5, GNSS=[2.967,5.059,160.001]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.073,-0.042,4.926], count=1, GNSS=[2.967,5.059,160.001]}
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [8.158522s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [8.159484s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [8.159875s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [8.160246s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [8.160630s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [ERROR] SYSTEM ALARM: [8.160999s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.073,-0.042,4.926](OUTDATED), GNSS=[2.967,5.059,160.001]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.016,0.007,4.899], count=6, GNSS=[2.990,5.068,162.018]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[-0.016,0.007,4.899](OUTDATED), GNSS=[2.990,5.068,162.018]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.016,4.895], count=6, GNSS=[2.990,5.068,162.018]}
+2025-07-09 09:00:28 [INFO] DataProcessor: ProcessedData{IMU=[0.029,0.006,4.927], count=4, GNSS=[3.066,4.884,162.910]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.284732s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.029,0.006,4.927](OUTDATED), GNSS=[3.066,4.884,162.910]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.285281s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.014,-0.003,4.935], count=2, GNSS=[3.007,5.005,163.566]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.008,0.021,4.925], count=10, GNSS=[3.007,5.005,163.566]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.008,0.021,4.925](OUTDATED), GNSS=[3.007,5.005,163.566]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.054,-0.007,4.972], count=1, GNSS=[3.007,5.005,163.566]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,-0.026,4.938], count=5, GNSS=[3.007,5.005,163.566]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.394090s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.394234s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.394321s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.394400s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,-0.026,4.938](OUTDATED), GNSS=[3.038,4.994,165.554]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.020,5.015], count=6, GNSS=[3.038,4.994,165.554]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.020,5.015](OUTDATED), GNSS=[3.038,4.994,165.554]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.012,-0.043,5.066], count=6, GNSS=[3.038,4.994,165.554]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.031,-0.034,5.122], count=1, GNSS=[3.038,4.994,165.554]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.025,0.028,5.037], count=3, GNSS=[2.981,5.007,168.013]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.025,0.028,5.037](OUTDATED), GNSS=[2.981,5.007,168.013]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.003,-0.097,5.027], count=2, GNSS=[2.981,5.007,168.013]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,0.045,5.080], count=5, GNSS=[2.981,5.007,168.013]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,0.045,5.080](OUTDATED), GNSS=[2.981,5.007,168.013]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.017,0.024,5.113], count=5, GNSS=[3.063,5.021,169.948]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.038,0.011,5.085], count=3, GNSS=[3.063,5.021,169.948]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.013,0.019,5.103], count=4, GNSS=[3.063,5.021,169.948]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.013,0.019,5.103](OUTDATED), GNSS=[3.063,5.021,169.948]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.012,5.154], count=8, GNSS=[3.018,5.023,171.004]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.012,5.154](OUTDATED), GNSS=[3.018,5.023,171.004]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.724473s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.002,0.009,5.158], count=5, GNSS=[3.016,4.945,171.964]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.724925s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.725099s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.725156s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.029,-0.004,5.167], count=2, GNSS=[3.016,4.945,171.964]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.045,0.030,5.191], count=4, GNSS=[3.016,4.945,171.964]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.054,0.021,5.330], count=1, GNSS=[3.016,4.945,171.964]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.000,0.008,5.193], count=5, GNSS=[3.016,4.945,171.964]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.000,0.008,5.193](OUTDATED), GNSS=[2.921,5.023,174.036]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.833999s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.834158s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.026,-0.009,5.205], count=3, GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.009,-0.017,5.276], count=4, GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.014,0.008,5.240], count=3, GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.014,0.008,5.240](OUTDATED), GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.038,0.017,5.237], count=2, GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.035,5.256], count=2, GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.944653s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.945612s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.946025s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.946411s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [8.946799s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.011,-0.035,5.256](OUTDATED), GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.014,5.333], count=8, GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.014,5.333](OUTDATED), GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.019,-0.020,5.349], count=5, GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.027,0.063,5.331], count=3, GNSS=[3.002,4.940,175.024]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.032,-0.016,5.358], count=5, GNSS=[2.980,5.044,178.958]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.032,-0.016,5.358](OUTDATED), GNSS=[2.980,5.044,178.958]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.005,-0.011,5.364], count=5, GNSS=[2.953,4.985,180.087]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.016,-0.022,5.426], count=4, GNSS=[2.953,4.985,180.087]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.016,-0.022,5.426](OUTDATED), GNSS=[2.953,4.985,180.087]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [9.168517s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.047,0.018,5.447], count=1, GNSS=[3.102,4.971,181.050]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [9.168635s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [9.168812s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [9.168912s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.042,0.007,5.462], count=5, GNSS=[3.102,4.971,181.050]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.042,0.007,5.462](OUTDATED), GNSS=[2.963,5.023,181.996]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.042,0.007,5.462](OUTDATED), GNSS=[2.963,5.023,181.996]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[-0.003,0.053,5.497], count=5, GNSS=[2.963,5.023,181.996]}
+2025-07-09 09:00:29 [INFO] DataProcessor: ProcessedData{IMU=[0.041,-0.025,5.533], count=3, GNSS=[2.963,5.023,181.996]}
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [9.272699s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [9.273039s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [9.273473s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:29 [ERROR] SYSTEM ALARM: [9.273937s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.018,-0.041,5.538], count=3, GNSS=[2.963,5.023,181.996]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.000,0.012,5.517], count=7, GNSS=[2.957,5.010,184.010]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.030,-0.013,5.606], count=1, GNSS=[2.957,5.010,184.010]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.002,0.013,5.540], count=11, GNSS=[2.926,5.008,184.997]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.002,0.013,5.540](OUTDATED), GNSS=[2.926,5.008,184.997]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.389646s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.005,5.541], count=9, GNSS=[2.926,5.008,184.997]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.389858s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.029,-0.005,5.541](OUTDATED), GNSS=[2.926,5.008,184.997]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.007,0.008,5.593], count=5, GNSS=[3.014,4.995,185.972]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.020,0.033,5.620], count=2, GNSS=[3.014,4.995,185.972]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.004,0.001,5.604], count=7, GNSS=[3.014,4.995,185.972]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.001,0.027,5.587], count=5, GNSS=[3.014,4.995,185.972]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.490839s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.491580s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.491851s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.492127s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.492418s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.029,-0.003,5.601], count=7, GNSS=[3.014,4.995,185.972]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.003,-0.014,5.648], count=5, GNSS=[3.014,4.995,185.972]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.016,0.006,5.656], count=5, GNSS=[2.953,5.010,188.956]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.022,0.024,5.707], count=3, GNSS=[2.953,5.010,188.956]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.017,5.686], count=6, GNSS=[2.953,5.010,188.956]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.604037s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.002,-0.003,5.703], count=5, GNSS=[2.953,5.010,188.956]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.007,0.017,5.710], count=3, GNSS=[3.055,5.020,189.984]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.015,0.008,5.743], count=2, GNSS=[3.055,5.020,189.984]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.011,5.727], count=9, GNSS=[3.102,5.080,190.917]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.021,0.011,5.727](OUTDATED), GNSS=[3.102,5.080,190.917]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.710627s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.001,0.004,5.729], count=10, GNSS=[2.987,4.945,192.046]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.710750s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.710964s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.711049s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.711132s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.711213s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.711294s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.711375s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.047,-0.006,5.742], count=3, GNSS=[2.987,4.945,192.046]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.027,0.040,5.763], count=4, GNSS=[2.987,4.945,192.046]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.005,0.049,5.803], count=3, GNSS=[3.024,5.045,193.039]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.013,5.739], count=4, GNSS=[3.024,5.045,193.039]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.001,-0.013,5.739](OUTDATED), GNSS=[3.024,5.045,193.039]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.818707s] IMU_FAILURE [sensor_3]: IMU no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.031,-0.015,5.788], count=6, GNSS=[3.057,4.961,194.047]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.819197s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.819931s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.820302s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.820656s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.821038s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.821389s] GNSS_FAILURE [sensor_2]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.821738s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.008,0.018,5.815], count=5, GNSS=[3.057,4.961,194.047]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.008,0.018,5.815](OUTDATED), GNSS=[3.057,4.961,194.047]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.008,0.018,5.815](OUTDATED), GNSS=[3.057,4.961,194.047]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.037,-0.030,5.845], count=5, GNSS=[3.057,4.961,194.047]}
+2025-07-09 09:00:30 [ERROR] SYSTEM ALARM: [9.931504s] GNSS_FAILURE [sensor_1]: GNSS no data for 3 intervals
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.007,-0.053,5.886], count=8, GNSS=[3.057,4.961,194.047]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.007,-0.053,5.886](OUTDATED), GNSS=[3.057,4.961,194.047]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.010,-0.007,5.904], count=9, GNSS=[2.896,5.047,197.049]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.051,0.027,5.857], count=1, GNSS=[2.896,5.047,197.049]}
+2025-07-09 09:00:30 [INFO] FDIR System Status:
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.032,-0.046,5.936], count=3, GNSS=[2.896,5.047,197.049]}
+2025-07-09 09:00:30 [INFO] FDIR:  IMU[3]: HEALTHY (misses: 0)
+2025-07-09 09:00:30 [INFO] FDIR:  IMU[2]: HEALTHY (misses: 0)
+2025-07-09 09:00:30 [INFO] FDIR:  IMU[1]: HEALTHY (misses: 1)
+2025-07-09 09:00:30 [INFO] FDIR:  GNSS[2]: HEALTHY (misses: 0)
+2025-07-09 09:00:30 [INFO] FDIR:  GNSS[1]: HEALTHY (misses: 0)
+2025-07-09 09:00:30 [INFO] Failed sensors: 0
+2025-07-09 09:00:30 [INFO] System health: HEALTHY
+2025-07-09 09:00:30 [INFO] nominal simulation completed.
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[-0.011,0.005,5.910], count=4, GNSS=[2.896,5.047,197.049]}
+2025-07-09 09:00:30 [INFO] DataProcessor: ProcessedData{IMU=[0.021,-0.028,5.963], count=4, GNSS=[2.896,5.047,197.049]}

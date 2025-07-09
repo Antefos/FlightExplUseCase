@@ -9,14 +9,14 @@
 #include <atomic>
 #include <thread>
 #include <unordered_map>
-#include <memory>
 
-static constexpr auto FDIR_PERIOD = std::chrono::milliseconds(50); // 20Hz
+static constexpr auto FDIR_PERIOD = std::chrono::milliseconds(33); // ~30Hz 1.5 processData tick
+
 namespace fdir
 {
     enum class AlarmType
     {
-        PROCESSOR_NO_OUTPUT,
+        PROCESSOR_NO_VALID_OUTPUT,
         SENSOR_FAILURE_IMU,
         SENSOR_FAILURE_GNSS,
         PROCESSOR_INVALID_DATA,
@@ -29,24 +29,9 @@ namespace fdir
         std::chrono::steady_clock::time_point m_timestamp;
         AlarmType m_type;
         std::string m_message;
-        int m_sensorId = -1; // For sensor-specific alarms -> -1
+        int m_sensorId = -1;
 
         std::string toString() const;
-    };
-
-    struct SensorHealthStatus
-    {
-        int m_sensorId;
-        std::chrono::steady_clock::time_point m_lastDataTime;
-        int m_consecutiveFailures = 0;
-        bool m_isFailed = false;
-        std::chrono::steady_clock::time_point m_failureTime;
-
-        void reset()
-        {
-            m_consecutiveFailures = 0;
-            m_isFailed = false;
-        }
     };
 
     class FDIR
@@ -64,7 +49,6 @@ namespace fdir
         void start();
         void stop();
 
-        // Status reporting
         void printSystemStatus() const;
         int getFailedSensorCount() const;
         bool isSystemHealthy() const;
@@ -75,36 +59,30 @@ namespace fdir
         std::thread m_fdirThread;
         std::chrono::milliseconds m_period{FDIR_PERIOD};
 
-        // Input queues for monitoring
         scheduler::Scheduler<processData::ProcessedData> &m_processorQueue;
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> m_imuQueues;
         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> m_gnssQueues;
-
-        // Output queue for alarms
         scheduler::Scheduler<Alarm> &m_alarmQueue;
 
-        // Health monitoring state
-        std::unordered_map<int, SensorHealthStatus> m_imuHealth;
-        std::unordered_map<int, SensorHealthStatus> m_gnssHealth;
+        // Simple miss counters
+        std::unordered_map<int, int> m_imuMissCount;
+        std::unordered_map<int, int> m_gnssMissCount;
+        int m_processorMissCount;
 
-        std::chrono::steady_clock::time_point m_lastProcessorOutput;
-        std::chrono::steady_clock::time_point m_lastCheckTime;
+        // Configuration constants
+        static constexpr int MAX_SENSOR_MISS = 3;
+        static constexpr int MAX_PROCESSOR_MISS = 5; // 5 * 20ms = 100ms
 
-        // Configuration
-        static constexpr int MAX_CONSECUTIVE_FAILURES = 3;
-        static constexpr std::chrono::milliseconds PROCESSOR_TIMEOUT{100}; // 100ms for 50Hz processor
-        static constexpr std::chrono::milliseconds IMU_TIMEOUT{30};        // 30ms for 100Hz IMU
-        static constexpr std::chrono::milliseconds GNSS_TIMEOUT{100};      // 100ms for 20Hz GNSS
-
-        // Internal methods
+        // Modular methods
+        void run();
         void checkProcessorHealth();
         void checkSensorHealth();
         void checkIMUHealth();
         void checkGNSSHealth();
-        void updateSensorStatus(std::unordered_map<int, SensorHealthStatus> &health_map,
-                                int sensor_id, bool has_data, AlarmType alarm_type);
+        void updateSensorStatus(int sensor_id, bool has_data, 
+                               std::unordered_map<int, int> &miss_count_map, 
+                               AlarmType alarm_type);
         void raiseAlarm(AlarmType type, const std::string &message, int sensor_id = -1);
-        void run();
     };
 
     std::ostream &operator<<(std::ostream &os, const Alarm &alarm);

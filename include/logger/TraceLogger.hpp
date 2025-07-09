@@ -17,7 +17,6 @@
         }                                                                    \
     } while (0)
 
-#define TRC_TRACE(msg) TRC_LOG(TRACE, msg)
 #define TRC_DBG(msg) TRC_LOG(DBG, msg)
 #define TRC_INFO(msg) TRC_LOG(INFO, msg)
 #define TRC_WARN(msg) TRC_LOG(WARN, msg)
@@ -27,11 +26,10 @@ namespace logger
 {
     enum class LogLevel
     {
-        TRACE = 0,
-        DBG = 1,
-        INFO = 2,
-        WARN = 3,
-        ERROR = 4
+        DBG = 0,
+        INFO = 1,
+        WARN = 2,
+        ERROR = 3
     };
 
     class TraceLogger

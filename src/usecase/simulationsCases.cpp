@@ -168,7 +168,7 @@ namespace usecase
         auto imu3_fault = [](double t)
         { return t < 9.0; }; // IMU3 fails after 9s
         auto gnss1_fault = [](double t)
-        { return (t < 9.0); }; // GNSS1 fails 4.0-4.5s
+        { return (t < 8.5); }; // GNSS1 fails 4.0-4.5s
         std::vector<FaultFn> imu_faults = {imu1_fault, imu2_fault, imu3_fault};
         std::vector<FaultFn> gnss_faults(NUM_GNSS, gnss1_fault);
 
