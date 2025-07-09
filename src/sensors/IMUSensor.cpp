@@ -5,8 +5,8 @@
 static constexpr auto IMU_SENSOR_PERIOD = std::chrono::milliseconds(10);  // 100Hz
 namespace sensors
 {
-IMUSensor::IMUSensor(int id, FaultFn fn, scheduler::Scheduler<data::IMUData>& queueIMU) : BaseSensor(id, fn), m_queueIMU(queueIMU) {
-    m_sensorPeriod = IMU_SENSOR_PERIOD;
+IMUSensor::IMUSensor(int id, FaultFn fn, scheduler::Scheduler<data::IMUData>& queueIMU)
+    : BaseComponent(IMU_SENSOR_PERIOD), BaseSensor(id, fn), m_queueIMU(queueIMU) {
 }
 
 void IMUSensor::run() {
@@ -14,7 +14,7 @@ void IMUSensor::run() {
     auto start = steady_clock::now();
     auto next = start;
     while (m_running) {
-        next += m_sensorPeriod;
+        next += m_period;
         double t = duration_cast<duration<double>>(steady_clock::now() - start).count();
         if (m_fault(t)) {
             static double z{ 0.0 };

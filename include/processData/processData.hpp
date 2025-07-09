@@ -1,5 +1,6 @@
 #pragma once
 
+#include "BaseComponent.hpp"
 #include "sensors/data/sensorData.hpp"
 #include "scheduler/Scheduler.hpp"
 #include "logger/TraceLogger.hpp"
@@ -30,13 +31,9 @@ struct ProcessedData {
     std::string toString() const;
 };
 
-class DataProcessor
+class DataProcessor : public BaseComponent
 {
    private:
-    std::chrono::milliseconds m_period{ PROCESS_DATA_PERIOD };
-    std::atomic<bool> m_running;
-    std::thread m_processorThread;
-
     std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> m_imuQueues;
     std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> m_gnssQueues;
     scheduler::Scheduler<ProcessedData>& m_outputQueue;
@@ -45,7 +42,7 @@ class DataProcessor
     std::optional<sensors::data::IMUData> m_lastValidImuData;
     std::optional<sensors::data::GNSSData> m_lastGnssData;
 
-    void run();
+    void run() override;
     ProcessedData processCurrentTick();
     void processIMUData(ProcessedData& output);
     void processGNSSData(ProcessedData& output);
@@ -55,10 +52,7 @@ class DataProcessor
                   std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
                   scheduler::Scheduler<ProcessedData>& output_queue);
 
-    ~DataProcessor();
-
-    void start();
-    void stop();
+    ~DataProcessor() override;
 };
 
 std::ostream& operator<<(std::ostream& os, const ProcessedData& data);

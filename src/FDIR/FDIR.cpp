@@ -3,7 +3,6 @@
 
 namespace fdir
 {
-std::mutex FDIR::m_FDIRMutex;
 
 std::string Alarm::toString() const {
     std::ostringstream oss;
@@ -24,7 +23,7 @@ FDIR::FDIR(scheduler::Scheduler<processData::ProcessedData>& processor_queue,
            std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
            std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
            scheduler::Scheduler<Alarm>& alarm_queue)
-    : m_running(false),
+    : BaseComponent(FDIR_PERIOD),
       m_processorQueue(processor_queue),
       m_imuQueues(std::move(imu_queues)),
       m_gnssQueues(std::move(gnss_queues)),
@@ -44,20 +43,6 @@ FDIR::~FDIR() {
     TRC_INFO("Failed sensors: " + std::to_string(getFailedSensorCount()));
     TRC_INFO("System health: " + std::string(isSystemHealthy() ? "HEALTHY" : "DEGRADED"));
     stop();
-}
-
-void FDIR::start() {
-    m_running = true;
-    m_fdirThread = std::thread(&FDIR::run, this);
-    TRC_DBG("FDIR: Started fault detection system");
-}
-
-void FDIR::stop() {
-    m_running = false;
-    if (m_fdirThread.joinable()) {
-        m_fdirThread.join();
-    }
-    TRC_DBG("FDIR: Stopped");
 }
 
 void FDIR::run() {
@@ -156,7 +141,6 @@ std::string FDIR::alarmTypeToString(AlarmType type) {
 }
 
 void FDIR::printSystemStatus() const {
-    std::lock_guard<std::mutex> lock(m_FDIRMutex);
     TRC_INFO("FDIR System Status:");
 
     for (const auto& [id, missCount] : m_imuMissCount) {
