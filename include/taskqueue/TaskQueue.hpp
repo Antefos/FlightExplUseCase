@@ -5,10 +5,10 @@
 #include <vector>
 
 // Thread-safe queue
-namespace scheduler
+namespace taskqueue
 {
 template <typename T>
-class Scheduler
+class TaskQueue
 {
     std::queue<T> m_schedQueue;
     std::mutex m_schedMutex;
@@ -29,13 +29,13 @@ class Scheduler
     std::vector<T> pop_all() {
         std::lock_guard<std::mutex> lk(m_schedMutex);
         std::vector<T> outData;
-        outData.reserve(m_schedQueue.size());  // Pre-allocate for efficiency
+        outData.reserve(m_schedQueue.size());
 
         while (!m_schedQueue.empty()) {
-            outData.push_back(std::move(m_schedQueue.front()));  // Move instead of copy
+            outData.push_back(std::move(m_schedQueue.front()));
             m_schedQueue.pop();
         }
-        return outData;  // RVO (Return Value Optimization) will handle this efficiently
+        return outData;
     }
 };
-}  // namespace scheduler
+}  // namespace taskqueue

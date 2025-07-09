@@ -3,7 +3,7 @@
 #include "BaseComponent.hpp"
 #include "BaseSensor.hpp"
 #include "logger/TraceLogger.hpp"
-#include "scheduler/Scheduler.hpp"
+#include "taskqueue/TaskQueue.hpp"
 
 using FaultFn = std::function<bool(double)>;
 
@@ -11,10 +11,10 @@ namespace sensors
 {
 class GNSSSensor : public BaseComponent, public BaseSensor
 {
-    scheduler::Scheduler<data::GNSSData>& m_queueGNSS;
+    taskqueue::TaskQueue<data::GNSSData>& m_queueGNSS;
 
    public:
-    GNSSSensor(int id, FaultFn fn, scheduler::Scheduler<data::GNSSData>& queueGNSS);
+    GNSSSensor(int id, FaultFn fn, taskqueue::TaskQueue<data::GNSSData>& queueGNSS);
 
     void run() override;
 };

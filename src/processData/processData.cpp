@@ -14,9 +14,9 @@ std::ostream& operator<<(std::ostream& os, const ProcessedData& data) {
     return os;
 }
 
-DataProcessor::DataProcessor(std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-                             std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
-                             scheduler::Scheduler<ProcessedData>& output_queue)
+DataProcessor::DataProcessor(std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> imu_queues,
+                             std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> gnss_queues,
+                             taskqueue::TaskQueue<ProcessedData>& output_queue)
     : BaseComponent(PROCESS_DATA_PERIOD), m_imuQueues(std::move(imu_queues)), m_gnssQueues(std::move(gnss_queues)), m_outputQueue(output_queue) {
 }
 

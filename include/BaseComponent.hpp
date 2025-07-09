@@ -22,7 +22,7 @@ class BaseComponent
         m_period = other.m_period;
         m_running = other.m_running.load();
         m_thread = std::move(other.m_thread);
-        other.m_running = false;  // Ensure the moved-from object is not running
+        other.m_running = false;  // Ensure the object is not running
     }
     BaseComponent& operator=(BaseComponent&& other) {
         if (this != &other) {
@@ -30,7 +30,7 @@ class BaseComponent
             m_period = other.m_period;
             m_running = other.m_running.load();
             m_thread = std::move(other.m_thread);
-            other.m_running = false;  // Ensure the moved-from object is not running
+            other.m_running = false;
         }
         return *this;
     }

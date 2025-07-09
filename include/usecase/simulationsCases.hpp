@@ -24,10 +24,10 @@ class Alarm;
 
 }  // namespace fdir
 
-namespace scheduler
+namespace taskqueue
 {
 template <typename T>
-class Scheduler;
+class TaskQueue;
 }
 
 using FaultFn = std::function<bool(double)>;
@@ -42,7 +42,7 @@ class SimulationController
     void run_gnss_dropout();
 
    private:
-    std::thread startAlarmMonitor(scheduler::Scheduler<fdir::Alarm>& alarmQueue, fdir::FDIR& fdir_system, int duration_seconds);
+    std::thread startAlarmMonitor(taskqueue::TaskQueue<fdir::Alarm>& alarmQueue, fdir::FDIR& fdir_system, int duration_seconds);
 
     void startAllComponents(std::vector<sensors::IMUSensor>& imus,
                             std::vector<sensors::GNSSSensor>& gnsses,

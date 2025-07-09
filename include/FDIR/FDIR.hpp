@@ -2,7 +2,7 @@
 #include "BaseComponent.hpp"
 #include "processData/processData.hpp"
 #include "sensors/data/sensorData.hpp"
-#include "scheduler/Scheduler.hpp"
+#include "taskqueue/TaskQueue.hpp"
 #include "logger/TraceLogger.hpp"
 #include <vector>
 #include <chrono>
@@ -25,15 +25,15 @@ struct Alarm {
     std::string toString() const;
 };
 
-class FDIR : public BaseComponent  // Base class for FDIR components
+class FDIR : public BaseComponent
 {
    public:
     static std::string alarmTypeToString(AlarmType type);
 
-    FDIR(scheduler::Scheduler<processData::ProcessedData>& processor_queue,
-         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> imu_queues,
-         std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> gnss_queues,
-         scheduler::Scheduler<Alarm>& alarm_queue);
+    FDIR(taskqueue::TaskQueue<processData::ProcessedData>& processor_queue,
+         std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> imu_queues,
+         std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> gnss_queues,
+         taskqueue::TaskQueue<Alarm>& alarm_queue);
 
     ~FDIR() override;
 
@@ -42,10 +42,10 @@ class FDIR : public BaseComponent  // Base class for FDIR components
     bool isSystemHealthy() const;
 
    private:
-    scheduler::Scheduler<processData::ProcessedData>& m_processorQueue;
-    std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::IMUData>>> m_imuQueues;
-    std::vector<std::reference_wrapper<scheduler::Scheduler<sensors::data::GNSSData>>> m_gnssQueues;
-    scheduler::Scheduler<Alarm>& m_alarmQueue;
+    taskqueue::TaskQueue<processData::ProcessedData>& m_processorQueue;
+    std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> m_imuQueues;
+    std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> m_gnssQueues;
+    taskqueue::TaskQueue<Alarm>& m_alarmQueue;
 
     // Simple miss counters
     std::unordered_map<int, int> m_imuMissCount;
