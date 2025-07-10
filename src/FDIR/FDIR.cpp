@@ -62,15 +62,15 @@ void FDIR::run() {
 
 void FDIR::checkProcessorHealth() {
     using namespace std::chrono;
-    auto processed_data = m_processorQueue.pop_all();
+    auto latest_processed = m_processorQueue.peek_last();
     auto now = steady_clock::now();
 
-    if (!processed_data.empty()) {
+    if (latest_processed.has_value()) {
         // Update last valid processed data timestamp
-        m_lastProcessedDataTimestamp = processed_data.back().m_timestamp;
+        m_lastProcessedDataTimestamp = latest_processed->m_timestamp;
         m_processorMissCount = 0;
 
-        const auto& latest = processed_data.back();
+        const auto& latest = *latest_processed;
 
         // Check if processsensor has usable output
         bool hasUsableOutput = latest.m_hasValidImu || (latest.m_hasValidGnss && !latest.m_gnssOutdated);
@@ -80,7 +80,7 @@ void FDIR::checkProcessorHealth() {
         }
     }
     else {
-        // No new processed data: check age of last valid processed data
+        // No processed data at all yet
         if (now - m_lastProcessedDataTimestamp > MAX_PROCESSOR_DATA_AGE) {
             raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT,
                        "No processsensor output for " + std::to_string(duration_cast<milliseconds>(now - m_lastProcessedDataTimestamp).count()) + "ms");
@@ -96,20 +96,40 @@ void FDIR::checkSensorHealth() {
 }
 
 void FDIR::checkIMUHealth() {
+    using namespace std::chrono;
+    auto now = steady_clock::now();
     for (size_t i = 0; i < m_imuQueues.size(); ++i) {
         int sensor_id = static_cast<int>(i + 1);
-        auto imu_data = m_imuQueues[i].get().pop_all();
+        auto imu_last = m_imuQueues[i].get().peek_last();
 
-        updateSensorStatus(sensor_id, !imu_data.empty(), m_imuMissCount, AlarmType::SENSOR_FAILURE_IMU);
+        if (imu_last.has_value()) {
+            m_imuLastTimestamp[sensor_id] = imu_last->m_timestamp;
+        }
+
+        bool fresh = false;
+        if (m_imuLastTimestamp.find(sensor_id) != m_imuLastTimestamp.end()) {
+            fresh = (now - m_imuLastTimestamp[sensor_id] <= MAX_SENSOR_MISS * FDIR_PERIOD);
+        }
+        updateSensorStatus(sensor_id, fresh, m_imuMissCount, AlarmType::SENSOR_FAILURE_IMU);
     }
 }
 
 void FDIR::checkGNSSHealth() {
+    using namespace std::chrono;
+    auto now = steady_clock::now();
     for (size_t i = 0; i < m_gnssQueues.size(); ++i) {
         int sensor_id = static_cast<int>(i + 1);
-        auto gnss_data = m_gnssQueues[i].get().pop_all();
+        auto gnss_last = m_gnssQueues[i].get().peek_last();
 
-        updateSensorStatus(sensor_id, !gnss_data.empty(), m_gnssMissCount, AlarmType::SENSOR_FAILURE_GNSS);
+        if (gnss_last.has_value()) {
+            m_gnssLastTimestamp[sensor_id] = gnss_last->m_timestamp;
+        }
+
+        bool fresh = false;
+        if (m_gnssLastTimestamp.find(sensor_id) != m_gnssLastTimestamp.end()) {
+            fresh = (now - m_gnssLastTimestamp[sensor_id] <= MAX_SENSOR_MISS * FDIR_PERIOD);
+        }
+        updateSensorStatus(sensor_id, fresh, m_gnssMissCount, AlarmType::SENSOR_FAILURE_GNSS);
     }
 }
 

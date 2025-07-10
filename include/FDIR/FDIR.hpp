@@ -54,6 +54,8 @@ class FDIR : public BaseComponent
 
     // Last processed data timestamp for time-based missing-data detection
     std::chrono::steady_clock::time_point m_lastProcessedDataTimestamp;
+    std::unordered_map<int, std::chrono::steady_clock::time_point> m_imuLastTimestamp;
+    std::unordered_map<int, std::chrono::steady_clock::time_point> m_gnssLastTimestamp;
 
     // Configuration constants
     static constexpr int MAX_SENSOR_MISS = 3;
