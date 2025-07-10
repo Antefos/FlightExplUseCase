@@ -12,9 +12,9 @@ class IMUSensor;
 class GNSSSensor;
 }  // namespace sensors
 
-namespace processData
+namespace processsensor
 {
-class DataProcessor;
+class DataSensorProcessor;
 }
 
 namespace fdir
@@ -46,12 +46,12 @@ class SimulationController
 
     void startAllComponents(std::vector<sensors::IMUSensor>& imus,
                             std::vector<sensors::GNSSSensor>& gnsses,
-                            processData::DataProcessor& processor,
+                            processsensor::DataSensorProcessor& processsensor,
                             fdir::FDIR& fdir_system);
 
     void stopAllComponents(std::vector<sensors::IMUSensor>& imus,
                            std::vector<sensors::GNSSSensor>& gnsses,
-                           processData::DataProcessor& processor,
+                           processsensor::DataSensorProcessor& processsensor,
                            fdir::FDIR& fdir_system);
 
     void runSimulation(const std::string& scenario_name, const std::vector<FaultFn>& imu_faults, const std::vector<FaultFn>& gnss_faults);

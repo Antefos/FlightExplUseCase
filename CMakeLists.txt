@@ -34,7 +34,7 @@ set(SOURCES
     ${SRC_DIR}/sensors/IMUSensor.cpp
     ${SRC_DIR}/sensors/GNSSSensor.cpp
     ${SRC_DIR}/FDIR/FDIR.cpp
-    ${SRC_DIR}/processData/processData.cpp
+    ${SRC_DIR}/processSensor/DataSensorProcessor.cpp
     ${SRC_DIR}/usecase/simulationsCases.cpp
 )
 

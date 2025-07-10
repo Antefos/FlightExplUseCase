@@ -3,7 +3,7 @@ classDiagram
 
 class IMUSensor
 class GNSSSensor
-class DataProcessor
+class DataSensorProcessor
 class FDIR
 class SimulationController
 class TaskQueue
@@ -13,22 +13,22 @@ class TraceLogger
 IMUSensor --> TaskQueue : pushes IMUData
 GNSSSensor --> TaskQueue : pushes GNSSData
 
-DataProcessor --> TaskQueue : reads IMUData, GNSSData
-DataProcessor --> TaskQueue : writes ProcessedData
+DataSensorProcessor --> TaskQueue : reads IMUData, GNSSData
+DataSensorProcessor --> TaskQueue : writes ProcessedData
 
 FDIR --> TaskQueue : reads ProcessedData, IMUData, GNSSData
 FDIR --> TaskQueue : writes Alarm
 
 SimulationController ..> IMUSensor : controls
 SimulationController ..> GNSSSensor : controls
-SimulationController ..> DataProcessor : controls
+SimulationController ..> DataSensorProcessor : controls
 SimulationController ..> FDIR : controls
 SimulationController ..> TaskQueue : configures
 
 %% TraceLogger usage
 IMUSensor ..> TraceLogger : logs events
 GNSSSensor ..> TraceLogger : logs events
-DataProcessor ..> TraceLogger : logs processing
+DataSensorProcessor ..> TraceLogger : logs processing
 FDIR ..> TraceLogger : logs alarms/status
 SimulationController ..> TraceLogger : logs scenario
 
@@ -40,7 +40,7 @@ class Alarm
 
 IMUSensor --|> IMUData
 GNSSSensor --|> GNSSData
-DataProcessor --|> ProcessedData
+DataSensorProcessor --|> ProcessedData
 FDIR --|> Alarm
 
 %% Show what is pushed to TaskQueue

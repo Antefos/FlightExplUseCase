@@ -1,6 +1,6 @@
 #pragma once
 #include "BaseComponent.hpp"
-#include "processData/processData.hpp"
+#include "processSensor/DataSensorProcessor.hpp"
 #include "sensors/data/sensorData.hpp"
 #include "taskqueue/TaskQueue.hpp"
 #include "logger/TraceLogger.hpp"
@@ -10,7 +10,7 @@
 #include <thread>
 #include <unordered_map>
 
-static constexpr auto FDIR_PERIOD = std::chrono::milliseconds(33);  // ~30Hz 1.5 processData tick
+static constexpr auto FDIR_PERIOD = std::chrono::milliseconds(33);  // ~30Hz 1.5 processsensor tick
 
 namespace fdir
 {
@@ -30,7 +30,7 @@ class FDIR : public BaseComponent
    public:
     static std::string alarmTypeToString(AlarmType type);
 
-    FDIR(taskqueue::TaskQueue<processData::ProcessedData>& processor_queue,
+    FDIR(taskqueue::TaskQueue<processsensor::ProcessedData>& processor_queue,
          std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> imu_queues,
          std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> gnss_queues,
          taskqueue::TaskQueue<Alarm>& alarm_queue);
@@ -42,7 +42,7 @@ class FDIR : public BaseComponent
     bool isSystemHealthy() const;
 
    private:
-    taskqueue::TaskQueue<processData::ProcessedData>& m_processorQueue;
+    taskqueue::TaskQueue<processsensor::ProcessedData>& m_processorQueue;
     std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> m_imuQueues;
     std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> m_gnssQueues;
     taskqueue::TaskQueue<Alarm>& m_alarmQueue;

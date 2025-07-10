@@ -3,7 +3,7 @@
 #include "sensors/data/sensorData.hpp"
 #include "sensors/IMUSensor.hpp"
 #include "sensors/GNSSSensor.hpp"
-#include "processData/processData.hpp"
+#include "processSensor/DataSensorProcessor.hpp"
 #include "FDIR/FDIR.hpp"
 #include "taskqueue/TaskQueue.hpp"
 #include "logger/TraceLogger.hpp"
@@ -41,7 +41,7 @@ std::thread SimulationController::startAlarmMonitor(taskqueue::TaskQueue<fdir::A
 // Helper function to create and start all sensors
 void SimulationController::startAllComponents(std::vector<sensors::IMUSensor>& imus,
                                               std::vector<sensors::GNSSSensor>& gnsses,
-                                              processData::DataProcessor& processor,
+                                              processsensor::DataSensorProcessor& processsensor,
                                               fdir::FDIR& fdir_system) {
     for (auto& imu : imus) {
         imu.start();
@@ -49,17 +49,17 @@ void SimulationController::startAllComponents(std::vector<sensors::IMUSensor>& i
     for (auto& gnss : gnsses) {
         gnss.start();
     }
-    processor.start();
+    processsensor.start();
     fdir_system.start();
 }
 
 // Helper function to stop all sensors
 void SimulationController::stopAllComponents(std::vector<sensors::IMUSensor>& imus,
                                              std::vector<sensors::GNSSSensor>& gnsses,
-                                             processData::DataProcessor& processor,
+                                             processsensor::DataSensorProcessor& processsensor,
                                              fdir::FDIR& fdir_system) {
     fdir_system.stop();
-    processor.stop();
+    processsensor.stop();
     for (auto& imu : imus) {
         imu.stop();
     }
@@ -76,7 +76,7 @@ void SimulationController::runSimulation(const std::string& scenario_name, const
     // Queues for data passing
     taskqueue::TaskQueue<sensors::data::IMUData> imuQueues[NUM_IMU];
     taskqueue::TaskQueue<sensors::data::GNSSData> gnssQueues[NUM_GNSS];
-    taskqueue::TaskQueue<processData::ProcessedData> processedQueue;
+    taskqueue::TaskQueue<processsensor::ProcessedData> processedQueue;
     taskqueue::TaskQueue<fdir::Alarm> alarmQueue;
 
     // Create sensors and queue references
@@ -95,12 +95,12 @@ void SimulationController::runSimulation(const std::string& scenario_name, const
         gnss_queues.emplace_back(gnssQueues[i]);
     }
 
-    // Create processor and FDIR system
-    processData::DataProcessor processor(imu_queues, gnss_queues, processedQueue);
+    // Create processsensor and FDIR system
+    processsensor::DataSensorProcessor processsensor(imu_queues, gnss_queues, processedQueue);
     fdir::FDIR fdir_system(processedQueue, imu_queues, gnss_queues, alarmQueue);
 
     // Start all components
-    startAllComponents(imus, gnsses, processor, fdir_system);
+    startAllComponents(imus, gnsses, processsensor, fdir_system);
 
     // Monitor alarms during simulation
     auto alarm_monitor = startAlarmMonitor(alarmQueue, fdir_system, SIM_DURATION_S);
@@ -109,7 +109,7 @@ void SimulationController::runSimulation(const std::string& scenario_name, const
     std::this_thread::sleep_for(std::chrono::seconds(SIM_DURATION_S));
 
     // Stop all components
-    stopAllComponents(imus, gnsses, processor, fdir_system);
+    stopAllComponents(imus, gnsses, processsensor, fdir_system);
 
     // Wait for alarm monitor to finish
     alarm_monitor.join();

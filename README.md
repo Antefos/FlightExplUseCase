@@ -219,8 +219,8 @@ FlightExplUseCase/
 │   │   ├── GNSSSensor.hpp      # GNSS sensor implementation
 │   │   └── data/
 │   │       └── sensorData.hpp  # Data structures
-│   ├── processData/            # Data fusion logic
-│   │   └── processData.hpp
+│   ├── processsensor/            # Data fusion logic
+│   │   └── processsensor.hpp
 │   ├── FDIR/                   # Fault detection system
 │   │   └── FDIR.hpp
 │   ├── logger/                 # Logging framework
@@ -231,7 +231,7 @@ FlightExplUseCase/
 │   ├── main.cpp               # Application entry point
 │   ├── taskqueue/
 │   ├── sensors/
-│   ├── processData/
+│   ├── processsensor/
 │   ├── FDIR/
 │   ├── logger/
 │   └── usecase/
@@ -286,11 +286,11 @@ Log files are generated with naming pattern: `{mode}_flight_expl.log`
 ### Sample Log Output
 ```
 2025-07-06 15:17:43 [INFO] Running nominal simulation...
-2025-07-06 15:17:43 [INFO] DataProcessor: Started processing at 50Hz
+2025-07-06 15:17:43 [INFO] DataSensorProcessor: Started processing at 50Hz
 2025-07-06 15:17:43 [INFO] FDIR: Started fault detection and isolation system
 2025-07-06 15:17:43 [DBG] IMUSensor: Generated data at IMUData{id=1, rate=[1.001, 0.498, 0.002]}
 2025-07-06 15:17:43 [DBG] GNSSSensor: Generated data at GNSSData{id=1, position=[3.005, 5.002, 10.001]}
-2025-07-06 15:17:43 [DBG] DataProcessor: ProcessedData{IMU_avg=[1.000,0.500,0.001], count=3, GNSS=[3.005,5.002,10.001]}
+2025-07-06 15:17:43 [DBG] DataSensorProcessor: ProcessedData{IMU_avg=[1.000,0.500,0.001], count=3, GNSS=[3.005,5.002,10.001]}
 ```
 
 ### Alarm Output Format

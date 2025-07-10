@@ -9,7 +9,7 @@ using FaultFn = std::function<bool(double)>;
 class BaseSensor
 {
    protected:
-    uint8_t m_id;
+    int m_id;
     FaultFn m_fault;
     BaseSensor(int id, FaultFn fn) : m_id(id), m_fault(fn) {
     }
