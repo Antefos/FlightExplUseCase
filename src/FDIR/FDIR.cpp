@@ -28,7 +28,8 @@ FDIR::FDIR(taskqueue::TaskQueue<processsensor::ProcessedData>& processor_queue,
       m_imuQueues(std::move(imu_queues)),
       m_gnssQueues(std::move(gnss_queues)),
       m_alarmQueue(alarm_queue),
-      m_processorMissCount(0) {
+      m_processorMissCount(0),
+      m_lastProcessedDataTimestamp(std::chrono::steady_clock::now()) {
     // Initialize sensor miss counters
     for (int i = 0; i < static_cast<int>(m_imuQueues.size()); ++i) {
         m_imuMissCount[i + 1] = 0;
@@ -60,24 +61,32 @@ void FDIR::run() {
 }
 
 void FDIR::checkProcessorHealth() {
+    using namespace std::chrono;
     auto processed_data = m_processorQueue.pop_all();
+    auto now = steady_clock::now();
 
-    if (processed_data.empty()) {
-        m_processorMissCount++;
-        if (m_processorMissCount >= MAX_PROCESSOR_MISS) {
-            raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT, "No processsensor output for " + std::to_string(MAX_PROCESSOR_MISS * 20) + "ms");
+    if (!processed_data.empty()) {
+        // Update last valid processed data timestamp
+        m_lastProcessedDataTimestamp = processed_data.back().m_timestamp;
+        m_processorMissCount = 0;
+
+        const auto& latest = processed_data.back();
+
+        // Check if processsensor has usable output
+        bool hasUsableOutput = latest.m_hasValidImu || (latest.m_hasValidGnss && !latest.m_gnssOutdated);
+
+        if (!hasUsableOutput) {
+            raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT, "No usable data (IMU invalid, GNSS old/missing)");
         }
-        return;
     }
-
-    m_processorMissCount = 0;
-    const auto& latest = processed_data.back();
-
-    // Check if processsensor has usable output
-    bool hasUsableOutput = latest.m_hasValidImu || (latest.m_hasValidGnss && !latest.m_gnssOutdated);
-
-    if (!hasUsableOutput) {
-        raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT, "No usable data (IMU invalid, GNSS old/missing)");
+    else {
+        // No new processed data: check age of last valid processed data
+        if (now - m_lastProcessedDataTimestamp > MAX_PROCESSOR_DATA_AGE) {
+            raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT,
+                       "No processsensor output for " + std::to_string(duration_cast<milliseconds>(now - m_lastProcessedDataTimestamp).count()) + "ms");
+        }
+        // (m_processorMissCount is now legacy, kept for backwards compatibility)
+        m_processorMissCount++;
     }
 }
 

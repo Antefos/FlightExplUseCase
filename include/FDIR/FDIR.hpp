@@ -52,9 +52,12 @@ class FDIR : public BaseComponent
     std::unordered_map<int, int> m_gnssMissCount;
     int m_processorMissCount;
 
+    // Last processed data timestamp for time-based missing-data detection
+    std::chrono::steady_clock::time_point m_lastProcessedDataTimestamp;
+
     // Configuration constants
     static constexpr int MAX_SENSOR_MISS = 3;
-    static constexpr int MAX_PROCESSOR_MISS = 5;  // 5 * 20ms = 100ms
+    static constexpr auto MAX_PROCESSOR_DATA_AGE = std::chrono::milliseconds(20);  // 1 processor tick
 
     // Modular methods
     void run() override;
