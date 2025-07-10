@@ -63,7 +63,7 @@ class ProcessedData {
     + toString()
 }
 
-class DataProcessor {
+class DataSensorProcessor {
     - m_running : atomic\<bool\>
     - m_processorThread : thread
     - m_imuQueues : vector<TaskQueue>
@@ -142,8 +142,8 @@ GNSSSensor --> TaskQueue
 IMUSensor ..> IMUData
 GNSSSensor ..> GNSSData
 
-DataProcessor --> TaskQueue
-DataProcessor ..> ProcessedData
+DataSensorProcessor --> TaskQueue
+DataSensorProcessor ..> ProcessedData
 
 FDIR --> TaskQueue
 FDIR ..> Alarm
@@ -151,6 +151,6 @@ FDIR ..> SensorHealthStatus
 
 SimulationController ..> IMUSensor
 SimulationController ..> GNSSSensor
-SimulationController ..> DataProcessor
+SimulationController ..> DataSensorProcessor
 SimulationController ..> FDIR
 ```

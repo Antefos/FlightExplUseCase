@@ -19,7 +19,7 @@ std::ostream& operator<<(std::ostream& os, const Alarm& alarm) {
     return os;
 }
 
-FDIR::FDIR(taskqueue::TaskQueue<processData::ProcessedData>& processor_queue,
+FDIR::FDIR(taskqueue::TaskQueue<processsensor::ProcessedData>& processor_queue,
            std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> imu_queues,
            std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> gnss_queues,
            taskqueue::TaskQueue<Alarm>& alarm_queue)
@@ -65,7 +65,7 @@ void FDIR::checkProcessorHealth() {
     if (processed_data.empty()) {
         m_processorMissCount++;
         if (m_processorMissCount >= MAX_PROCESSOR_MISS) {
-            raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT, "No processor output for " + std::to_string(MAX_PROCESSOR_MISS * 20) + "ms");
+            raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT, "No processsensor output for " + std::to_string(MAX_PROCESSOR_MISS * 20) + "ms");
         }
         return;
     }
@@ -73,7 +73,7 @@ void FDIR::checkProcessorHealth() {
     m_processorMissCount = 0;
     const auto& latest = processed_data.back();
 
-    // Check if processor has usable output
+    // Check if processsensor has usable output
     bool hasUsableOutput = latest.m_hasValidImu || (latest.m_hasValidGnss && !latest.m_gnssOutdated);
 
     if (!hasUsableOutput) {

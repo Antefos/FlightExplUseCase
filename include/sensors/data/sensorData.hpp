@@ -15,7 +15,7 @@ namespace data
         std::chrono::steady_clock::time_point m_timestamp;
         // Orientation rate on x, y, z axes
         double m_rate[3] = { 0.0, 0.0, 0.0 };
-        int m_id;
+        int m_id = -1;
 
         std::string toString() const;
     };
@@ -24,7 +24,7 @@ namespace data
         std::chrono::steady_clock::time_point m_timestamp;
         // Position on x, y, z axes
         double m_position[3] = { 0.0, 0.0, 0.0 };
-        int m_id;
+        int m_id = -1;
 
         std::string toString() const;
     };
