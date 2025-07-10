@@ -37,5 +37,14 @@ class TaskQueue
         }
         return outData;
     }
+
+    std::optional<T> peek_last() const {
+        std::lock_guard<std::mutex> lk(m_schedMutex);
+        if (m_schedQueue.empty()) {
+            return std::nullopt;
+        }
+
+        return m_schedQueue.back();
+    }
 };
 }  // namespace taskqueue
