@@ -25,12 +25,13 @@ void SimulationController::startAllComponents(std::vector<sensors::IMUSensor>& i
                                               processSensor::DataSensorProcessor& processSensor,
                                               fdir::FDIR& fdirSystem,
                                               fdir::AlarmMonitor& alarmFdirMonitor) {
-    for (auto& imu : imus) {
-        imu.start();
-    }
     for (auto& gnss : gnsses) {
         gnss.start();
     }
+    for (auto& imu : imus) {
+        imu.start();
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));  // Allow sensors to initialize
     processSensor.start();
     fdirSystem.start();
     alarmFdirMonitor.start();

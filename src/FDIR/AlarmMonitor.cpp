@@ -1,11 +1,11 @@
 #include "FDIR/AlarmMonitor.hpp"
 #include "FDIR/FDIR.hpp"
 #include "logger/TraceLogger.hpp"
-#include "taskqueue/TaskQueue.hpp"  // Include the header defining TaskQueue
+#include "taskqueue/TaskQueue.hpp"
 
 namespace fdir
 {
-static constexpr auto ALARM_CHECK_INTERVAL_MS = std::chrono::milliseconds(20);  // 50Hz
+static constexpr auto ALARM_CHECK_INTERVAL_MS = std::chrono::milliseconds(50);  // 20Hz
 
 AlarmMonitor::AlarmMonitor(taskqueue::TaskQueue<fdir::Alarm>& alarmQueue) : BaseComponent(ALARM_CHECK_INTERVAL_MS), m_alarmQueue(alarmQueue) {
 }

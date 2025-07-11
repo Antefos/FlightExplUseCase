@@ -4,10 +4,6 @@
 #include "sensors/data/sensorData.hpp"
 #include "taskqueue/TaskQueue.hpp"
 #include "logger/TraceLogger.hpp"
-#include <vector>
-#include <chrono>
-#include <atomic>
-#include <thread>
 #include <unordered_map>
 
 static constexpr auto FDIR_PERIOD = std::chrono::milliseconds(20);  // 50Hz 1 processSensor tick
@@ -47,23 +43,21 @@ class FDIR : public BaseComponent
     std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> m_gnssQueues;
     taskqueue::TaskQueue<Alarm>& m_alarmQueue;
 
-    // Simple miss counters
+    // Simple miss sensor counters
     std::unordered_map<int, int> m_imuMissCount;
     std::unordered_map<int, int> m_gnssMissCount;
     int m_processorMissCount;
 
-    // Last processed data timestamp for time-based missing-data detection
+    // Last processed data timestamp
     std::chrono::steady_clock::time_point m_lastProcessedDataTimestamp;
     std::unordered_map<int, std::chrono::steady_clock::time_point> m_imuLastTimestamp;
     std::unordered_map<int, std::chrono::steady_clock::time_point> m_gnssLastTimestamp;
 
-    // Configuration constants
     static constexpr int MAX_SENSOR_MISS = 3;
     static constexpr auto PROCESSOR_NOMINAL_PERIOD = std::chrono::milliseconds(20);
     static constexpr auto IMU_NOMINAL_PERIOD = std::chrono::milliseconds(10);
     static constexpr auto GNSS_NOMINAL_PERIOD = std::chrono::milliseconds(50);
 
-    // Modular methods
     void run() override;
     void checkProcessorHealth();
     void checkSensorHealth();

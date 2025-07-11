@@ -83,7 +83,9 @@ FlightExplUseCase simulates a spacecraft's sensor processing with the following 
 ## Design Philosophy & Choices
 
 ### Assumption & "Escamotage"
-For how the system was designed th
+Since there is only one data processor, it is acceptable to consume data from the queues, and similarly, with just one FDIR component reading processed data, this approach works. However, if multiple readers were to access the same data, consuming items from the queue could lead to errors or data loss. For future applications, a more robust buffering mechanism should be implemented to retain data in memory and support multiple consumers.
+
+As a workaround for this task, after identifying the issue, the solution was to avoid popping the last element from the queue, and instead read it as needed. This ensures the queue is never empty, allowing us to check the timestamp of the latest element to detect missing data.
 
 ### Modularity & Scalability
 
@@ -159,7 +161,7 @@ Log files are generated with naming pattern: `{mode}_flight_expl.log`
 ## Known Issues: Concurrency & Timing
 
 - **Timing Inaccuracy:** The current thread and mutex-based architecture does not always guarantee that each component runs at the exact desired frequency. Under system load, some ticks may be delayed or missed.
-- **Lock Contention & System Delay:** High-frequency IMU sensors can monopolize access to shared resources (e.g., mutex-protected queues), causing lower-frequency GNSS sensors to be blocked. This may result in GNSS data loss, increased system delays, degraded fusion quality, and potential false FDIR alarms.
+- **Lock Contention & System Delay:** High-frequency IMU sensors can monopolize access to shared resources (e.g., mutex-protected queues), causing readers to be in delay. This may result in general system delays, potential false FDIR alarms.
 
 **Note:**  
 A more efficient, lock-free or lower-contention concurrency solution should be considered, for example, using lock-free ring buffers or carefully designed wait-free data structures.

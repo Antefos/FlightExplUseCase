@@ -8,7 +8,7 @@ int main(int argc, char* argv[]) {
     usecase::SimulationController sim;
     std::string simMode;
     if (argc < 2) {
-        TRC_INFO("No simMode specified, running nominal simulation by default...");
+        TRC_INFO("No mode specified, running nominal simulation by default...");
         logger::TraceLogger::initLogFile("nominal_flight_expl.log");
         sim.run_nominal();
     }
@@ -27,7 +27,7 @@ int main(int argc, char* argv[]) {
             sim.run_gnss_dropout();
         }
         else {
-            std::cout << "Unknown simMode: " << simMode << '\n';
+            std::cout << "Unknown mode: " << simMode << '\n';
         }
     }
     logger::TraceLogger::closeLogFile();

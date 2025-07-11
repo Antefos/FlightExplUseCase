@@ -30,7 +30,6 @@ FDIR::FDIR(taskqueue::TaskQueue<processSensor::ProcessedData>& processor_queue,
       m_alarmQueue(alarm_queue),
       m_processorMissCount(0),
       m_lastProcessedDataTimestamp(std::chrono::steady_clock::now()) {
-    // Initialize sensor miss counters
     for (int i = 0; i < static_cast<int>(m_imuQueues.size()); ++i) {
         m_imuMissCount[i + 1] = 0;
     }
@@ -43,7 +42,6 @@ FDIR::~FDIR() {
     printSystemStatus();
     TRC_INFO("Failed sensors: " + std::to_string(getFailedSensorCount()));
     TRC_INFO("System health: " + std::string(isSystemHealthy() ? "HEALTHY" : "DEGRADED"));
-    stop();
 }
 
 void FDIR::run() {
@@ -66,7 +64,6 @@ void FDIR::checkProcessorHealth() {
     auto now = steady_clock::now();
 
     if (latest_processed.has_value()) {
-        // Update last valid processed data timestamp
         m_lastProcessedDataTimestamp = latest_processed->m_timestamp;
         m_processorMissCount = 0;
 
@@ -80,12 +77,11 @@ void FDIR::checkProcessorHealth() {
         }
     }
     else {
-        // No processed data at all yet
+        // No processed data at all
         if (now - m_lastProcessedDataTimestamp > PROCESSOR_NOMINAL_PERIOD) {
             raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT,
                        "No processSensor output for " + std::to_string(duration_cast<milliseconds>(now - m_lastProcessedDataTimestamp).count()) + "ms");
         }
-        // (m_processorMissCount is now legacy, kept for backwards compatibility)
         m_processorMissCount++;
     }
 }
