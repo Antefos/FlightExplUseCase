@@ -1,13 +1,11 @@
 #include "processSensor/DataSensorProcessor.hpp"
-#include <numeric>
-#include <sstream>
-#include <iomanip>
-#include <algorithm>
+#include "taskqueue/TaskQueue.hpp"
+#include "logger/TraceLogger.hpp"
 
 static constexpr auto kImuMaxAge = std::chrono::milliseconds(30);  // Max age for IMU data
 static constexpr auto kGnssMaxAge = std::chrono::seconds(1);       // 1 second for GNSS staleness
 
-namespace processsensor
+namespace processSensor
 {
 std::ostream& operator<<(std::ostream& os, const ProcessedData& data) {
     os << data.toString();
@@ -46,7 +44,6 @@ ProcessedData DataSensorProcessor::processCurrentTick() {
     ProcessedData result;
     result.m_timestamp = current_time;
 
-    // Process IMU and GNSS data
     processIMUData(result);
     processGNSSData(result);
 
@@ -57,7 +54,7 @@ void DataSensorProcessor::processIMUData(ProcessedData& output) {
     std::vector<sensors::data::IMUData> fresh_imu;
 
     for (auto& queue_ref : m_imuQueues) {
-        auto imu_data = queue_ref.get().pop_all();
+        auto imu_data = queue_ref.get().pop_all_but_last();
         for (const auto& data : imu_data) {
             auto age = std::chrono::duration_cast<std::chrono::milliseconds>(output.m_timestamp - data.m_timestamp);
             if (age <= kImuMaxAge) {
@@ -95,7 +92,7 @@ void DataSensorProcessor::processIMUData(ProcessedData& output) {
 
 void DataSensorProcessor::processGNSSData(ProcessedData& output) {
     for (auto& queue_ref : m_gnssQueues) {
-        auto gnss_data = queue_ref.get().pop_all();
+        auto gnss_data = queue_ref.get().pop_all_but_last();
         for (const auto& data : gnss_data) {
             if (!m_lastGnssData || data.m_timestamp > m_lastGnssData->m_timestamp) {
                 m_lastGnssData = data;
@@ -142,4 +139,4 @@ std::string ProcessedData::toString() const {
     return oss.str();
 }
 
-}  // namespace processsensor
+}  // namespace processSensor

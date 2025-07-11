@@ -5,61 +5,46 @@
 #include "sensors/GNSSSensor.hpp"
 #include "processSensor/DataSensorProcessor.hpp"
 #include "FDIR/FDIR.hpp"
+#include "FDIR/AlarmMonitor.hpp"
 #include "taskqueue/TaskQueue.hpp"
 #include "logger/TraceLogger.hpp"
-#include <thread>
-#include <vector>
-#include <chrono>
 
-constexpr int SIM_DURATION_S = 10;
-constexpr int ALARM_CHECK_INTERVAL_MS = 100;  // 10Hz
+constexpr auto SIM_DURATION_S = std::chrono::seconds(10);  // Simulation duration
+// Default log level for the simulation
 constexpr logger::LogLevel DEFAULT_LOG_LEVEL = logger::LogLevel::INFO;
 
-// Number of sensors is fixed by system requirements
 constexpr int NUM_IMU = 3;
 constexpr int NUM_GNSS = 2;
 
 namespace usecase
 {
 static auto always_ok = [](double) { return true; };
-// Helper function to start alarm monitoring
-std::thread SimulationController::startAlarmMonitor(taskqueue::TaskQueue<fdir::Alarm>& alarmQueue, fdir::FDIR& fdir_system, int duration_seconds) {
-    return std::thread([&alarmQueue, &fdir_system, duration_seconds]() {
-        auto start_time = std::chrono::steady_clock::now();
-        while (std::chrono::steady_clock::now() - start_time < std::chrono::seconds(duration_seconds)) {
-            auto alarms = alarmQueue.pop_all();
-            for (const auto& alarm : alarms) {
-                auto now = std::chrono::steady_clock::now();
-                double seconds = std::chrono::duration<double>(now - start_time).count();
-                TRC_ERROR("SYSTEM ALARM: [" + std::to_string(seconds) + "s] " + alarm.toString());
-            }
-            std::this_thread::sleep_for(std::chrono::milliseconds(ALARM_CHECK_INTERVAL_MS));
-        }
-    });
-}
 
-// Helper function to create and start all sensors
 void SimulationController::startAllComponents(std::vector<sensors::IMUSensor>& imus,
                                               std::vector<sensors::GNSSSensor>& gnsses,
-                                              processsensor::DataSensorProcessor& processsensor,
-                                              fdir::FDIR& fdir_system) {
-    for (auto& imu : imus) {
-        imu.start();
-    }
+                                              processSensor::DataSensorProcessor& processSensor,
+                                              fdir::FDIR& fdirSystem,
+                                              fdir::AlarmMonitor& alarmFdirMonitor) {
     for (auto& gnss : gnsses) {
         gnss.start();
     }
-    processsensor.start();
-    fdir_system.start();
+    for (auto& imu : imus) {
+        imu.start();
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));  // Allow sensors to initialize
+    processSensor.start();
+    fdirSystem.start();
+    alarmFdirMonitor.start();
 }
 
-// Helper function to stop all sensors
 void SimulationController::stopAllComponents(std::vector<sensors::IMUSensor>& imus,
                                              std::vector<sensors::GNSSSensor>& gnsses,
-                                             processsensor::DataSensorProcessor& processsensor,
-                                             fdir::FDIR& fdir_system) {
-    fdir_system.stop();
-    processsensor.stop();
+                                             processSensor::DataSensorProcessor& processSensor,
+                                             fdir::FDIR& fdirSystem,
+                                             fdir::AlarmMonitor& alarmFdirMonitor) {
+    alarmFdirMonitor.stop();
+    fdirSystem.stop();
+    processSensor.stop();
     for (auto& imu : imus) {
         imu.stop();
     }
@@ -68,15 +53,14 @@ void SimulationController::stopAllComponents(std::vector<sensors::IMUSensor>& im
     }
 }
 
-// Common simulation runner
 void SimulationController::runSimulation(const std::string& scenario_name, const std::vector<FaultFn>& imu_faults, const std::vector<FaultFn>& gnss_faults) {
     TRC_INFO("Running " + scenario_name + " simulation...");
     logger::TraceLogger::setLogLevel(DEFAULT_LOG_LEVEL);
 
-    // Queues for data passing
+    // Queues for data
     taskqueue::TaskQueue<sensors::data::IMUData> imuQueues[NUM_IMU];
     taskqueue::TaskQueue<sensors::data::GNSSData> gnssQueues[NUM_GNSS];
-    taskqueue::TaskQueue<processsensor::ProcessedData> processedQueue;
+    taskqueue::TaskQueue<processSensor::ProcessedData> processedQueue;
     taskqueue::TaskQueue<fdir::Alarm> alarmQueue;
 
     // Create sensors and queue references
@@ -95,27 +79,18 @@ void SimulationController::runSimulation(const std::string& scenario_name, const
         gnss_queues.emplace_back(gnssQueues[i]);
     }
 
-    // Create processsensor and FDIR system
-    processsensor::DataSensorProcessor processsensor(imu_queues, gnss_queues, processedQueue);
-    fdir::FDIR fdir_system(processedQueue, imu_queues, gnss_queues, alarmQueue);
+    // Create processSensor and FDIR
+    processSensor::DataSensorProcessor processSensor(imu_queues, gnss_queues, processedQueue);
+    fdir::FDIR fdirSystem(processedQueue, imu_queues, gnss_queues, alarmQueue);
+    fdir::AlarmMonitor alarmFdirMonitor(alarmQueue);
 
-    // Start all components
-    startAllComponents(imus, gnsses, processsensor, fdir_system);
+    startAllComponents(imus, gnsses, processSensor, fdirSystem, alarmFdirMonitor);
 
-    // Monitor alarms during simulation
-    auto alarm_monitor = startAlarmMonitor(alarmQueue, fdir_system, SIM_DURATION_S);
+    std::this_thread::sleep_for(SIM_DURATION_S);
 
-    // Run simulation
-    std::this_thread::sleep_for(std::chrono::seconds(SIM_DURATION_S));
-
-    // Stop all components
-    stopAllComponents(imus, gnsses, processsensor, fdir_system);
-
-    // Wait for alarm monitor to finish
-    alarm_monitor.join();
+    stopAllComponents(imus, gnsses, processSensor, fdirSystem, alarmFdirMonitor);
 }
 
-// Function to run the simulation with nominal conditions
 void SimulationController::run_nominal() {
     std::vector<FaultFn> imu_faults(NUM_IMU, always_ok);
     std::vector<FaultFn> gnss_faults(NUM_GNSS, always_ok);
@@ -123,7 +98,6 @@ void SimulationController::run_nominal() {
     runSimulation("nominal", imu_faults, gnss_faults);
 }
 
-// Function to run the simulation with IMU dropout
 void SimulationController::run_imu_dropout() {
 
     auto imu1_fault = [](double t) { return t < 3.0; };  // IMU1 fails after 3s
@@ -135,7 +109,6 @@ void SimulationController::run_imu_dropout() {
     runSimulation("IMU dropout", imu_faults, gnss_faults);
 }
 
-// Function to run the simulation with GNSS dropout
 void SimulationController::run_gnss_dropout() {
     auto gnss1_fault = [](double t) { return (t < 4.0) || (t > 4.5); };  // GNSS1 fails 4.0-4.5s
     auto gnss2_fault = [](double t) { return (t < 6.0) || (t > 6.5); };  // GNSS2 fails 6.0-6.5s

@@ -2,17 +2,16 @@
 
 #include "BaseComponent.hpp"
 #include "sensors/data/sensorData.hpp"
-#include "taskqueue/TaskQueue.hpp"
-#include "logger/TraceLogger.hpp"
-#include <vector>
-#include <chrono>
-#include <atomic>
-#include <thread>
 #include <optional>
+namespace taskqueue
+{
+template <typename T>
+class TaskQueue;
+}
 
 static constexpr auto PROCESS_DATA_PERIOD = std::chrono::milliseconds(20);  // 50Hz
 
-namespace processsensor
+namespace processSensor
 {
 struct ProcessedData {
     std::chrono::steady_clock::time_point m_timestamp{};
@@ -55,4 +54,4 @@ class DataSensorProcessor : public BaseComponent
 
 std::ostream& operator<<(std::ostream& os, const ProcessedData& data);
 
-}  // namespace processsensor
+}  // namespace processSensor

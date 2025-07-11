@@ -1,8 +1,8 @@
 #include "sensors/IMUSensor.hpp"
-#include <chrono>
-#include <thread>
+#include "logger/TraceLogger.hpp"
+#include "taskqueue/TaskQueue.hpp"
 
-static constexpr auto IMU_SENSOR_PERIOD = std::chrono::milliseconds(10);  // 100Hz
+static constexpr auto IMU_SENSOR_PERIOD = std::chrono::milliseconds(15);  // 100Hz
 namespace sensors
 {
 IMUSensor::IMUSensor(int id, FaultFn fn, taskqueue::TaskQueue<data::IMUData>& queueIMU)
