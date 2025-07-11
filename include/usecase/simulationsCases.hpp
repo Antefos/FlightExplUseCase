@@ -1,18 +1,16 @@
 #pragma once
 
-#include <thread>
 #include <vector>
 #include <string>
 #include <functional>
 
-// Forward declarations
 namespace sensors
 {
 class IMUSensor;
 class GNSSSensor;
 }  // namespace sensors
 
-namespace processsensor
+namespace processSensor
 {
 class DataSensorProcessor;
 }
@@ -21,6 +19,7 @@ namespace fdir
 {
 class FDIR;
 class Alarm;
+class AlarmMonitor;
 
 }  // namespace fdir
 
@@ -42,17 +41,17 @@ class SimulationController
     void run_gnss_dropout();
 
    private:
-    std::thread startAlarmMonitor(taskqueue::TaskQueue<fdir::Alarm>& alarmQueue, fdir::FDIR& fdir_system, int duration_seconds);
-
     void startAllComponents(std::vector<sensors::IMUSensor>& imus,
                             std::vector<sensors::GNSSSensor>& gnsses,
-                            processsensor::DataSensorProcessor& processsensor,
-                            fdir::FDIR& fdir_system);
+                            processSensor::DataSensorProcessor& processSensor,
+                            fdir::FDIR& fdirSystem,
+                            fdir::AlarmMonitor& alarmFdirMonitor);
 
     void stopAllComponents(std::vector<sensors::IMUSensor>& imus,
                            std::vector<sensors::GNSSSensor>& gnsses,
-                           processsensor::DataSensorProcessor& processsensor,
-                           fdir::FDIR& fdir_system);
+                           processSensor::DataSensorProcessor& processSensor,
+                           fdir::FDIR& fdirSystem,
+                           fdir::AlarmMonitor& alarmFdirMonitor);
 
     void runSimulation(const std::string& scenario_name, const std::vector<FaultFn>& imu_faults, const std::vector<FaultFn>& gnss_faults);
 };

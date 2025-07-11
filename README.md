@@ -25,6 +25,7 @@ FlightExplUseCase simulates a spacecraft's sensor processing with the following 
 - **2 GNSS Sensors** 
 - **1 Data Processor** 
 - **1 FDIR System**
+- **AlarmMonitor** 
 
 ---
 
@@ -54,11 +55,17 @@ FlightExplUseCase simulates a spacecraft's sensor processing with the following 
 │  └────┬──────────────────────────────────────────────────────┘ │
 ├───────┼────────────────────────────────────────────────────────┤
 │  ┌────▼──────────────────────────────────────────────────────┐ │
-│  │                   FDIR System (30Hz)                      │ │
+│  │                   FDIR System (50Hz)                      │ │
 │  │  • Monitor sensor health                                  │ │
 │  │  • Detect consecutive failures (3+ intervals)             │ │
 │  │  • Raise alarms for processed data invalidity             │ │
 │  │  • Track overall system health status                     │ │
+│  └────┬──────────────────────────────────────────────────────┘ │
+├───────┼────────────────────────────────────────────────────────┤
+│  ┌────▼──────────────────────────────────────────────────────┐ │
+│  │                 AlarmMonitor (50Hz)                       │ │
+│  │  • Monitor alarm queue during simulation                  │ │
+│  │  • Log alarms with timestamps                             │ │
 │  └───────────────────────────────────────────────────────────┘ │
 └────────────────────────────────────────────────────────────────┘
 ```
@@ -68,7 +75,8 @@ FlightExplUseCase simulates a spacecraft's sensor processing with the following 
 2. **Thread-safe Queues** buffer data between components
 3. **Data Processor** fuses sensor data and validates freshness
 4. **FDIR System** monitors all components for faults
-5. **Trace Logger** records all activities to file
+5. **AlarmMonitor** reads alarms from the FDIR alarm queue and logs them
+6. **Trace Logger** records all activities to file
 
 ---
 
@@ -93,46 +101,28 @@ For how the system was designed th
 ## Build Instructions
 
 ### Prerequisites
-- **Operating System**: Linux (Ubuntu 18.04+ recommended)
-- **Compiler**: GCC 7+ or Clang 5+ with C++17 support
+- **Operating System**: Linux
+- **Compiler**: GCC Clang with at least C++17 support
 - **Build System**: CMake 3.12 or higher
-- **Dependencies**: Standard C++ library only (no external dependencies)
 
 ### Build Steps
 ```bash
-# Change directory to repository
+
 cd FlightExplUseCase
 
-# Create build directory
-mkdir build && cd build
+# Only first time
+chmod +x build.sh
 
-# Configure with CMake
-cmake ..
+# mkdir -p build && cd build && cmake .. && cmake --build .
+./build.sh
 
-# Build the project
-make -j$(nproc)
-
-# Verify build success
-ls ../bin/FlightExplUseCase
-```
-
-### Build Options
-```bash
-# Debug build
-cmake -DCMAKE_BUILD_TYPE=Debug ..
-
-# Release build with optimizations
-cmake -DCMAKE_BUILD_TYPE=Release ..
-
-# Clean build
-make clean
 ```
 
 ---
 
 ## Usage
 
-### Basic Usage
+### Run Simulations
 ```bash
 # Run nominal simulation (default)
 ./bin/FlightExplUseCase
@@ -148,17 +138,9 @@ make clean
 | `imu_dropout` | IMUs fail sequentially ( 3,6,9s) | 10 seconds |
 | `gnss_dropout` | GNSS data intermittent (0.5s failure) | 10 seconds |
 
-### Examples
-```bash
-# Nominal operation - baseline performance
-./bin/FlightExplUseCase nominal
+#### Note:
+From VsCode you should be able to run different simulations in debug, they are configured in the .vscode/launch.json file
 
-# IMU failure scenario - sensors drop out at 3s, 6s, 9s
-./bin/FlightExplUseCase imu_dropout
-
-# GNSS failure scenario - brief data outages
-./bin/FlightExplUseCase gnss_dropout
-```
 ---
 
 ## Output & Logging

@@ -19,7 +19,7 @@ std::ostream& operator<<(std::ostream& os, const Alarm& alarm) {
     return os;
 }
 
-FDIR::FDIR(taskqueue::TaskQueue<processsensor::ProcessedData>& processor_queue,
+FDIR::FDIR(taskqueue::TaskQueue<processSensor::ProcessedData>& processor_queue,
            std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> imu_queues,
            std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> gnss_queues,
            taskqueue::TaskQueue<Alarm>& alarm_queue)
@@ -72,7 +72,7 @@ void FDIR::checkProcessorHealth() {
 
         const auto& latest = *latest_processed;
 
-        // Check if processsensor has usable output
+        // Check if processSensor has usable output
         bool hasUsableOutput = latest.m_hasValidImu || (latest.m_hasValidGnss && !latest.m_gnssOutdated);
 
         if (!hasUsableOutput) {
@@ -81,9 +81,9 @@ void FDIR::checkProcessorHealth() {
     }
     else {
         // No processed data at all yet
-        if (now - m_lastProcessedDataTimestamp > MAX_PROCESSOR_DATA_AGE) {
+        if (now - m_lastProcessedDataTimestamp > PROCESSOR_NOMINAL_PERIOD) {
             raiseAlarm(AlarmType::PROCESSOR_NO_VALID_OUTPUT,
-                       "No processsensor output for " + std::to_string(duration_cast<milliseconds>(now - m_lastProcessedDataTimestamp).count()) + "ms");
+                       "No processSensor output for " + std::to_string(duration_cast<milliseconds>(now - m_lastProcessedDataTimestamp).count()) + "ms");
         }
         // (m_processorMissCount is now legacy, kept for backwards compatibility)
         m_processorMissCount++;
@@ -108,7 +108,7 @@ void FDIR::checkIMUHealth() {
 
         bool fresh = false;
         if (m_imuLastTimestamp.find(sensor_id) != m_imuLastTimestamp.end()) {
-            fresh = (now - m_imuLastTimestamp[sensor_id] <= MAX_SENSOR_MISS * FDIR_PERIOD);
+            fresh = (now - m_imuLastTimestamp[sensor_id] <= MAX_SENSOR_MISS * IMU_NOMINAL_PERIOD);
         }
         updateSensorStatus(sensor_id, fresh, m_imuMissCount, AlarmType::SENSOR_FAILURE_IMU);
     }
@@ -127,7 +127,7 @@ void FDIR::checkGNSSHealth() {
 
         bool fresh = false;
         if (m_gnssLastTimestamp.find(sensor_id) != m_gnssLastTimestamp.end()) {
-            fresh = (now - m_gnssLastTimestamp[sensor_id] <= MAX_SENSOR_MISS * FDIR_PERIOD);
+            fresh = (now - m_gnssLastTimestamp[sensor_id] <= MAX_SENSOR_MISS * GNSS_NOMINAL_PERIOD);
         }
         updateSensorStatus(sensor_id, fresh, m_gnssMissCount, AlarmType::SENSOR_FAILURE_GNSS);
     }

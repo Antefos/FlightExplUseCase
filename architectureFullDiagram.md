@@ -44,7 +44,7 @@ namespace sensors.data {
     }
 }
 
-namespace processsensor {
+namespace processSensor {
     class ProcessedData {
         + m_timestamp : chrono::steady_clock::time_point
         + m_hasValidImu : bool
@@ -128,7 +128,7 @@ namespace sensors {
 }
 
 %% ================ PROCESSOR CLASSES ================
-namespace processsensor {
+namespace processSensor {
     class DataSensorProcessor {
         - m_imuQueues : vector<reference_wrapper<TaskQueue<IMUData>>>
         - m_gnssQueues : vector<reference_wrapper<TaskQueue<GNSSData>>>
@@ -186,7 +186,7 @@ sensors.IMUSensor --|> sensors.BaseSensor : extends
 sensors.IMUSensor --|> core.BaseComponent : extends
 sensors.GNSSSensor --|> sensors.BaseSensor : extends
 sensors.GNSSSensor --|> core.BaseComponent : extends
-processsensor.DataSensorProcessor --|> core.BaseComponent : extends
+processSensor.DataSensorProcessor --|> core.BaseComponent : extends
 fdir.FDIR --|> core.BaseComponent : extends
 
 %% Composition & Association
@@ -195,12 +195,12 @@ sensors.IMUSensor ..> sensors.data.IMUData : produces
 sensors.GNSSSensor ..> taskqueue.TaskQueue~GNSSData~ : uses
 sensors.GNSSSensor ..> sensors.data.GNSSData : produces
 
-processsensor.DataSensorProcessor ..> taskqueue.TaskQueue~IMUData~ : reads from
-processsensor.DataSensorProcessor ..> taskqueue.TaskQueue~GNSSData~ : reads from
-processsensor.DataSensorProcessor ..> taskqueue.TaskQueue~ProcessedData~ : writes to
-processsensor.DataSensorProcessor ..> sensors.data.IMUData : processes
-processsensor.DataSensorProcessor ..> sensors.data.GNSSData : processes
-processsensor.DataSensorProcessor ..> processsensor.ProcessedData : produces
+processSensor.DataSensorProcessor ..> taskqueue.TaskQueue~IMUData~ : reads from
+processSensor.DataSensorProcessor ..> taskqueue.TaskQueue~GNSSData~ : reads from
+processSensor.DataSensorProcessor ..> taskqueue.TaskQueue~ProcessedData~ : writes to
+processSensor.DataSensorProcessor ..> sensors.data.IMUData : processes
+processSensor.DataSensorProcessor ..> sensors.data.GNSSData : processes
+processSensor.DataSensorProcessor ..> processSensor.ProcessedData : produces
 
 fdir.FDIR ..> taskqueue.TaskQueue~ProcessedData~ : reads from
 fdir.FDIR ..> taskqueue.TaskQueue~IMUData~ : monitors
@@ -210,14 +210,14 @@ fdir.FDIR ..> fdir.Alarm : produces
 
 usecase.SimulationController --> sensors.IMUSensor : creates
 usecase.SimulationController --> sensors.GNSSSensor : creates
-usecase.SimulationController --> processsensor.DataSensorProcessor : creates
+usecase.SimulationController --> processSensor.DataSensorProcessor : creates
 usecase.SimulationController --> fdir.FDIR : creates
 usecase.SimulationController ..> taskqueue.TaskQueue : configures
 
 %% Logging
 sensors.IMUSensor ..> logger.TraceLogger : logs to
 sensors.GNSSSensor ..> logger.TraceLogger : logs to
-processsensor.DataSensorProcessor ..> logger.TraceLogger : logs to
+processSensor.DataSensorProcessor ..> logger.TraceLogger : logs to
 fdir.FDIR ..> logger.TraceLogger : logs to
 usecase.SimulationController ..> logger.TraceLogger : logs to
 ```

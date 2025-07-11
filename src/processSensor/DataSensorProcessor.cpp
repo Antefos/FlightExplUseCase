@@ -1,13 +1,11 @@
 #include "processSensor/DataSensorProcessor.hpp"
-#include <numeric>
-#include <sstream>
-#include <iomanip>
-#include <algorithm>
+#include "taskqueue/TaskQueue.hpp"
+#include "logger/TraceLogger.hpp"
 
 static constexpr auto kImuMaxAge = std::chrono::milliseconds(30);  // Max age for IMU data
 static constexpr auto kGnssMaxAge = std::chrono::seconds(1);       // 1 second for GNSS staleness
 
-namespace processsensor
+namespace processSensor
 {
 std::ostream& operator<<(std::ostream& os, const ProcessedData& data) {
     os << data.toString();
@@ -142,4 +140,4 @@ std::string ProcessedData::toString() const {
     return oss.str();
 }
 
-}  // namespace processsensor
+}  // namespace processSensor

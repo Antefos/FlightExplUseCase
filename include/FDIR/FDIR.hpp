@@ -10,7 +10,7 @@
 #include <thread>
 #include <unordered_map>
 
-static constexpr auto FDIR_PERIOD = std::chrono::milliseconds(33);  // ~30Hz 1.5 processsensor tick
+static constexpr auto FDIR_PERIOD = std::chrono::milliseconds(20);  // 50Hz 1 processSensor tick
 
 namespace fdir
 {
@@ -30,7 +30,7 @@ class FDIR : public BaseComponent
    public:
     static std::string alarmTypeToString(AlarmType type);
 
-    FDIR(taskqueue::TaskQueue<processsensor::ProcessedData>& processor_queue,
+    FDIR(taskqueue::TaskQueue<processSensor::ProcessedData>& processor_queue,
          std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> imu_queues,
          std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> gnss_queues,
          taskqueue::TaskQueue<Alarm>& alarm_queue);
@@ -42,7 +42,7 @@ class FDIR : public BaseComponent
     bool isSystemHealthy() const;
 
    private:
-    taskqueue::TaskQueue<processsensor::ProcessedData>& m_processorQueue;
+    taskqueue::TaskQueue<processSensor::ProcessedData>& m_processorQueue;
     std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::IMUData>>> m_imuQueues;
     std::vector<std::reference_wrapper<taskqueue::TaskQueue<sensors::data::GNSSData>>> m_gnssQueues;
     taskqueue::TaskQueue<Alarm>& m_alarmQueue;
@@ -59,7 +59,9 @@ class FDIR : public BaseComponent
 
     // Configuration constants
     static constexpr int MAX_SENSOR_MISS = 3;
-    static constexpr auto MAX_PROCESSOR_DATA_AGE = std::chrono::milliseconds(20);  // 1 processor tick
+    static constexpr auto PROCESSOR_NOMINAL_PERIOD = std::chrono::milliseconds(20);
+    static constexpr auto IMU_NOMINAL_PERIOD = std::chrono::milliseconds(10);
+    static constexpr auto GNSS_NOMINAL_PERIOD = std::chrono::milliseconds(50);
 
     // Modular methods
     void run() override;

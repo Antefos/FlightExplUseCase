@@ -2,8 +2,12 @@
 #include "data/sensorData.hpp"
 #include "BaseComponent.hpp"
 #include "BaseSensor.hpp"
-#include "logger/TraceLogger.hpp"
-#include "taskqueue/TaskQueue.hpp"
+
+namespace taskqueue
+{
+template <typename T>
+class TaskQueue;
+}
 
 using FaultFn = std::function<bool(double)>;
 

@@ -1,6 +1,6 @@
 #include "sensors/GNSSSensor.hpp"
-#include <chrono>
-#include <thread>
+#include "logger/TraceLogger.hpp"
+#include "taskqueue/TaskQueue.hpp"
 
 static constexpr auto GNSS_SENSOR_PERIOD = std::chrono::milliseconds(50);  // 20Hz
 namespace sensors

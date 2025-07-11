@@ -52,11 +52,8 @@ std::string TraceLogger::getTimestamp() {
     auto now_tt = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     std::tm time_tm;
 
-#if defined(_MSC_VER) || defined(__MINGW32__) || defined(__MINGW64__)
-    localtime_s(&time_tm, &now_tt);
-#else
     localtime_r(&now_tt, &time_tm);
-#endif
+    // Format the time as YYYY-MM-DD HH:MM:SS
     std::ostringstream ss;
     ss << std::put_time(&time_tm, "%Y-%m-%d %H:%M:%S");
     return ss.str();
