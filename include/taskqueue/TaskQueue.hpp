@@ -1,6 +1,7 @@
 #pragma once
 #include <queue>
 #include <shared_mutex>
+#include <mutex>
 #include <optional>
 #include <vector>
 
@@ -15,17 +16,26 @@ class TaskQueue
 
    public:
     void push(const T& val) {
-        std::lock_guard<std::shared_mutex> lk(m_schedMutex);
+        std::unique_lock<std::shared_mutex> lk(m_schedMutex, std::try_to_lock);
+        if (!lk.owns_lock()) {
+            return;
+        }
         m_schedQueue.push(val);
     }
 
     void push(T&& val) {
-        std::lock_guard<std::shared_mutex> lk(m_schedMutex);
+        std::unique_lock<std::shared_mutex> lk(m_schedMutex, std::try_to_lock);
+        if (!lk.owns_lock()) {
+            return;
+        }
         m_schedQueue.push(std::move(val));
     }
 
     std::vector<T> pop_all() {
-        std::lock_guard<std::shared_mutex> lk(m_schedMutex);
+        std::unique_lock<std::shared_mutex> lk(m_schedMutex, std::try_to_lock);
+        if (!lk.owns_lock()) {
+            return {};
+        }
         std::vector<T> outData;
         outData.reserve(m_schedQueue.size());
 
@@ -37,7 +47,10 @@ class TaskQueue
     }
 
     std::vector<T> pop_all_but_last() {
-        std::lock_guard<std::shared_mutex> lk(m_schedMutex);
+        std::unique_lock<std::shared_mutex> lk(m_schedMutex, std::try_to_lock);
+        if (!lk.owns_lock()) {
+            return {};
+        }
         std::vector<T> outData;
         if (m_schedQueue.empty()) {
             return outData;
